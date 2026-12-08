@@ -46,7 +46,7 @@ Both images are drawn by [`summary_figures.py`](src/gphyt_attnres_study/summary_
 Only one thing differs between the compared models: **how each transformer sublayer reads the outputs of earlier sublayers** (the "depth composition"). Tokenizer, attention and MLP modules, detokenizer, and GPhyT's outer next-state update are the unchanged upstream code. The graph below follows the FLA reference operator ([`vendor/fla_attnres.py`](vendor/fla_attnres.py)) and the project's source schedule ([`model.py`](src/gphyt_attnres_study/model.py)).
 
 ```mermaid
-flowchart LR
+flowchart TB
   X["Context frames<br/>+ finite differences"] --> TOK["Patch tokens<br/>+ positions"] --> E["Embedding h0"]
   subgraph STD["Baseline: no Attention Residuals"]
     direction TB
