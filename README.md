@@ -46,27 +46,23 @@ Both images are drawn by [`summary_figures.py`](src/gphyt_attnres_study/summary_
 Only one thing differs between the compared models: **how each transformer sublayer reads the outputs of earlier sublayers** (the "depth composition"). Tokenizer, attention and MLP modules, detokenizer, and GPhyT's outer next-state update are the unchanged upstream code. The graph below follows the FLA reference operator ([`vendor/fla_attnres.py`](vendor/fla_attnres.py)) and the project's source schedule ([`model.py`](src/gphyt_attnres_study/model.py)).
 
 ```mermaid
-flowchart TB
-  X["Context frames + finite-difference features"] --> TOK["Patch tokens + absolute positions"]
-  TOK --> E["Embedding h0"]
-  subgraph STD["Baseline: GPhyT without Attention Residuals"]
+flowchart LR
+  X["Context frames<br/>+ finite differences"] --> TOK["Patch tokens<br/>+ positions"] --> E["Embedding h0"]
+  subgraph STD["Baseline: no Attention Residuals"]
     direction TB
-    S1["x = x + Attention(Norm(x))"] --> S2["x = x + MLP(Norm(x))"] --> S3["repeat for every layer"]
+    S1["x ← x + Attn(Norm(x))"] --> S2["x ← x + MLP(Norm(x))"] --> S3["repeat per layer"]
   end
-  subgraph AR["Attention Residuals: Block, Full, Uniform Block"]
+  subgraph AR["Block / Full / Uniform Block AttnRes"]
     direction TB
-    BANK["Source bank v_i<br/>Block: h0 + completed block sums + current partial sum<br/>Full: h0 + every raw sublayer output"]
-    READ["Depth read before every sublayer<br/>alpha_i = softmax over i of w_l . RMSNorm(v_i)<br/>input = sum of alpha_i v_i"]
-    SUB["Upstream sublayer: Attention(Norm) or MLP(Norm)<br/>raw output, no skip addition"]
-    BANK --> READ --> SUB
-    SUB -- "write raw output" --> BANK
-    UNI["Uniform Block control: w_l frozen at zero<br/>so every source gets equal weight (a mean)"] -.-> READ
+    BANK["Source bank v_i<br/>Block: h0, block sums, partial sum<br/>Full: h0, every sublayer output"] --> READ["Depth read before each sublayer<br/>α_i = softmax_i(w_l · RMSNorm(v_i))<br/>input = Σ α_i v_i"] --> SUB["Attn(Norm) or MLP(Norm)<br/>raw output, no skip add"]
+    SUB -- "append output" --> BANK
+    UNI["Uniform Block: w_l frozen at 0<br/>→ equal weights (a mean)"] -.-> READ
   end
   E --> S1
   E --> BANK
   S3 --> DET["Detokenizer"]
-  BANK -- "final learned depth read" --> DET
-  DET --> OUT["Next frame = last input frame + predicted increment"]
+  BANK -- "final depth read" --> DET
+  DET --> OUT["Next frame =<br/>last frame + increment"]
 ```
 
 - **Standard residuals (baseline):** each sublayer adds its output to one running sum with weight 1, as in the upstream GPhyT code.
