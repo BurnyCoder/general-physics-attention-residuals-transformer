@@ -53,14 +53,12 @@ flowchart TB
     S1["x ← x + Attn(Norm(x))"] --> S2["x ← x + MLP(Norm(x))"] --> S3["repeat per layer"]
   end
   subgraph AR["Block / Full / Uniform Block AttnRes"]
-    BANK["Source bank v_i<br/>Block: h0, block sums, partial sum<br/>Full: h0, every sublayer output"] --> READ["Depth read before each sublayer<br/>α_i = softmax_i(w_l · RMSNorm(v_i)); input = Σ α_i v_i"] --> SUB["Attn(Norm) or MLP(Norm): raw output, no skip add"]
-    SUB -- "append output" --> BANK
-    UNI["Uniform Block: w_l frozen at 0 → equal weights (a mean)"] -.-> READ
+    BANK["Source bank v_i<br/>Block: h0, block sums, partial sum<br/>Full: h0, every sublayer output"] --> READ["Depth read before each sublayer<br/>α_i = softmax_i(w_l · RMSNorm(v_i)); input = Σ α_i v_i<br/>Uniform Block: w_l frozen at 0 → equal weights (a mean)"] --> SUB["Attn(Norm) or MLP(Norm)<br/>raw output appended to the bank, no skip add<br/>repeat per sublayer"]
   end
   IN --> S1
   IN --> BANK
   S3 --> OUT["Detokenizer → next frame = last frame + increment"]
-  BANK -- "final depth read" --> OUT
+  SUB -- "final depth read" --> OUT
 ```
 
 - **Standard residuals (baseline):** each sublayer adds its output to one running sum with weight 1, as in the upstream GPhyT code.
