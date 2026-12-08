@@ -210,4 +210,6 @@ def report():
     compile_paper()  # Global: the exported manuscript corresponds to the just-generated measured results.
     from .web_export import export_site  # Local: static Pages output shares all measured report artifacts.
     export_site()  # Global: public and local viewers cannot silently drift onto separate result calculations.
+    from .readme import readme  # Local: README blocks and summary images read the reports just written.
+    readme()  # Global: one report command regenerates every README number and summary image.
     LOG.info("Reports generated: completed=%d/18 primary=%s", complete, summary["status"])  # Global: completion and scientific availability remain distinct.
