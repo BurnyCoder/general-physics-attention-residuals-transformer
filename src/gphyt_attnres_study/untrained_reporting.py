@@ -8,18 +8,9 @@ import pandas as pd  # Local: one reduction feeds machine-readable tables, READM
 from .comparisons import MODES, comparison_figure  # Global: reuse the identical-case guard and shared unclipped color scales.
 from .results import aggregate_estimates, DATASETS  # Global: missing seeds and divergence follow the existing reporting contract.
 from .runtime import PROJECT, config, read_json, root, stamp  # Local: separate post-hoc paths preserve the original study records.
+from .markdown import markdown_table, replace_block  # Global: README and reports share one torch-free table renderer and block replacer.
 
 NAMES = {"standard": "GPhyT without AttnRes", "block": "Block AttnRes", "full": "Full AttnRes", "uniform_block": "Uniform Block"}  # Local: short labels retain each baseline/control identity.
-
-
-def markdown_table(frame):
-    """Local: format small tables with standard strings; global: preserve the frozen environment and undefined outcomes."""
-    rows = [frame.columns.tolist(), ["---"] * len(frame.columns), *frame.values.tolist()]  # Local: CommonMark header and separator precede measured rows.
-    lines = []  # Local: one shared renderer serves compact and per-run reports without optional dependencies.
-    for row in rows:
-        cells = ["undefined" if pd.isna(value) else f"{value:.8g}" if isinstance(value, float) else str(value) for value in row]  # Global: absent measurements cannot become finite zeros.
-        lines.append("| " + " | ".join(value.replace("|", "\\|").replace("\n", " ") for value in cells) + " |")  # Local: literal cell separators cannot corrupt the table's columns.
-    return "\n".join(lines)  # Local: the caller controls document-level spacing.
 
 
 def untrained_tables():
@@ -97,12 +88,8 @@ def untrained_report(trained, save_figure):
     markdown += "Examples use seed 0, first test trajectory/window, forecast step 12: convection buoyancy above, radiative density below. Each row has one common unclipped color range; magenta marks nonfinite predictions.\n"  # Local: state both the matching rule and color convention.
     (destination / "summary.md").write_text("# Initialization-only baseline results\n\nGenerated " + stamp() + ".\n\n" + markdown.replace("](reports/", "](../").replace("](docs/", "](../../docs/"), encoding="utf-8")  # Local: one generated summary reuses the same numerical table with repository-relative links.
     readme = PROJECT / "README.md"  # Local: replace only the explicitly managed new-results block.
-    start, end = "<!-- initialization-results:start -->", "<!-- initialization-results:end -->"  # Global: preserve all human prose outside this bounded generated block.
-    if readme.exists() and start in readme.read_text(encoding="utf-8"):
-        content = readme.read_text(encoding="utf-8")  # Local: inspect the current document, preserving unrelated edits.
-        before, remainder = content.split(start, 1)  # Local: retain the user's introduction and primary results verbatim.
-        _, after = remainder.split(end, 1)  # Local: require the matching closing marker rather than truncating an incomplete document.
-        readme.write_text(before + start + "\n\n" + markdown + "\n" + end + after, encoding="utf-8")  # Global: regenerate measured values without duplicating hand-maintained tables.
+    if readme.exists() and "<!-- initialization-results:start -->" in readme.read_text(encoding="utf-8"):
+        readme.write_text(replace_block(readme.read_text(encoding="utf-8"), "initialization-results", markdown), encoding="utf-8")  # Global: shared helper preserves all human prose and refuses an unterminated block.
     latex_table = table.rename(columns={"Initialized (0 updates)": "Initialized", "Trained (3,175 updates)": "Trained"})  # Local: compact paper headers retain full update counts in the caption.
     latex = "\\subsection{Post-hoc initialization-only baselines}\n" + f"The additional user-requested zero-update evaluation completed {complete}/{len(frames['experiments'])} planned controls. These controls were specified after observing the trained-model results and do not alter the original confirmatory comparison. The models were reconstructed with the original constructor, configuration, and seeds, without loading trained weights or applying optimizer updates. Parameter and buffer hashes were checked before and after inference.\n"  # Global: explicitly disclose timing and reconstruction limits in the paper.
     latex += "\\begin{table}[ht]\\centering\\scriptsize\n" + latex_table.to_latex(index=False, escape=True) + "\\caption{Twelve-step NMSE for initialized models (zero updates) and their trained counterparts (3,175 updates), on the same complete test population. Standard/Block use seeds 0--5; Full/Uniform use seeds 0--2. Finite/planned counts refer to initialized endpoints; incomplete or divergent seed sets remain undefined. These are descriptive post-hoc controls, not additional confirmatory tests. All horizons and seed uncertainty are in reports/untrained/comparison.csv.}\\end{table}\n"  # Global: training effects cannot borrow significance from the original architecture comparison.
