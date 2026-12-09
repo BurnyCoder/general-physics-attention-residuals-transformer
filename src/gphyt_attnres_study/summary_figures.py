@@ -111,6 +111,21 @@ def convection_panel(ax, facts, size):
     style(ax, size)  # Local: shared styling.
 
 
+def horizon_panel(ax, facts, dataset, title, size):
+    """Global: seed-mean error versus forecast horizon in the summary palette; local: linear axis from zero, never truncated."""
+    horizons = sorted(int(h) for h in facts["trained"].horizon.unique())  # Local: the evaluated horizons, e.g. 1, 12, 24.
+    for mode in (*MODES, "persistence"):
+        values = [mean(facts["trained"], mode, dataset, horizon) for horizon in horizons]  # Local: one seed mean per horizon.
+        ax.plot(horizons, values, "D-" if mode == "persistence" else "o-", color=COLORS[mode], linewidth=2, markersize=size * 0.45, label=SHORT[mode])  # Local: same colors and markers as the other panels.
+    ax.set_ylim(bottom=0)  # Local: zero baseline keeps magnitudes honest on a linear axis.
+    ax.set_xticks(horizons)  # Local: only measured horizons are ticked.
+    ax.set_xlabel("Forecast horizon (steps)", fontsize=size * 0.85, color=INK)  # Local: explicit unit.
+    ax.set_title(title, fontsize=size * 0.9, color=INK)  # Local: dataset name.
+    style(ax, size * 0.9)  # Local: shared styling.
+    ax.grid(axis="x", visible=False)  # Local: horizons are few and labeled.
+    ax.grid(axis="y", color=GRID, linewidth=0.8)  # Local: horizontal grid for a vertical measure.
+
+
 def setup_lines(facts):
     """Local: shared setup bullets for both images."""
     cfg, frozen = facts["config"], facts["frozen"]  # Local: configuration and frozen schedule.
@@ -175,13 +190,13 @@ def poster(facts, path):
     """Global: landscape NeurIPS-style poster: motivation, method, setup, results, negatives, examples, limits."""
     size, head, primary = 14, titles(facts), facts["primary"]  # Local: base font for 2400×1600; shared headings; confirmatory result.
     fig = plt.figure(figsize=(24, 16), dpi=100, facecolor="white")  # Local: 3:2 landscape poster.
-    fig.text(0.012, 0.955, "Attention Residuals in a Physics Foundation Model: a controlled GPhyT study", fontsize=34, fontweight="bold", color=INK)  # Local: poster title.
+    fig.text(0.012, 0.955, "Attention Residuals in the General Physics Transformer: a controlled GPhyT study", fontsize=34, fontweight="bold", color=INK)  # Local: names the architecture, not foundation-model scale.
     fig.text(0.012, 0.925, "Libor “Burny” Burian · Hypercurious Lab", fontsize=20, color=MUTED)  # Local: author and affiliation.
     motivation = [
         "• Transformers add every layer's output to one residual stream with fixed unit weights.",
         "• Attention Residuals (Kimi Team, 2026) replace that sum with learned softmax attention over earlier layers; on language models this is reported to curb hidden-state growth and dilution of layer contributions.",
         "• GPhyT (Wiesner et al., 2025) is a transformer that forecasts physical fields from context frames.",
-        f"• Question: does Block AttnRes lower GPhyT's {facts['config']['evaluation_horizons'][1]}-step rollout error under a fixed compute budget?",
+        f"• Question: does Block AttnRes lower GPhyT's {facts['config']['evaluation_horizons'][1]}-step rollout error when seeds, training examples, and update count are held fixed?",
     ]  # Local: motivation from the cited abstracts.
     columns = (0.015, 0.355, 0.69)  # Local: left edges of the three poster columns.
     heading(fig, columns[0], 0.865, "Motivation", 20)  # Local: why.
@@ -194,8 +209,11 @@ def poster(facts, path):
     radiative_panel(fig.add_axes([0.465, 0.6, 0.19, 0.23]), facts, size)  # Local: nine-model dot plot.
     heading(fig, columns[1], 0.47, head["paired"], 18)  # Local: confirmatory inference.
     paired_panel(fig.add_axes([0.395, 0.315, 0.26, 0.145]), facts, size)  # Local: seed-level effects.
-    heading(fig, columns[1], 0.205, "Error versus forecast horizon (seed means)", 18)  # Local: all horizons.
-    image_panel(fig.add_axes([columns[1], 0.035, 0.31, 0.165]), "reports/figures/forecast_errors.png")  # Local: existing horizon figure.
+    heading(fig, columns[1], 0.21, "Error versus forecast horizon (seed means)", 18)  # Local: all horizons.
+    horizons = fig.add_axes([0.4, 0.055, 0.11, 0.105])  # Local: convection panel; the radiative panel sits to its right.
+    horizon_panel(horizons, facts, CONV, "Convection", size)  # Local: redrawn in the poster palette so colors follow the entity.
+    horizon_panel(fig.add_axes([0.55, 0.055, 0.11, 0.105]), facts, RAD, "Radiative flow", size)  # Local: same series and colors.
+    fig.legend(*horizons.get_legend_handles_labels(), loc="center", bbox_to_anchor=(0.51, 0.19), ncol=5, frameon=False, fontsize=size * 0.8, columnspacing=1.2, handlelength=1.6)  # Local: one shared legend that covers no data and stays inside the column.
     heading(fig, columns[2], 0.84, head["convection"], 18)  # Local: main negative result.
     convection_panel(fig.add_axes([0.765, 0.62, 0.22, 0.21]), facts, size)  # Local: untrained → trained arrows.
     heading(fig, columns[2], 0.47, "Concrete outputs vs ground truth (seed 0, step 12)", 18)  # Local: example forecasts.

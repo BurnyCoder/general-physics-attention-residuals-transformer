@@ -58,3 +58,17 @@ The paper, the public site, and the Hugging Face cards were not rebuilt, because
 - `CUDA_VISIBLE_DEVICES="" uv run --no-sync pytest -q`: 85 passed.
 - Running `uv run --no-sync gphyt-study readme` twice gives a byte-identical README (idempotent).
 - Both summary images were inspected visually.
+
+## Plan-completion recheck (same day)
+
+A second pass over every item of the approved plan found four gaps, which are now fixed:
+
+- **Poster title overclaimed scope.** "Attention Residuals in a Physics Foundation Model" became "Attention Residuals in the General Physics Transformer". The trained models are small and trained from scratch, and the README says foundation-model-scale performance is not established.
+- **Poster motivation misstated the control.** "Under a fixed compute budget" became "when seeds, training examples, and update count are held fixed". Equal updates match data exposure, not compute: all three AttnRes-style variants used more GPU time ([costs.csv](../costs.csv)).
+- **Poster colors did not follow the entity.** The embedded `forecast_errors.png` colored Uniform Block red and persistence purple, while every other poster panel used purple for Uniform Block and gray for persistence. The horizon panels are now redrawn from [accuracy_summary.csv](../accuracy_summary.csv) in the shared palette, on linear axes from zero, with one legend that covers no data. The README still shows the original figure, which has its own legend.
+- **A planned test was missing.** The plan required that missing values render as "undefined" in tables, not only in single numbers. `test_markdown_table_marks_missing_values_undefined` now covers this, and pipe escaping too.
+
+Other checks in this pass:
+- The `D:\AI` GPU ledger was last modified on 2026-10-26, so it was untouched.
+- The README content is unchanged by regeneration.
+- `CUDA_VISIBLE_DEVICES="" uv run --no-sync pytest -q`: 86 passed.
