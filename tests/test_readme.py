@@ -34,6 +34,13 @@ def test_number_formatting_matches_published_precision():
     assert readme.number(float("nan")) == "undefined"  # Global: absent measurements never print as numbers.
 
 
+def test_markdown_table_marks_missing_values_undefined():
+    """Local: tables print missing measurements as undefined and escape pipes; global: no NaN reaches the README."""
+    import pandas as pd  # Local: the renderer consumes pandas frames.
+    table = markdown.markdown_table(pd.DataFrame({"model": ["a|b"], "nmse": [float("nan")], "seeds": [6]}))  # Local: one row with a gap.
+    assert table.splitlines()[-1] == "| a\\|b | undefined | 6 |"  # Global: gaps stay visible and cells cannot break the table.
+
+
 def test_generated_blocks_match_committed_readme():
     """Global: hand edits to generated numbers, or stale results, fail this check."""
     text = README.read_text(encoding="utf-8")  # Local: current public document.
