@@ -135,8 +135,7 @@ These synchronized GIFs show **all 24 saved forecast steps** for the same seed-z
 
 ![Animated convection buoyancy: truth, persistence, GPhyT without Attention Residuals, Block, Full, and Uniform Block](reports/animations/trained_convection.gif)
 
-<details>
-<summary>Animate all untrained models and the fixed/random routing controls</summary>
+### Initialized models and routing controls
 
 **Initialized models, zero updates (post-hoc baselines):**
 
@@ -149,8 +148,6 @@ These synchronized GIFs show **all 24 saved forecast steps** for the same seed-z
 ![Animated radiative-flow routing interventions and matched baselines](reports/animations/interventions_radiative_flow.gif)
 
 ![Animated convection routing interventions and matched baselines](reports/animations/interventions_convection.gif)
-
-</details>
 
 Truth-versus-prediction MP4 clips for Standard and Block (seed 0, both datasets, all 24 steps) are in [reports/videos](reports/videos).
 

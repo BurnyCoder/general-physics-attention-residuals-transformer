@@ -84,6 +84,12 @@ def test_readme_keeps_every_visualization():
     required += ["reports/videos", "assets/architecture.svg", "assets/summary-x.png", "assets/poster.png", "assets/public-results.png"]  # Local: videos, diagrams, and the verified viewer screenshot.
     missing = [item for item in required if item not in text]  # Local: report every omission at once.
     assert not missing, missing  # Global: no visualization disappears silently.
+    # GitHub keeps images inside closed disclosures in the DOM even when readers cannot see them.
+    # https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections
+    visible = re.sub(r"<details\b(?![^>]*\bopen\b)[^>]*>.*?</details>", "", text, flags=re.I | re.S)
+    images = set(re.findall(r"!\[[^\]]*\]\(([^)]+)\)", visible))
+    hidden = [item for item in required if item != "reports/videos" and item not in images]
+    assert not hidden, hidden
 
 
 def test_readme_relative_links_resolve():
