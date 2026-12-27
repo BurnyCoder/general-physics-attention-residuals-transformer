@@ -1,7 +1,7 @@
 {
-  "title": "GPhyT + Block Attention Residuals beats GPhyT without Attention Residuals and all other tested baselines on radiative flow",
-  "summary": "On this study's radiative-flow full test set, GPhyT + Block Attention Residuals has the lowest mean 12-step NMSE among all nine tested trained, initialized, and persistence models: 0.28917. That is 26.38% lower than GPhyT without Attention Residuals (0.39277) and 30.99% lower than persistence (0.41901).",
-  "scope": "This is a descriptive mean ranking, emphasized after results, not a win in every seed. Standard/Block use six seeds and Full/Uniform three; initialized controls are post-hoc. The preregistered two-dataset test remains separate and does not establish significance against every comparator.",
+  "title": "GPhyT with Block Attention Residuals has the lowest mean 12-step radiative-flow error among the tested models",
+  "summary": "On the full radiative test split, GPhyT + Block Attention Residuals ranks first by mean 12-step normalized mean squared error (NMSE) at 0.28917 across four trained models, four initialized models and persistence. That is 26.38% lower than GPhyT without Attention Residuals (0.39277) and 30.99% lower than persistence (0.41901).",
+  "scope": "This descriptive ranking was chosen for emphasis after seeing results. It varies by seed. Standard and Block use six seeds each, Full and Uniform Block use three each, and persistence has no seed. Initialized controls are post-hoc. The preregistered two-dataset test remains separate and does not establish significance against every comparator.",
   "block_nmse": 0.28917404323587664,
   "standard_reduction_percent": 26.37548147243952,
   "persistence_reduction_percent": 30.98687935890506,

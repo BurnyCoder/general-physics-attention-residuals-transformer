@@ -1,0 +1,313 @@
+path,original_git_blob,review_scope,status
+.env.example,494d77599d33947877465e48941c65398e564f33,"configuration, manifest or recorded artifact",retained
+.gitattributes,74b9150fc7872386efb85d5e10b3fa97a7162d68,"configuration, manifest or recorded artifact",retained
+.github/workflows/pages.yml,435a55c401ff465b8fc7ada3f608c8cdd200e80b,"configuration, manifest or recorded artifact",retained
+.gitignore,6c12ab907d4a83688c88997061dde05a9a0ca77b,"configuration, manifest or recorded artifact",retained
+.python-version,24ee5b1be9961e38a503c8e764b7385dbb6ba124,"configuration, manifest or recorded artifact",retained
+.streamlit/config.toml,684361cd3df31e4ec544dfb350b28acdd20dc963,"configuration, manifest or recorded artifact",retained
+AGENTS.md,44541a36edd457348b110e68671dc7cb70abcd75,"documentation, methods or rendered publication",retained
+LICENSE,d9b2671a0c60f0c30293108013a3ca1dd34d227f,"configuration, manifest or recorded artifact",retained
+README.md,e6cb3d85b403f06a0bf4a53d53a9c952f3747733,"documentation, methods or rendered publication",revised
+assets/architecture.svg,b4f11671e274beee93681f84be36e1638f398a46,visual comparison or historical screenshot,retained
+assets/dashboard-power.png,5eff997f7e5f46c5ea122ecb9e36a1cde225194b,visual comparison or historical screenshot,retained
+assets/pages-preview.png,7eabd3855bef5444c18e1a8dd95e5a0d7f8d42f2,visual comparison or historical screenshot,retained
+assets/pages-public.png,7eabd3855bef5444c18e1a8dd95e5a0d7f8d42f2,visual comparison or historical screenshot,retained
+assets/poster.png,d43dc0ab63afb3dbd263f20a688902e3385de515,visual comparison or historical screenshot,revised
+assets/public-animated-physics.png,8d0f884212c519e49048820448fe68474419359a,visual comparison or historical screenshot,retained
+assets/public-control-comparison.png,65da329d1a3c2154e7b39dc7df6c27e80dba5a33,visual comparison or historical screenshot,retained
+assets/public-control-scores.png,22d8bdd8fe014c8b5778bb3e425e433f942a9312,visual comparison or historical screenshot,retained
+assets/public-field-comparison.png,ff1ba2b0f2879c9d77a22c455d9273b7dc16a9e7,visual comparison or historical screenshot,retained
+assets/public-initialization-comparison.png,7e52835073afa871e0f28e356c92a69c8aaf442e,visual comparison or historical screenshot,retained
+assets/public-initialization-fields.png,379f7b01d667be429792e90eb68c062729f6bd66,visual comparison or historical screenshot,retained
+assets/public-radiative-headline.png,d6922cf2679153081f3a459814ff466d64d68ae0,visual comparison or historical screenshot,retained
+assets/public-results.png,b1c79c639517b591ec9e9475789eb4dd2e89cca8,visual comparison or historical screenshot,retained
+assets/summary-x.png,c1457f2007a80628b96a6ac2130afebfef6e8f0f,visual comparison or historical screenshot,revised
+configs/study.json,bffc2e69dce07aeffa9e6944bda4e9009e231584,"configuration, manifest or recorded artifact",retained
+docs/completion.md,3906a2ddcbd901d20b5fd9848f33514b71aae9fd,"documentation, methods or rendered publication",revised
+docs/data-preparation.md,e67ec1cf0d1bf06b0f3e824a6645180875d2ed46,"documentation, methods or rendered publication",retained
+docs/protocol.md,0c4a9b0fab2d5dccb29acf64a514168a32cf36e3,"documentation, methods or rendered publication",retained
+docs/review.md,1623f2e63db66fbda871950c408dc1da06de0fa4,prior review or historical receipt retained separately,excluded as evidence
+docs/sources.md,3f75093a768da175922d0914c9e93137a9202394,"documentation, methods or rendered publication",revised
+docs/untrained-baselines.md,031dcf83e2833661942c324574fe35d8d50f6278,"documentation, methods or rendered publication",retained
+docs/usage.md,53cfcb64d906cacf3fdb0d37848bde197bcbd7c0,"documentation, methods or rendered publication",revised
+paper/abstract-results.tex,679c42e4ebf804c7bdb5fd3a721ccb00087e99f1,"documentation, methods or rendered publication",revised
+paper/discussion.tex,2b04560fb29b1a9aa774f3b1327256335efade27,"documentation, methods or rendered publication",revised
+paper/main.pdf,630e22a3a079e307ddc7a756c96ef6f2119b6cce,"documentation, methods or rendered publication",revised
+paper/main.tex,0963f897afa9bd3310ef8a274d1098ae1d01661f,"documentation, methods or rendered publication",revised
+paper/methods.tex,14e4d9055721b58d2050446cd88e833b846137ea,"documentation, methods or rendered publication",revised
+paper/references.tex,68c054a0148f6958a46d0794830fe2185e1bfa57,"documentation, methods or rendered publication",revised
+paper/reproducibility.tex,f87a5bf43bc4a4c413f81b65b13fdacee687a8e6,"documentation, methods or rendered publication",revised
+paper/results.tex,d29042938af010a08076120948fca57bc52e1abe,"documentation, methods or rendered publication",revised
+pyproject.toml,a0b7e8b85674dc321ca3154256817a5011b3df38,"configuration, manifest or recorded artifact",retained
+reports/accuracy_summary.csv,b9d45ff29e50c8c28fd7b837cc825c072471f169,numerical reconstruction,retained
+reports/animation_verification.json,eb30636427875cce89bdfe0bf1b07e69d9a82658,prior review or historical receipt retained separately,excluded as evidence
+reports/animations/README.md,c58c86f86adf871f3f076fcbaf90b0f5d676e6a8,"documentation, methods or rendered publication",revised
+reports/animations/initialized_convection.gif,a97f7c31c5cddb6fdb2ee84bbab0d2ea51b4f419,visual comparison or historical screenshot,retained
+reports/animations/initialized_convection.png,4120698542daba432f014491fc49c59aa2476f0e,visual comparison or historical screenshot,retained
+reports/animations/initialized_radiative_flow.gif,64abbd99194bed49f5dceb46437b7e2dc489746e,visual comparison or historical screenshot,retained
+reports/animations/initialized_radiative_flow.png,8ee67d544a88935d33afc0e47f5d7145a7847545,visual comparison or historical screenshot,retained
+reports/animations/interventions_convection.gif,e7179dff370f82a0fb153a279208a021dd5c707f,visual comparison or historical screenshot,retained
+reports/animations/interventions_convection.png,58ceb0b5cd4ee70d2f530fca281d793ac44805ae,visual comparison or historical screenshot,retained
+reports/animations/interventions_radiative_flow.gif,e69661ece9b319d0899298b70f37ba7ede33f4d2,visual comparison or historical screenshot,retained
+reports/animations/interventions_radiative_flow.png,65b4b078f7d59ea38109009e9746808128c5320a,visual comparison or historical screenshot,retained
+reports/animations/manifest.json,b000ddb40caecf14d34ff3153bd4e14fad2b9c4d,"configuration, manifest or recorded artifact",retained
+reports/animations/trained_convection.gif,b3263acd474f5ba56d7e93aa5678da9a15b44d4f,visual comparison or historical screenshot,retained
+reports/animations/trained_convection.png,a6b2b3bb7b8fb3eea987af80a815a5a35d492ef6,visual comparison or historical screenshot,retained
+reports/animations/trained_radiative_flow.gif,dcb359ea1b5067887504f2bbe27097b1a6c0c22a,visual comparison or historical screenshot,retained
+reports/animations/trained_radiative_flow.png,0e6ba06f5af88fc593952946023fe5804c19ff8d,visual comparison or historical screenshot,retained
+reports/architecture-audit.md,4e4e493f34187912e831e4348899b041e0ac7355,prior review or historical receipt retained separately,excluded as evidence
+reports/baseline_presentation_verification.json,3bb84787bb808d7e98bfbf2b51ad32832b430d73,prior review or historical receipt retained separately,excluded as evidence
+reports/control_presentation_verification.json,bacddcae14907f657514e00acc20452bddfb600d,prior review or historical receipt retained separately,excluded as evidence
+reports/costs.csv,20d3474abd4e768c128f3f1e9476e3effde41f3b,numerical reconstruction,retained
+reports/cuda_intervention_verification.json,e0db0f3fea7ac142ae87674bdd7634d242e650bf,prior review or historical receipt retained separately,excluded as evidence
+reports/data-preparation.md,69f7b6b18df5d9e882caaf8f566968d7655e5981,"documentation, methods or rendered publication",retained
+reports/data_audit.json,58962cef5663da8dd04c47dfcfcad8649addd19b,"configuration, manifest or recorded artifact",retained
+reports/data_manifest.json,789e311a2faafaabcd08d402972e31664a258346,"configuration, manifest or recorded artifact",retained
+reports/development.md,7bb22cc054613b8e4eb0187c1916ec8ec8a66dbb,"documentation, methods or rendered publication",retained
+reports/evaluation/block_seed0.json,8a0659d29ebb6133d8170464f6a329b6a7202332,numerical reconstruction,retained
+reports/evaluation/block_seed0_shuffle.json,50e730ce1b941c03718b06338ed103156fa5e633,numerical reconstruction,retained
+reports/evaluation/block_seed0_uniform.json,9eda8bd0ce6f0517c3c191c250aa15b971f9461f,numerical reconstruction,retained
+reports/evaluation/block_seed1.json,a98c978fa5059e5fd673adb6175f2aa19ad0c896,numerical reconstruction,retained
+reports/evaluation/block_seed1_shuffle.json,e8103ab96be6685aaa00be6dc5170af11c913251,numerical reconstruction,retained
+reports/evaluation/block_seed1_uniform.json,7e0496b7425534cf2e78891e2ad2dd49bf4452b1,numerical reconstruction,retained
+reports/evaluation/block_seed2.json,f68184df2ba933c43fef3a40996ef5f9331190e6,numerical reconstruction,retained
+reports/evaluation/block_seed2_shuffle.json,5749bd3d32f8ec0dd8d2214921d31613426df49a,numerical reconstruction,retained
+reports/evaluation/block_seed2_uniform.json,831eb03e31bb0f4dd3044ff7b7d72f4345c614f4,numerical reconstruction,retained
+reports/evaluation/block_seed3.json,de0732b6a6d99f538f85d26c22679f1cc0914143,numerical reconstruction,retained
+reports/evaluation/block_seed3_shuffle.json,38b383a5e313fcdffb29db9249d6aeb51171c569,numerical reconstruction,retained
+reports/evaluation/block_seed3_uniform.json,a5b102280f73aee92dcdbf5572552b124c6ba2d6,numerical reconstruction,retained
+reports/evaluation/block_seed4.json,e42aa889bccd4775c256a506cb46aa1cd6b75e5f,numerical reconstruction,retained
+reports/evaluation/block_seed4_shuffle.json,4d35ab38613328fcab836ffc49cb79f362d1c047,numerical reconstruction,retained
+reports/evaluation/block_seed4_uniform.json,9bfcf5e9f974de5c6a475174ea5a2106bb965272,numerical reconstruction,retained
+reports/evaluation/block_seed5.json,fb103e33a30e6c89472b2a8a33fe85bcb30de575,numerical reconstruction,retained
+reports/evaluation/block_seed5_shuffle.json,af0303e05a7007329c49de89588645a05cb6d21f,numerical reconstruction,retained
+reports/evaluation/block_seed5_uniform.json,a374ca65f01e57cb7a849fbaabee6f718e8e16b8,numerical reconstruction,retained
+reports/evaluation/full_seed0.json,f7bcf9a42c542cbddb4df6620964f7f83d08da2c,numerical reconstruction,retained
+reports/evaluation/full_seed1.json,06b0a6f49b32d74df115408a5302d3c9ef8481b3,numerical reconstruction,retained
+reports/evaluation/full_seed2.json,f18f729374749da41298586835d4df8148bc787a,numerical reconstruction,retained
+reports/evaluation/persistence.json,1856a3dc4c419ff41962467726db9c7ba5658141,numerical reconstruction,retained
+reports/evaluation/standard_seed0.json,ff980ebc52d2f20a07d804894ba5ed1f7bb0eb74,numerical reconstruction,retained
+reports/evaluation/standard_seed1.json,eb7705d6693f2272ff7eb95a97f33d8cb1b228af,numerical reconstruction,retained
+reports/evaluation/standard_seed2.json,971630051564ab9b230a7f204e74e0ac3e4ac0fc,numerical reconstruction,retained
+reports/evaluation/standard_seed3.json,6335fea666bea25895438b091dc7c95fc7078fec,numerical reconstruction,retained
+reports/evaluation/standard_seed4.json,0bd93249f7a2afecd8830518a71b834a70c455d4,numerical reconstruction,retained
+reports/evaluation/standard_seed5.json,4996d76037350b2f166f0edfa77b576bc78033d5,numerical reconstruction,retained
+reports/evaluation/uniform_block_seed0.json,7e9dc64e05259089a60acc62a1de5b9e8ddc10be,numerical reconstruction,retained
+reports/evaluation/uniform_block_seed1.json,978108ac4d95bf6b56a8b862a13bd7b5a56f273d,numerical reconstruction,retained
+reports/evaluation/uniform_block_seed2.json,c04d18a41cc0d1a8d30414f46d6ced8baa9956e0,numerical reconstruction,retained
+reports/execution.md,db0cf7aa46543446ea2cfa5fbed0e80bf83796ed,"documentation, methods or rendered publication",revised
+reports/experiments.csv,9592717f09f99974fb68ed40348408bad6342690,numerical reconstruction,retained
+reports/experiments/block_seed0.md,14d46e73d3fc85ce48dbf9292d1b35f9f9dbf9bc,run metadata and measured scores,revised
+reports/experiments/block_seed1.md,b76de2b489c0f7bb417cb641e1df785629b4146b,run metadata and measured scores,revised
+reports/experiments/block_seed2.md,b0878c718559bde900b3f0698beee6a6fddce1b6,run metadata and measured scores,revised
+reports/experiments/block_seed3.md,d6e72950535a176065f4a2cc8fd1b28422300e0c,run metadata and measured scores,revised
+reports/experiments/block_seed4.md,453f8f04abecb71c4374ee8bea406f702bd34f3e,run metadata and measured scores,revised
+reports/experiments/block_seed5.md,8e3ef80abd4d10d15bac611a52c753f2d3c73a03,run metadata and measured scores,revised
+reports/experiments/full_seed0.md,252f4f0c7c8aca443edc2521e996b55cf6a1f113,run metadata and measured scores,revised
+reports/experiments/full_seed1.md,58ad4d1e6cf913e9908bc39c91f2bf8fbecdaf52,run metadata and measured scores,revised
+reports/experiments/full_seed2.md,f7dad7f85f456f96509ed518d873bef050087e12,run metadata and measured scores,revised
+reports/experiments/standard_seed0.md,f09d9967af370652d32d6608f82cda4cb8f6165d,run metadata and measured scores,revised
+reports/experiments/standard_seed1.md,2e5fa5f58b811b5e0e48309dc2454b65e99fdf1d,run metadata and measured scores,revised
+reports/experiments/standard_seed2.md,a9306a8888137f0a1b25f8420d2c8af0232cf3ae,run metadata and measured scores,revised
+reports/experiments/standard_seed3.md,f268f73f56a9783bf4f79988f974beaff48226e0,run metadata and measured scores,revised
+reports/experiments/standard_seed4.md,b7370f2b9b13a86345413967f8b03efe74a03645,run metadata and measured scores,revised
+reports/experiments/standard_seed5.md,950fd6199947c2abbac574c48134588c782deee4,run metadata and measured scores,revised
+reports/experiments/uniform_block_seed0.md,a5055ba3214289e5d98551cf43e5875f15cee67c,run metadata and measured scores,revised
+reports/experiments/uniform_block_seed1.md,7ed5a7b4d8ac82ae39200aef9603c9f105614e59,run metadata and measured scores,revised
+reports/experiments/uniform_block_seed2.md,5a8be1c615b9c192aefe0b1113aaf086b2f82ad8,run metadata and measured scores,revised
+reports/figures/architecture.png,6c550cdbd02054fb1ded01a0bf6c636350c001dd,visual comparison or historical screenshot,retained
+reports/figures/control_comparison.pdf,183d4f113ce95b5223e86f095b4dfbc0c6c909a7,"documentation, methods or rendered publication",retained
+reports/figures/control_comparison.png,2f43bd9d297e05ae4ec6f3635a48374f704cbf6b,visual comparison or historical screenshot,retained
+reports/figures/field_comparison.pdf,fc71040e53b3cb297f6e5e57412ad28837392971,"documentation, methods or rendered publication",retained
+reports/figures/field_comparison.png,9f1a6e5a60a940301813374fe903d7e91f6fb7dd,visual comparison or historical screenshot,retained
+reports/figures/forecast_errors.pdf,50ab353c1dae5f75f78f1b6647ff63eb7f189a55,"documentation, methods or rendered publication",retained
+reports/figures/forecast_errors.png,165b91e972cd40b7a81117722f4b9c48b32bfbb6,visual comparison or historical screenshot,retained
+reports/figures/initialization_block.pdf,424ac5210dac1a7945bdc94186428ff7bda25763,"documentation, methods or rendered publication",retained
+reports/figures/initialization_block.png,319630fcc8331e9487d89a06f6e82928b0cca4f4,visual comparison or historical screenshot,retained
+reports/figures/initialization_full.pdf,a760687b38bf50bf401ccba9554babcc9a0c6167,"documentation, methods or rendered publication",retained
+reports/figures/initialization_full.png,9456bcd5c262c893f7df8df988125eda948a95c3,visual comparison or historical screenshot,retained
+reports/figures/initialization_standard.pdf,d4a7de2416682fc3d6036b91884c11b1f58bcb8c,"documentation, methods or rendered publication",retained
+reports/figures/initialization_standard.png,05cc6ab150905401597fedb492c6a268e9851cdb,visual comparison or historical screenshot,retained
+reports/figures/initialization_uniform_block.pdf,e1b2c495a0a181731b62317d457c7f14c6244b36,"documentation, methods or rendered publication",retained
+reports/figures/initialization_uniform_block.png,6584614bff08bafbf77217538591f0edcbbe0b09,visual comparison or historical screenshot,retained
+reports/figures/learning_curves.pdf,ec8e1ba454fcba983945af2551cf45a3065c6b32,"documentation, methods or rendered publication",retained
+reports/figures/learning_curves.png,faa8122e9f1e18807ed75deae414bbcc268e1b77,visual comparison or historical screenshot,retained
+reports/figures/paired_effects.pdf,877f3c4277666db572c0ed2df6ff91c448ba026e,"documentation, methods or rendered publication",retained
+reports/figures/paired_effects.png,34d28d7de2e3a27f0b55b963d73b81e33da93bc9,visual comparison or historical screenshot,retained
+reports/figures/power_sensitivity.pdf,2c4dae12fc24185e4d4fc821660fc27ebe3d83f3,"documentation, methods or rendered publication",retained
+reports/figures/power_sensitivity.png,cb32a96719fe6ec86781d33ca94aaf1bbd97319d,visual comparison or historical screenshot,retained
+reports/figures/routing_block_seed0.pdf,67106fa607affd9a8e166a01d73d5dcd0ce53b61,"documentation, methods or rendered publication",retained
+reports/figures/routing_block_seed0.png,89c58d006ffce2e8b6587fe959cb8e880a5b0bb5,visual comparison or historical screenshot,retained
+reports/figures/routing_full_seed0.pdf,54304e1eca8d9c7d11885aaaab4040736a7fbcca,"documentation, methods or rendered publication",retained
+reports/figures/routing_full_seed0.png,37fd328117646271f302b2d62e22cb21b33ac618,visual comparison or historical screenshot,retained
+reports/final-verification.md,d04ecfd550900a7d2f1b3919c2965c5911f3fad3,prior review or historical receipt retained separately,excluded as evidence
+reports/final_metric_audit.json,559323250210e96510484e4524e5eccb9acb4810,prior review or historical receipt retained separately,excluded as evidence
+reports/frozen_protocol.json,0367934c65dabe341d5f0e0215ed33e3e5be3701,"configuration, manifest or recorded artifact",retained
+reports/gpu_budget.json,91de856eb0c59b09ceaaf5a563fd310d9834d588,"configuration, manifest or recorded artifact",retained
+reports/gpu_verification.json,e2cfa1f7690926935e88ef10d237f480116688f3,prior review or historical receipt retained separately,excluded as evidence
+reports/interpretation.md,3961ddc8285cbabb7b8963f4392f0841911540e5,"documentation, methods or rendered publication",revised
+reports/intervention_accuracy_summary.csv,b4522a03e7a5d85ea636db620868306f549ef504,numerical reconstruction,retained
+reports/interventions.csv,22406096951df3b7e81d8f0da9d38885c9f8d5dd,numerical reconstruction,retained
+reports/metrics.csv,0692575a6f77da8c180bfe54d68ac9b4a6dee395,numerical reconstruction,retained
+reports/parameter_metrics.csv,ff260d7ab5a5214aedc44fb1363593de97c28029,numerical reconstruction,retained
+reports/physical_diagnostics.csv,effdd167d44431ac9dcf2af66a1942249ee773e9,numerical reconstruction,retained
+reports/plan_completion_recheck.json,0851fe9c76019a361638102353452ba7a38a3acf,prior review or historical receipt retained separately,excluded as evidence
+reports/power_sensitivity.csv,39e5832daf62feee6eadc597db2c38942c7acd6d,numerical reconstruction,retained
+reports/power_sensitivity.json,d5fcd1dbf374fc16e5f2956d21df21bd78e62c0b,"configuration, manifest or recorded artifact",retained
+reports/primary_analysis.json,02075a73b9edcde152f6a2735ed97a733d9bb73c,"configuration, manifest or recorded artifact",retained
+reports/profiling.md,9bb1264fe1947152b913ed33c87c4663648d329d,"documentation, methods or rendered publication",retained
+reports/public_deployment.json,c51ff50beda6801fa21d7f2134b0199db70f14ef,prior review or historical receipt retained separately,excluded as evidence
+reports/publication.json,c7ffef2742f887ac03422be005dbc0dd0df7531d,"configuration, manifest or recorded artifact",retained
+reports/radiative_headline_verification.json,d5fd959eac14099b80d9da255849983cf7006aa0,prior review or historical receipt retained separately,excluded as evidence
+reports/radiative_highlight.json,8602dc83a59d2b4108c3a1311198904359c5fcb9,"configuration, manifest or recorded artifact",revised
+reports/release_artifacts.json,71f1a4bbb3de37a41db8876a9101df9a1fba5194,prior review or historical receipt retained separately,excluded as evidence
+reports/reviews/2026-12-09-readme-format-audit.md,cefc90889cab752c48dba7f13c3a6c62ec27aba3,prior review or historical receipt retained separately,excluded as evidence
+reports/rollout_stability.csv,3fb29417e1c5dd97d3f54da8e3e85bd6b4dcb2a1,numerical reconstruction,retained
+reports/source_manifest.json,2c14efdf07465060ba404922da845c7c5fe5d945,"configuration, manifest or recorded artifact",retained
+reports/summary.md,fe3ecd1a763411240bd017585f6c1863a70adeb9,"documentation, methods or rendered publication",revised
+reports/training_completion.json,4b4d4115369c61194f33c385e45a8655b7a616f5,"configuration, manifest or recorded artifact",retained
+reports/untrained/accuracy_summary.csv,7e63fed786cc8d99bbcaf023e709467df6297c17,numerical reconstruction,retained
+reports/untrained/comparison.csv,37477c96adcebaab35080c3b764323d8114e89c2,numerical reconstruction,retained
+reports/untrained/evaluation/block_seed0.json,4eb86d184218804bfde2aca7187853cea1c9734c,numerical reconstruction,retained
+reports/untrained/evaluation/block_seed1.json,22e2576c421a2f1a863cd62877cd25020bae4d26,numerical reconstruction,retained
+reports/untrained/evaluation/block_seed2.json,6440f5af3db0420b67743d8c29ba1e328cf2c0a4,numerical reconstruction,retained
+reports/untrained/evaluation/block_seed3.json,b3d26f54aa40bd49243dab8dbb10c3e7deae00f6,numerical reconstruction,retained
+reports/untrained/evaluation/block_seed4.json,31b2f5e01ad94e1f56f55bd5a1993da1599e56f0,numerical reconstruction,retained
+reports/untrained/evaluation/block_seed5.json,2f4f0122f9dd66fd41f68259f3d97169f4a9a308,numerical reconstruction,retained
+reports/untrained/evaluation/full_seed0.json,8fba34f180b21abb2aaeb1abd90aa578beb945d2,numerical reconstruction,retained
+reports/untrained/evaluation/full_seed1.json,6c9617204cd32a5eaa3d31f2cbeae72634292c1c,numerical reconstruction,retained
+reports/untrained/evaluation/full_seed2.json,0dbce3251b36cdd25ef9a1566e6e5b34e6433b56,numerical reconstruction,retained
+reports/untrained/evaluation/standard_seed0.json,cecaaaa36378d45ae3c6ce12c6173096ad45126a,numerical reconstruction,retained
+reports/untrained/evaluation/standard_seed1.json,13eaeab3248731d6369f0c3733c9b719a5ac96cd,numerical reconstruction,retained
+reports/untrained/evaluation/standard_seed2.json,04808ae92e5158510227822786433cef7cedee9b,numerical reconstruction,retained
+reports/untrained/evaluation/standard_seed3.json,6fc521ec47582e1ee84ea9b9eb51041d4f09578e,numerical reconstruction,retained
+reports/untrained/evaluation/standard_seed4.json,d017a427cc934e354688cc1a294c73b23d3d8904,numerical reconstruction,retained
+reports/untrained/evaluation/standard_seed5.json,935f57e996d17e1411448e007fb2eb01303a6d37,numerical reconstruction,retained
+reports/untrained/evaluation/uniform_block_seed0.json,293061e55a7d887a51fa065f5a1818545937cc64,numerical reconstruction,retained
+reports/untrained/evaluation/uniform_block_seed1.json,557a0b3ea818de8e7820b730c85c5ddf7a662bdb,numerical reconstruction,retained
+reports/untrained/evaluation/uniform_block_seed2.json,1c631fdc754113d411ae1f5a512c88a80cd5c9da,numerical reconstruction,retained
+reports/untrained/experiments.csv,315da1d77388fd689f296001bc1f7809a9f253dc,numerical reconstruction,retained
+reports/untrained/metrics.csv,6198f3341a16c52344eb604428513e11a6f00cce,numerical reconstruction,retained
+reports/untrained/runs/block_seed0.md,b7a30becaec7f25db3be516494f662cff42b7cab,run metadata and measured scores,retained
+reports/untrained/runs/block_seed1.md,870b2f4c9c20775a8729432321dd53c83ccf72cb,run metadata and measured scores,retained
+reports/untrained/runs/block_seed2.md,d05c8cfd3f5f49f9de06bd1be1a9603502a2fc1f,run metadata and measured scores,retained
+reports/untrained/runs/block_seed3.md,0201738786fe0595d79df55e8a9102db69602c1c,run metadata and measured scores,retained
+reports/untrained/runs/block_seed4.md,186e2c94aebcb92d7c25624deaebdff4fab74960,run metadata and measured scores,retained
+reports/untrained/runs/block_seed5.md,1e8e697129574df4e1069dee8e3ccc25872c01cd,run metadata and measured scores,retained
+reports/untrained/runs/full_seed0.md,e9805798d645f182abd27b99c220feaa04ba7b3e,run metadata and measured scores,retained
+reports/untrained/runs/full_seed1.md,d028dccd67b16f8952985e26a758d9cc4d07b441,run metadata and measured scores,retained
+reports/untrained/runs/full_seed2.md,acd71b1e16b01a073f3dde76bf31801a835fb739,run metadata and measured scores,retained
+reports/untrained/runs/standard_seed0.md,09ad08462e1513dc1bfed0bb165fb654328820cb,run metadata and measured scores,retained
+reports/untrained/runs/standard_seed1.md,46a7cb4ff6f2dad30522184151e669951b211733,run metadata and measured scores,retained
+reports/untrained/runs/standard_seed2.md,62e612324c6e8e1d58518cd59db799f814055612,run metadata and measured scores,retained
+reports/untrained/runs/standard_seed3.md,fa7a0c48ad2a0710daa6918e14d87fe1499e6492,run metadata and measured scores,retained
+reports/untrained/runs/standard_seed4.md,37431818fbc6071e89fa38d5bf7c2f608e7922c3,run metadata and measured scores,retained
+reports/untrained/runs/standard_seed5.md,6c65c51504c027f3e196d6cfa4a08a8e9e4471a4,run metadata and measured scores,retained
+reports/untrained/runs/uniform_block_seed0.md,b20c5aadd639e0e5ccfb77b8e8568591d1fd8d12,run metadata and measured scores,retained
+reports/untrained/runs/uniform_block_seed1.md,6ef6f70786b7542e0272a02f30d3e496e9d8a325,run metadata and measured scores,retained
+reports/untrained/runs/uniform_block_seed2.md,8219542ee7aeaeb718a63106ea0acbef4fc41740,run metadata and measured scores,retained
+reports/untrained/summary.md,6737d164a095ad5f28126c5057e1126c9f05780a,"documentation, methods or rendered publication",retained
+reports/untrained_baseline_verification.json,40840a2ff92dfc72144b70784086851cfc30e91e,prior review or historical receipt retained separately,excluded as evidence
+reports/videos/README.md,1ffa9f4e6194f95f234d3422689e80acf01ea4a7,"documentation, methods or rendered publication",revised
+reports/videos/block_seed0_rayleigh_benard_uniform.mp4,67aba24ead1ec437b84d8cfb952954b2e02fa613,visual comparison or historical screenshot,retained
+reports/videos/block_seed0_turbulent_radiative_layer_2D.mp4,fd304df8dc95d2aac7cfd0873063b1aed514090a,visual comparison or historical screenshot,retained
+reports/videos/standard_seed0_rayleigh_benard_uniform.mp4,091b258d5023f7f9980ba07fa8d30fe99b652b8d,visual comparison or historical screenshot,retained
+reports/videos/standard_seed0_turbulent_radiative_layer_2D.mp4,e1cd812808c760f1a3b24625f64cdfc9b4a7dd1f,visual comparison or historical screenshot,retained
+scripts/audit_final_metrics.py,370c419dc4b6f7b91f0ee057f88c157cda0e2a25,prior review or historical receipt retained separately,excluded as evidence
+scripts/audit_untrained_baselines.py,b54b809504a5a697707c5dd17e5e4d98366f10bc,prior review or historical receipt retained separately,excluded as evidence
+scripts/vendor.py,7e5a7c2f99622e4d293537b2951feadac9c7b772,"implementation or test scope, see execution exclusions",retained
+scripts/verify_cuda_interventions.py,36319d0117eca50b496c869c8c3c9c5eb99596e9,"implementation or test scope, see execution exclusions",partial
+site/animations/initialized_convection.gif,a97f7c31c5cddb6fdb2ee84bbab0d2ea51b4f419,visual comparison or historical screenshot,retained
+site/animations/initialized_convection.png,4120698542daba432f014491fc49c59aa2476f0e,visual comparison or historical screenshot,retained
+site/animations/initialized_radiative_flow.gif,64abbd99194bed49f5dceb46437b7e2dc489746e,visual comparison or historical screenshot,retained
+site/animations/initialized_radiative_flow.png,8ee67d544a88935d33afc0e47f5d7145a7847545,visual comparison or historical screenshot,retained
+site/animations/interventions_convection.gif,e7179dff370f82a0fb153a279208a021dd5c707f,visual comparison or historical screenshot,retained
+site/animations/interventions_convection.png,58ceb0b5cd4ee70d2f530fca281d793ac44805ae,visual comparison or historical screenshot,retained
+site/animations/interventions_radiative_flow.gif,e69661ece9b319d0899298b70f37ba7ede33f4d2,visual comparison or historical screenshot,retained
+site/animations/interventions_radiative_flow.png,65b4b078f7d59ea38109009e9746808128c5320a,visual comparison or historical screenshot,retained
+site/animations/trained_convection.gif,b3263acd474f5ba56d7e93aa5678da9a15b44d4f,visual comparison or historical screenshot,retained
+site/animations/trained_convection.png,a6b2b3bb7b8fb3eea987af80a815a5a35d492ef6,visual comparison or historical screenshot,retained
+site/animations/trained_radiative_flow.gif,dcb359ea1b5067887504f2bbe27097b1a6c0c22a,visual comparison or historical screenshot,retained
+site/animations/trained_radiative_flow.png,0e6ba06f5af88fc593952946023fe5804c19ff8d,visual comparison or historical screenshot,retained
+site/app.js,a9ce7040cadee8004af5b48991c43cb14643d823,"viewer, exported data and paper",revised
+site/architecture.svg,b4f11671e274beee93681f84be36e1638f398a46,visual comparison or historical screenshot,retained
+site/control_comparison.png,2f43bd9d297e05ae4ec6f3635a48374f704cbf6b,visual comparison or historical screenshot,retained
+site/data/block_seed0_rayleigh_benard_uniform.json,8dfb4a0ca4c2b353d29c7d9488e94c7d129fe1b2,"viewer, exported data and paper",retained
+site/data/block_seed0_turbulent_radiative_layer_2D.json,f8922b6a716a1aa15169058d25595420d443d623,"viewer, exported data and paper",retained
+site/data/full_seed0_rayleigh_benard_uniform.json,6bf99ba1ee9c0310f12cf6d1fa2134806962c231,"viewer, exported data and paper",retained
+site/data/full_seed0_turbulent_radiative_layer_2D.json,ec29bd2ebc168e6e23eeeae92c99d7a8b0efb0c2,"viewer, exported data and paper",retained
+site/data/standard_seed0_rayleigh_benard_uniform.json,21978bf32b51517f950d7504d56754b6027c2afb,"viewer, exported data and paper",retained
+site/data/standard_seed0_turbulent_radiative_layer_2D.json,c904cf11b8565ac7764fcf95f11982037d1e8eb7,"viewer, exported data and paper",retained
+site/data/study.json,13c41fd59a7aa44c9c2bab6bb9062d0b9afdb175,"viewer, exported data and paper",revised
+site/data/uniform_block_seed0_rayleigh_benard_uniform.json,c6968db48b92f1d804452394a87aaa258017a5aa,"viewer, exported data and paper",retained
+site/data/uniform_block_seed0_turbulent_radiative_layer_2D.json,e6f1c33679fd9eaccd9b26c28bfee4ef077ff71c,"viewer, exported data and paper",retained
+site/field_comparison.png,9f1a6e5a60a940301813374fe903d7e91f6fb7dd,visual comparison or historical screenshot,retained
+site/index.html,b58f7d6face0358c956ae741c615fa449be8bb7f,"viewer, exported data and paper",revised
+site/initialization_block.png,319630fcc8331e9487d89a06f6e82928b0cca4f4,visual comparison or historical screenshot,retained
+site/initialization_full.png,9456bcd5c262c893f7df8df988125eda948a95c3,visual comparison or historical screenshot,retained
+site/initialization_standard.png,05cc6ab150905401597fedb492c6a268e9851cdb,visual comparison or historical screenshot,retained
+site/initialization_uniform_block.png,6584614bff08bafbf77217538591f0edcbbe0b09,visual comparison or historical screenshot,retained
+site/paper.pdf,630e22a3a079e307ddc7a756c96ef6f2119b6cce,"viewer, exported data and paper",revised
+site/plotly.min.js,12ecc2003c7bbea0918d70eb5a65cc1ad8aedc83,dependency identity only,partial
+site/style.css,24be978effdcae40daa611f06999cf812ce8b4ef,"viewer, exported data and paper",revised
+src/gphyt_attnres_study/__init__.py,c6c1cf6853b34d833587f20d6656c1d03f1b0b37,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/__main__.py,3fea0d3c553655d21c4072692d259bcac46a99df,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/analysis.py,a51c9e87c34ede05faef6678acf842b07c88b456,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/animations.py,50b250466ccd29591e8f8a41e3dc627b29da61be,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/budget_watchdog.py,e8c8b7fc980126bd050d3a79226238ede42d237b,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/comparisons.py,840281fdf7d765d57a951d327e16ecb68bca1eb3,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/dashboard.py,178887ba133ff2efaff4c49aa93b0eec78138359,"implementation or test scope, see execution exclusions",revised
+src/gphyt_attnres_study/data.py,11ff31668a2cc7a07e3fd3ee44b231775bf76ac6,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/data_audit.py,ca35beb0753752c0733758d93be2981fb66c4ca7,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/evaluation.py,54904c9878d6e6b772043140de4dfda5fa619719,"implementation or test scope, see execution exclusions",revised
+src/gphyt_attnres_study/headlines.py,73f3ab4e0045d933be1ac76e61d076a30105c52f,"implementation or test scope, see execution exclusions",revised
+src/gphyt_attnres_study/markdown.py,d4f035d5f36d3553394e50d53de20fb270270598,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/model.py,a90d4fc8f7edcaa210ba5b57c3f2415c246cbbb1,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/pipeline.py,5750ec621bdf6ebf8fbbe405b2eee1014c1356c8,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/profiling.py,c10165ac864f6710f6c7a2e125a1799e8920e749,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/provenance.py,8fe998f0e7d15cc6f8856a98d5a38558b0d66aff,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/publishing.py,c6e599b1d3ab32bd576d11aa8d2e40f8371726c0,"implementation or test scope, see execution exclusions",revised
+src/gphyt_attnres_study/readme.py,97200f90865422678a4ba5004bd639588018b53f,"implementation or test scope, see execution exclusions",revised
+src/gphyt_attnres_study/reporting.py,1bd37f87833518881f4446b0a0d49a9b2e87e045,"implementation or test scope, see execution exclusions",revised
+src/gphyt_attnres_study/results.py,d23c48ac139cf6c5b3b8d2aaf55e1c488483552d,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/runtime.py,13785b84a8d9d98ae164825ec17943443fa0244d,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/summary_figures.py,4b26f44e716be20da3cbdc809ff4a54fdc215f06,"implementation or test scope, see execution exclusions",revised
+src/gphyt_attnres_study/training.py,f1110ee2afe0fb7616d7852b0609b7dd584a44eb,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/untrained.py,c54d2c69d84751eca44694387cf407301744e560,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/untrained_reporting.py,90a50354b9b5adb1678039e6b3028e3b0638f176,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/verification.py,6529e3b629fd2ad39ced40c9d1adabc987df1863,"implementation or test scope, see execution exclusions",retained
+src/gphyt_attnres_study/web_export.py,62f4c462d5b0a1af99772a7b8f4c18d8d6141248,"implementation or test scope, see execution exclusions",retained
+tests/test_animations.py,8631151a400110a7f6c5780b6aa0d4b6852a9874,"implementation or test scope, see execution exclusions",retained
+tests/test_command_logging.py,6ddd8c0e0438a569c9de7356c6df4d56707e10cc,"implementation or test scope, see execution exclusions",retained
+tests/test_comparisons.py,0f07514b224218520e53bf216cd98968e8e68497,"implementation or test scope, see execution exclusions",retained
+tests/test_control_reporting.py,b4c2ee6053884b9f202fca8eed72c1c05af961e8,"implementation or test scope, see execution exclusions",retained
+tests/test_data_audit.py,d7acb9fd01aeaad77c30516dccaa78b05465069e,"implementation or test scope, see execution exclusions",retained
+tests/test_data_runtime.py,1b8ae100023401b5c6d7372d17c14491839fe224,"implementation or test scope, see execution exclusions",retained
+tests/test_experiment.py,214fe1ac1cbdbbf76addb395240f77a929f820d9,"implementation or test scope, see execution exclusions",retained
+tests/test_headlines.py,2e4eb702519b54940907c7b2844c16db3f998828,"implementation or test scope, see execution exclusions",retained
+tests/test_intervention_precision.py,050b581536f6a9d421844369dc90880e4ff4515b,"implementation or test scope, see execution exclusions",retained
+tests/test_provenance.py,aa0773c20b2b6f90933ac23fee7d17d96c157889,"implementation or test scope, see execution exclusions",retained
+tests/test_readme.py,11c7f9242ea1ea0eec5b9cf7d532c94c3b2dcc6a,"implementation or test scope, see execution exclusions",revised
+tests/test_reporting.py,43b724b3a1f6c488db0cc52f494d67ef7323178d,"implementation or test scope, see execution exclusions",retained
+tests/test_residuals.py,310f0f15e09692abf924aee7d38a10a6b277e495,"implementation or test scope, see execution exclusions",retained
+tests/test_results.py,3bc34fa8674956e96adc53c54db5011dee2d084d,"implementation or test scope, see execution exclusions",retained
+tests/test_untrained.py,791075c17f2213cba1ba5b3fb5cdf18739dbf616,"implementation or test scope, see execution exclusions",retained
+tests/test_untrained_publication.py,e162188bf6050f1c9610fc20f1b72e3205c695a8,"implementation or test scope, see execution exclusions",retained
+tests/test_untrained_reporting.py,483d3238a2689fa9e3fca0f1bbf544b3d60a110c,"implementation or test scope, see execution exclusions",retained
+uv.lock,d58856f0cc095b8f5144cd9ba3b4eac2aa963c04,dependency identity only,partial
+vendor/FLA-LICENSE,7ced50191b7f5f0eec4e14114d2bc613922bc3b2,upstream provenance,retained
+vendor/GPHYT-LICENSE,45c495e6c847f72b06aa9dfe5e645c29be081859,upstream provenance,retained
+vendor/fla_attnres.py,2d83ae4f1a008917d3c20e8a06f0595f589dbada,upstream provenance,retained
+vendor/gphyt/__init__.py,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,upstream provenance,retained
+vendor/gphyt/models/__init__.py,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,upstream provenance,retained
+vendor/gphyt/models/model_specs.py,0e3fae84d077f43bedcdf5fd6bb578f4852ce68a,upstream provenance,retained
+vendor/gphyt/models/tokenizer/__init__.py,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,upstream provenance,retained
+vendor/gphyt/models/tokenizer/tokenizer.py,8a6470f5731fd8dfed1546bc44e24d0fa3ceef3a,upstream provenance,retained
+vendor/gphyt/models/tokenizer/tokenizer_utils.py,e9ed31272f06dcd83033b7a32b6d344c6fcf2e42,upstream provenance,retained
+vendor/gphyt/models/transformer/__init__.py,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,upstream provenance,retained
+vendor/gphyt/models/transformer/attention.py,15827b6cc2711c929dcd86af714e252fb64c265d,upstream provenance,retained
+vendor/gphyt/models/transformer/derivatives.py,db4f7f56ef4895130967fb3380653c24b0c4805c,upstream provenance,retained
+vendor/gphyt/models/transformer/model.py,73b8803d4469e30c5b4a2c05c2f6efb014dba29f,upstream provenance,retained
+vendor/gphyt/models/transformer/num_integration.py,6a7c45fe538950e6c7027c819bd0ed01d014a974,upstream provenance,retained
+vendor/gphyt/models/transformer/pos_encodings.py,0d9d8879365587c752eacaa0e2888411c26c9c3a,upstream provenance,retained
+vendor/provenance.json,604e3dce775cd0664f27f3794bc614c6b10da3ae,upstream provenance,retained

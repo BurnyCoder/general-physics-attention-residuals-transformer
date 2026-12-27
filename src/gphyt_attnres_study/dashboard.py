@@ -27,15 +27,15 @@ if statuses:
     st.subheader("Experiment status")  # Local: progress and failures precede numerical claims.
     st.dataframe(pd.DataFrame(statuses)[[column for column in ("run", "status", "step", "updates", "seconds", "peak_memory_bytes", "error") if any(column in row for row in statuses)]], hide_index=True, width="stretch")  # Local: only available fields are displayed; missing values remain missing.
 else:
-    st.info("No training runs have started. Preparation, tests, and prospective power results are shown below.")  # Global: never substitute synthetic scores for absent experiments.
+    st.info("No local training statuses were found. Published summaries below come from the repository’s saved reports.")
 tabs = st.tabs(["Errors and effects", "Learning and cost", "Fields and routing", "Protocol and power"])  # Local: separate independent inspection tasks without duplicating evidence.
 
 with tabs[0]:
     summary = read_json(PROJECT / "reports/primary_analysis.json", {})  # Local: analysis owns the inferential calculation.
     if summary.get("status") == "complete":
         st.metric("Preregistered two-dataset Block improvement", f"{100 * summary['improvement']:.2f}%")  # Local: distinguish primary paired inference from the descriptive radiative headline.
-        st.write({"95% CI (%)": [100 * value for value in summary["improvement_ci95"]], "Exact paired p": summary["permutation_p"], "Independent pairs": summary["n_pairs"]})  # Global: uncertainty accompanies the effect.
-        st.caption("Completed-study interpretation: all trained variants lose to persistence on convection under the fixed metric, and radiative forecasts frequently have negative density. The relative gain does not establish a reliable physics surrogate; see reports/interpretation.md.")  # Local: show the observed absolute failures alongside the relative architecture effect.
+        st.write({"95% CI (%)": [100 * value for value in summary["improvement_ci95"]], "Exact paired p": summary["permutation_p"], "Paired seeds": summary["n_pairs"]})  # Global: uncertainty accompanies the effect.
+        st.caption("The published study found higher mean 12-step error than persistence for every trained model on convection. Radiative forecasts frequently had negative density. [Interpretation and limitations](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/main/reports/interpretation.md)")
     else:
         st.warning("Primary inference is unavailable until all six paired endpoints are finite and evaluated.")  # Global: undefined estimates are explicit.
     path = PROJECT / "reports/metrics.csv"  # Local: one normalized table is shared with the paper.
@@ -50,7 +50,7 @@ with tabs[0]:
     initial_path = PROJECT / "reports/untrained/comparison.csv"  # Global: additional zero-update controls remain separate from the primary analysis.
     if initial_path.exists():
         st.subheader("Initialized versus trained models (post-hoc)")  # Local: make the added control's timing and stage explicit.
-        st.caption("Zero versus 3,175 optimizer updates; matching architecture, original seeds, and complete test population. The Fields tab includes the saved untrained forecasts. Missing estimates remain undefined.")  # Global: avoid confusing reconstruction with historical step-zero archives or new confirmatory evidence.
+        st.caption("Zero updates versus the fixed training endpoint. Rows use the same architecture, seeds and test population. The Fields tab includes the saved untrained forecasts. Missing estimates remain undefined.")  # Global: avoid confusing reconstruction with historical step-zero archives or new confirmatory evidence.
         st.dataframe(pd.read_csv(initial_path), hide_index=True, width="stretch")  # Local: the README, paper, Pages, and dashboard share one measured comparison table.
     intervention_path = PROJECT / "reports/interventions.csv"  # Local: analysis constructs correctly matched within-model subsets.
     if intervention_path.exists():
@@ -71,9 +71,9 @@ with tabs[1]:
                 st.warning(f"Incomplete log line in {name}; refresh after the active write.")  # Local: do not crash on a concurrent append.
     if rows:
         frame = pd.DataFrame(rows).drop_duplicates(["run", "step"], keep="last")  # Local: resumed replay of unsaved updates is shown once, while raw logs remain intact.
-        st.plotly_chart(px.line(frame, x="step", y="loss", color="run", log_y=True, title="Training MSE (log scale; every recorded update)"), width="stretch")  # Local: logarithmic scale is labeled explicitly.
-        st.plotly_chart(px.line(frame, x="step", y="gradient_norm", color="run", log_y=True, title="Gradient norm before clipping"), width="stretch")  # Global: stability evidence accompanies fit.
-        st.plotly_chart(px.box(frame, x="run", y="seconds", title="End-to-end seconds per optimizer update"), width="stretch")  # Local: runtime variation is visible instead of a single favorable sample.
+        st.plotly_chart(px.line(frame, x="step", y="loss", color="run", render_mode="svg", log_y=True, title="Training MSE (log scale; every recorded update)"), width="stretch")  # Local: logarithmic scale is labeled explicitly.
+        st.plotly_chart(px.line(frame, x="step", y="gradient_norm", color="run", render_mode="svg", log_y=True, title="Gradient norm before clipping"), width="stretch")  # Global: stability evidence accompanies fit.
+        st.plotly_chart(px.box(frame, x="run", y="seconds", title="Timed optimizer update (seconds, excludes validation and checkpoints)"), width="stretch")  # Local: runtime variation is visible instead of a single favorable sample.
     st.caption("No reward curve: this study uses supervised next-frame regression, without reinforcement learning.")  # Global: do not invent an inapplicable metric.
 
 with tabs[2]:
@@ -86,20 +86,27 @@ with tabs[2]:
     files = sorted((root() / "visuals").glob("*.npz"))  # Local: visualization data originate from predetermined evaluation cases.
     if files:
         chosen = st.selectbox("Saved rollout", files, format_func=lambda path: path.stem)  # Local: compare available measured predictions.
-        arrays = np.load(chosen)  # Local: compressed numerical arrays contain no executable pickle objects.
-        channel = st.selectbox("Field", np.flatnonzero(arrays["active"]).tolist(), format_func=lambda value: ["Pressure", "Density", "Buoyancy", "Velocity x", "Velocity y"][value])  # Global: missing fields are excluded from the selector.
-        step = st.slider("Predicted frame", 1, len(arrays["truth"]), 12) - 1  # Local: display one-based horizon labels.
-        truth, prediction = arrays["truth"][step, ..., channel], arrays["prediction"][step, ..., channel]  # Local: same field and time for both views.
-        minimum, maximum = float(np.nanmin(truth)), float(np.nanmax(truth))  # Local: common target-derived color limits enable honest visual comparison.
+        with np.load(chosen, allow_pickle=False) as arrays:
+            channel = st.selectbox("Field", np.flatnonzero(arrays["active"]).tolist(), format_func=lambda value: ["Pressure", "Density", "Buoyancy", "Velocity x", "Velocity y"][value])  # Global: missing fields are excluded from the selector.
+            series = np.stack([arrays[key][..., channel] for key in ("truth", "prediction")])
+        step = st.slider("Predicted frame", 1, series.shape[1], 12) - 1
+        series[~np.isfinite(series)] = np.nan  # Leave missing cells blank in every panel.
+        truth, prediction = series[:, step]
+        # Plotly expects [row, column]. Convert stored [x,y] into ascending horizontal x and vertical y.
+        # https://plotly.com/python-api-reference/generated/plotly.express.imshow
+        axes = dict(origin="lower", labels={"x": "x grid index", "y": "y grid index"})
+        st.caption("Training-standardized units. One color range spans truth and predictions over this whole rollout. Blank cells indicate nonfinite values.")
+        limits = dict(zmin=float(np.nanmin(series)), zmax=float(np.nanmax(series)), color_continuous_scale="Viridis")
         left, right = st.columns(2)  # Local: aligned truth/prediction panels.
-        left.plotly_chart(px.imshow(truth, zmin=minimum, zmax=maximum, title="Ground truth (training-standardized units)"), width="stretch")  # Local: explicitly label the units.
-        right.plotly_chart(px.imshow(prediction, zmin=minimum, zmax=maximum, title="Autoregressive prediction"), width="stretch")  # Global: do not autoscale each prediction to conceal amplitude errors.
-        st.plotly_chart(px.imshow(prediction - truth, color_continuous_scale="RdBu", color_continuous_midpoint=0, title="Signed prediction error"), width="stretch")  # Local: error remains separately inspectable.
+        left.plotly_chart(px.imshow(truth.T, **axes, **limits, title="Ground truth"), width="stretch")
+        right.plotly_chart(px.imshow(prediction.T, **axes, **limits, title="Prediction"), width="stretch")
+        st.plotly_chart(px.imshow((prediction - truth).T, **axes, color_continuous_scale="RdBu", color_continuous_midpoint=0, title="Signed error (prediction minus truth)"), width="stretch")
     routing_files = [path for path in (root() / "evaluation").glob("*.json") if read_json(path).get("routing")]  # Local: learned and intervention routing retain distinct files.
     if routing_files:
         chosen = st.selectbox("Routing experiment", sorted(routing_files), format_func=lambda path: path.stem)  # Local: select a real measured routing trace.
         route = read_json(chosen)["routing"][0]  # Local: predetermined first diagnostic window, not strongest-looking routing.
         trace = route["trace"]  # Local: each sublayer read reports a different causal source set.
+        st.caption(f"Token means for {route['dataset']}, trajectory {route['trajectory']}, window start {route['start']}.")
         heatmap = np.full((len(trace), max(row["sources"] for row in trace)), np.nan)  # Local: unavailable future sources remain blank, not zero-weight observations.
         for row in trace:
             heatmap[row["site"], :row["sources"]] = row["weights"]  # Local: align completed block/source indices across depth.
