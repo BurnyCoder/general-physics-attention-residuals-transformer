@@ -24,11 +24,12 @@ def window_means(rows, dataset, identities):
     return tuple(map(fmean, zip(*errors, strict=True)))
 
 
-def breakdown(folder):
+def breakdown(folder, *, measurements=None):
     """Cross-check each run before pooling. See docs/untrained-baselines.md for seed matching."""
-    read = lambda path: json.loads((folder / path).read_text(encoding="utf-8"))
-    records = read("data_manifest.json")["records"]
-    cfg = read("frozen_protocol.json")["config"]
+    # A full rebuild must use its own evaluation tree, even when the checkout has older copies.
+    source = folder if measurements is None else measurements
+    records = json.loads((folder / "data_manifest.json").read_text(encoding="utf-8"))["records"]
+    cfg = json.loads((folder / "frozen_protocol.json").read_text(encoding="utf-8"))["config"]
     samples = {d: {r["sha256"] for r in records if r["dataset"] == d and r["split"] == "test"} for d in cfg["data"]}
     results = []
     for stage, prefix in [("Trained", ""), ("Initialized", "untrained/"), ("Persistence", "")]:
@@ -37,7 +38,7 @@ def breakdown(folder):
             names = [mode] if stage == "Persistence" else [f"{mode}_seed{s}" for s in seeds]
             grouped = {d: [] for d in samples}
             for name in names:
-                data = read(f"{prefix}evaluation/{name}.json")
+                data = json.loads((source / f"{prefix}evaluation/{name}.json").read_text(encoding="utf-8"))
                 expected = "untrained_" + name if prefix else name
                 if data.get("run", "persistence") != expected or data.get("intervention"):
                     raise ValueError(f"Unexpected run in {name}")
@@ -54,9 +55,9 @@ def breakdown(folder):
     return pd.DataFrame(results)
 
 
-def export_windows(folder=PROJECT / "reports"):
+def export_windows(folder=PROJECT / "reports", *, measurements=None):
     """Generate the CSV and manuscript table from identical, unrounded measurements."""
-    frame = breakdown(folder)
+    frame = breakdown(folder, measurements=measurements)
     frame.to_csv(folder / "window_errors.csv", index=False)
     frame["dataset"] = frame.dataset.map({"rayleigh_benard_uniform": "Convection", "turbulent_radiative_layer_2D": "Radiative"})
     frame["mode"] = frame["mode"].replace({"uniform_block": "uniform block", "persistence": ""}).str.title()

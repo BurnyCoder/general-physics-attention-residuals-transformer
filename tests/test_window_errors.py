@@ -1,7 +1,8 @@
 """Check the descriptive window breakdown without training or inference."""
 import pytest
 
-from gphyt_attnres_study.window_errors import window_means
+from gphyt_attnres_study.runtime import PROJECT
+from gphyt_attnres_study.window_errors import breakdown, window_means
 
 
 def example(errors, identity="A"):
@@ -26,3 +27,10 @@ def test_duplicate_trajectory_cannot_replace_missing_one():
     """Two copies of the same trajectory still count as missing evidence."""
     with pytest.raises(ValueError):
         window_means([example([1, 2, 3])] * 2, "flow", {"A", "B"})
+
+
+def test_missing_current_evaluations_cannot_fall_back_to_committed_runs(tmp_path):
+    """The release archive can be complete even when a reproduction has no measurements."""
+    with pytest.raises(FileNotFoundError) as exc:
+        breakdown(PROJECT / "reports", measurements=tmp_path)
+    assert exc.value.filename == str(tmp_path / 'evaluation/standard_seed0.json')

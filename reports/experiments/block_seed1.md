@@ -2,7 +2,9 @@
 
 Status: **complete**. Completed updates: 3175.
 
-Method, data, optimization rationale, fixed endpoints, and analysis assumptions are specified once in [the protocol](../../docs/protocol.md). This run shares its backbone initialization and data schedule with the other variants at the same seed.
+Method, data, optimization rationale, fixed endpoints, and analysis assumptions are specified once in [the protocol](../../docs/protocol.md). This run uses the paired initialization and data schedule for its seed.
+
+[Archived trajectory and window errors](../evaluation/block_seed1.json)
 
 ## Measured twelve-step errors
 

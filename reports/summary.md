@@ -1,14 +1,14 @@
 # Consolidated experiment record
 
-Generated 2026-10-26T17:40:49+00:00. 18/18 planned runs completed; primary inference status: **complete**.
+Generated 2026-12-27T22:07:38+00:00. 18/18 planned runs completed; primary inference status: **complete**.
 
-## GPhyT + Block Attention Residuals beats GPhyT without Attention Residuals and all other tested baselines on radiative flow
+## GPhyT with Block Attention Residuals has the lowest mean 12-step radiative-flow error among the tested models
 
-On this study's radiative-flow full test set, GPhyT + Block Attention Residuals has the lowest mean 12-step NMSE among all nine tested trained, initialized, and persistence models: 0.28917. That is 26.38% lower than GPhyT without Attention Residuals (0.39277) and 30.99% lower than persistence (0.41901).
+On the full radiative test split, GPhyT + Block Attention Residuals ranks first by mean 12-step normalized mean squared error (NMSE) at 0.28917 across four trained models, four initialized models and persistence. That is 26.38% lower than GPhyT without Attention Residuals (0.39277) and 30.99% lower than persistence (0.41901).
 
-This is a descriptive mean ranking, emphasized after results, not a win in every seed. Standard/Block use six seeds and Full/Uniform three; initialized controls are post-hoc. The preregistered two-dataset test remains separate and does not establish significance against every comparator. See [trained scores](accuracy_summary.csv) and [initialized scores](untrained/accuracy_summary.csv).
+This descriptive ranking was chosen for emphasis after seeing results. It varies by seed. Standard and Block use six seeds each, Full and Uniform Block use three each, and persistence has no seed. Initialized controls are post-hoc. The preregistered two-dataset test remains separate and does not establish significance against every comparator. See [trained scores](accuracy_summary.csv) and [initialized scores](untrained/accuracy_summary.csv).
 
-This is a from-scratch, supervised next-frame regression study. A **seed pair** is two models with matching initial backbone weights and training examples. **NMSE** divides spatial squared error by target energy; lower is better. A **rollout** repeatedly feeds predictions back as inputs. A **confidence interval** quantifies uncertainty under the stated seed-level assumptions, not a guarantee for unseen physics.
+This is a from-scratch, supervised next-frame regression study. A **seed pair** is two models with matching initial backbone weights and training examples. **NMSE** divides spatial mean squared error for each active field and step by the spatial mean squared training-standardized target plus 1e-6. Lower is better. See the [averaging order](../docs/protocol.md#primary-endpoint-and-inference). A **rollout** repeatedly feeds predictions back as inputs. A **confidence interval** quantifies uncertainty under the stated seed-level assumptions, not a guarantee for unseen physics.
 
 | Network | Depth composition | Algorithm/objective | Data/curriculum | Completion/accuracy |
 |---|---|---|---|---|
@@ -50,10 +50,10 @@ All models share twelve layers, width 192, MLP width 768, three heads, and 1x16x
 
 ## Interpretation and learnings
 
-See the [completed-study interpretation](interpretation.md) for the relative gain, severe convection failure against persistence, physical diagnostics, exploratory controls, and explicitly post-hoc metric decomposition. The numerical record here and that source-linked interpretation form the consolidated report.
+See the [completed-study interpretation](interpretation.md) for the relative gain, severe convection failure against persistence, physical diagnostics, exploratory controls, and explicitly post-hoc metric decomposition. See also the [independent review](reviews/independent-study.md) and [post-hoc comparison of all three forecast starts](window_errors.csv).
 
 The later user-requested [initialization-only baseline report](untrained/summary.md) compares all four architectures before and after training on matching seeds and test trajectories. These additional measurements are post-hoc; they do not change the original paired endpoint.
 
 ## Sources and audit
 
-See [method and prespecified decisions](../docs/protocol.md), [literature/code review](../docs/sources.md), [data preparation and initial-state reuse](data-preparation.md), [development learnings](development.md), and the [manuscript](../paper/main.tex). Raw data and checkpoints are excluded from Git; public checkpoint links appear in publication.json after a successful upload.
+See [method and prespecified decisions](../docs/protocol.md), [literature/code review](../docs/sources.md), [data preparation and initial-state reuse](data-preparation.md), [development learnings](development.md), and the [manuscript](../paper/main.tex). Raw data and checkpoints are excluded from Git; the [release receipt](publication.json) lists public checkpoint repositories.
