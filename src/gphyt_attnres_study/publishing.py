@@ -78,74 +78,11 @@ def stage_release(mode, frozen, prepared):
     shutil.copy2(PROJECT / "reports/frozen_protocol.json", folder / "frozen_protocol.json")  # Local: published settings match preregistration.
     shutil.copy2(PROJECT / "reports/data_manifest.json", folder / "data_manifest.json")  # Local: selected data hashes are public, raw data are not uploaded.
     shutil.copy2(PROJECT / "LICENSE", folder / "LICENSE")  # Local: retain the project license with released artifacts.
-    model_label = {"standard": "GPhyT-S without Attention Residuals (Standard baseline)", "block": "GPhyT-S with Block Attention Residuals", "full": "GPhyT-S with Full Attention Residuals", "uniform_block": "GPhyT-S with Uniform Block routing (fixed averaging)"}[mode]  # Global: distinguish the unchanged upstream baseline, learned routing, and fixed-averaging control directly on Hugging Face.
-    highlight = read_json(PROJECT / "reports/radiative_highlight.json")  # Local: use the same evidence-checked study headline as the paper and viewer.
-    lead = "\n**Study headline: " + highlight["title"] + ".**\n\n" + highlight["summary"] + "\n\n" + highlight["scope"] + "\n" if highlight else ""  # Global: baseline/control cards describe the study winner without relabeling their own architecture.
-    card = f"""---
-license: mit
-library_name: pytorch
-tags:
-- physics
-- simulation
-- attention-residuals
-- gphyt
----
-# {model_label}
-{lead}
-
-Final fixed-update checkpoints from the paired GPhyT Attention Residuals study by Libor Burian.
-The architecture uses twelve layers, width 192, MLP width 768, three heads, four context frames,
-128x64 fields, and five canonical channels. Mode: `{mode}`. Training updates: {frozen['updates']}.
-
-The [GPhyT without Attention Residuals baseline](https://huggingface.co/BurnyCoder/gphyt-attnres-standard)
-contains all six seeds (0–5). It keeps the original GPhyT additive residual connections and
-transformer self-attention. The primary Block Attention Residuals comparison uses the same
-six seeds, identical shared backbone initialization and paired training examples, AdamW and
-learning-rate schedule, effective batch size 16, BF16 autocast, and fixed update count.
-The models have matched training procedures and updates, not identical GPU time.
-The [baseline table and all-model physics-field examples](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer#readme)
-show the measured comparison; Full and Uniform Block use three exploratory seeds.
-
-## Use and evaluation
-
-Clone the [study repository](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer),
-install with `uv sync --locked`, and construct `make_model(config, residual_mode, seed)` from
-`gphyt_attnres_study.model`. Load `seedN/model.safetensors` with `safetensors.torch.load_file`.
-Normalize each active channel using this release's per-dataset `normalization.json`; absent
-channels remain zero and must be masked out of metrics and autoregressive feedback.
-The CLI evaluation phase and tests specify the exact inference and scoring procedure.
-
-Each `seedN/evaluation.json`, when available, reports measured one-step, 12-step, and 24-step
-errors. `runs.json` retains failed or omitted seeds. No unmeasured improvement is asserted here.
-These models were trained from scratch on the preregistered subset of
-[The Well](https://arxiv.org/abs/2412.00568), with official trajectory splits and train-only normalization.
-They are research surrogates, not numerical solvers or validated predictors for unseen physics.
-Coarse spatial resolution, a bounded local compute budget, and six primary seed pairs limit inference.
-The completed study finds a relative Block-versus-Standard error reduction, but all trained
-variants lose to persistence on convection under the fixed metric, and radiative predictions
-frequently have negative density. See the [measured interpretation](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/main/reports/interpretation.md)
-for effect sizes, uncertainty, exploratory controls, and absolute failures.
-Buoyancy is a separate channel and is not temperature.
-Training used BF16 autocast. Eligible FLA routing contractions inherit autocast despite explicit
-FP32 tensor casts; raw Block sums accumulate in the FP32 residual stream. The post-freeze
-precision-description disclosure and pre-evaluation intervention correction are documented in
-the [architecture audit](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/main/reports/architecture-audit.md).
-All held-out trajectories share their first frame with training at another physical parameter setting.
-The official-split evaluation does not establish generalization to entirely unseen initial conditions;
-see the repository's `reports/data-preparation.md` and `reports/data_audit.json` for the exact overlap audit.
-
-## Sources and attribution
-
-- [GPhyT paper](https://arxiv.org/abs/2509.13805) and [official MIT code](https://github.com/FloWsnr/General-Physics-Transformer).
-- [Attention Residuals](https://arxiv.org/abs/2603.15031) and [FLA MIT operator](https://github.com/fla-org/flash-linear-attention).
-- Exact pinned revisions, licenses, reports, and the paper are in the study repository.
-"""  # Global: model-card claims are bounded by the released artifacts and exact configuration.
-    initialized = stage_initializations(folder, mode, frozen)  # Local: include the optional measured zero-update baselines in the existing model collection.
+    from .cards import model_card  # Local: offline corrections and full releases share a template.
+    initialized = stage_initializations(folder, mode, frozen)
     if initialized:
-        shutil.copy2(PROJECT / "docs/untrained-baselines.md", folder / "untrained/protocol.md")  # Global: the post-hoc design and timing accompany the new weights.
-        card += f"\n## Initialization-only baselines (post-hoc)\n\n{sum(row['status'] == 'complete' for row in initialized)}/{len(initialized)} initialization-only evaluations completed. `untrained/seedN/model.safetensors` contains reconstructed initialized weights with **zero optimizer updates**, not a trained checkpoint. Use `untrained/config.json` and the same top-level normalization statistics. `untrained/seedN/evaluation.json` and `initialization_status.json` preserve exact hashes and measured scores. These user-requested controls were specified after the trained results were known and do not change the original confirmatory comparison. The original constructor and seeds reconstruct the states; historical step-zero files were not saved during training.\n\nSee the [initialized-versus-trained scores and field examples](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/main/reports/untrained/summary.md) for the complete measured comparison. Initialized Block and Uniform routing are identical for the same seed; do not count them as independent evidence.\n"  # Global: clearly distinguish stage, provenance, and post-result status on the public model card.
-        card += "\nIn these post-hoc 12-step comparisons, training lowers radiative-flow error for all four architectures, but increases convection error for Block, Full, and Uniform Block in every tested seed. GPhyT without Attention Residuals improves on both datasets. Final trained-model rankings therefore do not establish improvement over each architecture's own initialized state. These are descriptive findings on the fixed test population.\n"  # Global: disclose the newly measured training failure alongside the released initialized weights.
-    (folder / "README.md").write_text(card, encoding="utf-8")  # Local: each variant has a human-readable public model card.
+        shutil.copy2(PROJECT / "docs/untrained-baselines.md", folder / "untrained/protocol.md")
+    (folder / "README.md").write_text(model_card(mode, frozen, initialized), encoding="utf-8")
     return folder  # Local: the uploader sees only this allowlisted staging directory.
 
 
