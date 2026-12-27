@@ -100,11 +100,15 @@ def test_budget_watchdog_stops_a_noncooperating_work_unit(tmp_path):
         pytest.fail("The budget watchdog did not stop the noncooperating work unit")  # Local: an absent hard stop is a meaningful regression failure.
     assert result.returncode != 0  # Local: process termination must not masquerade as successful work.
     import time  # Local: the independent helper writes its final accounting after process teardown.
+    from filelock import FileLock  # Share the supervisor's lock during Windows file replacement. https://py-filelock.readthedocs.io/
+    lock = FileLock(str(path) + ".lock", timeout=3)
     for _ in range(30):
-        if read_json(path)["sessions"][-1]["status"] == "hard_budget_stop":
+        with lock:
+            status = read_json(path)["sessions"][-1]["status"]
+        if status == "hard_budget_stop":
             break  # Local: completion is recognized from durable evidence rather than a fixed sleep.
-        time.sleep(.1)  # Local: bound this file-publication race to three seconds without GPU execution.
-    assert read_json(path)["sessions"][-1]["status"] == "hard_budget_stop"  # Global: hard termination must retain auditable budget evidence.
+        time.sleep(.1)  # Release the lock between polls so the helper can publish its final record.
+    assert status == "hard_budget_stop"  # Global: hard termination must retain auditable budget evidence.
 
 
 def test_normal_budget_exit_cancels_only_its_supervisor(tmp_path):
