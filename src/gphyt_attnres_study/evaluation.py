@@ -37,7 +37,10 @@ def nmse_frames(prediction, target, active, epsilon=1e-6):
     """Local: spatial NMSE per frame and active field; global: match the prespecified standardized-space denominator."""
     difference = torch.where(active[:, None, None, None, :], prediction.double() - target.double(), 0.)  # Global: structurally absent fields cannot contaminate errors, even when their unused values are nonfinite.
     error = difference.square().mean(dim=(2, 3))  # Local: accumulate metrics in FP64 independently of inference precision.
-    energy = target.double().square().mean(dim=(2, 3)) + epsilon  # Local: stabilized target second moment, not centered test variance.
+    # Mask before squaring too. A missing target must not leave a NaN denominator
+    # because multiplying NaN by a zero field weight would still yield NaN.
+    observed = torch.where(active[:, None, None, None, :], target.double(), 0.)
+    energy = observed.square().mean(dim=(2, 3)) + epsilon
     values = ((error / energy) * active[:, None, :]).sum(-1) / active.sum(-1)[:, None]  # Local: fields are equally weighted within each example.
     return values.detach().cpu().numpy()  # Global: never carry metric tensors into model feedback.
 
