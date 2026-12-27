@@ -58,7 +58,8 @@ def radiative_panel(ax, facts, size):
     rows.sort(key=lambda item: item[1], reverse=True)  # Local: lowest error plotted at the top.
     for y, (label, value, low, high, mode, trained) in enumerate(rows):
         if low == low and high == high and low > 0:
-            ax.plot([low, high], [y, y], color=COLORS[mode], linewidth=2, alpha=0.6)  # Local: 95% t-interval over seeds.
+            # Keep narrow intervals visible below the marker even on the log scale.
+            ax.plot([low, high], [y - .29, y - .29], "|-", color=COLORS[mode], linewidth=1.6)
         marker = "D" if mode == "persistence" else "o"  # Local: shape separates the parameter-free baseline.
         ax.plot(value, y, marker, markersize=size * 0.75, color=COLORS[mode], markerfacecolor=COLORS[mode] if trained else "white", markeredgewidth=2)  # Local: hollow = untrained (post-hoc).
         ax.annotate(number(value), (value, y), xytext=(size * 0.7, size * 0.35), textcoords="offset points", fontsize=size * 0.85, color=INK)  # Local: direct value labels (contrast relief).
@@ -67,7 +68,7 @@ def radiative_panel(ax, facts, size):
         tick.set_fontweight("bold" if item[4] == "block" and item[5] else "normal")  # Local: emphasize the new method.
     ax.set_xscale("log")  # Local: values span more than an order of magnitude.
     ax.set_xlabel("Radiative-flow 12-step NMSE (log scale; lower is better)", fontsize=size * 0.9, color=INK)  # Local: explicit scale and direction.
-    ax.text(-0.62, -0.17, f"Filled = trained ({facts['frozen']['updates']:,} updates); hollow = untrained (post-hoc);\nline = 95% seed interval; diamond = persistence.", transform=ax.transAxes, va="top", fontsize=size * 0.8, color=MUTED)  # Local: encoding legend.
+    ax.text(-0.62, -0.17, f"Filled = trained ({facts['frozen']['updates']:,} updates). Hollow = untrained (post hoc).\nBar below dot = 95% t interval. Diamond = persistence.", transform=ax.transAxes, va="top", fontsize=size * 0.8, color=MUTED)
     ax.set_xlim(right=ax.get_xlim()[1] * 2.2)  # Local: room for value labels.
     style(ax, size)  # Local: shared styling.
 
@@ -83,7 +84,7 @@ def paired_panel(ax, facts, size):
     ax.axhline(0, color=INK, linewidth=0.8)  # Local: no-effect reference.
     ax.plot(range(len(improvements)), improvements, "o", markersize=size * 0.75, color=COLORS["block"])  # Local: one dot per paired seed.
     ax.set_xticks(range(len(improvements)), [f"seed {i}" for i in range(len(improvements))], fontsize=size * 0.85)  # Local: seeds are the replicates.
-    ax.set_ylim(min(-5, min(improvements) - 5), max(improvements) + 10)  # Local: zero always visible.
+    ax.set_ylim(min(0, low, *improvements) - 5, max(high, *improvements, 100 * primary["minimum_meaningful_improvement"]) + 10)
     ax.set_ylabel("Error reduction vs baseline (%)", fontsize=size * 0.9, color=INK)  # Local: direction stated.
     ax.text(0, -0.2, f"Dots: paired seeds. Line, band: estimate, 95% CI {low:.1f}–{high:.1f}%.\nDashed: preregistered {100 * primary['minimum_meaningful_improvement']:.0f}% threshold. Exact p = {primary['permutation_p']:.5f}.", transform=ax.transAxes, va="top", fontsize=size * 0.8, color=MUTED)  # Local: uncertainty legend.
     ax.grid(axis="y", color=GRID, linewidth=0.8)  # Local: horizontal grid for a vertical measure.
@@ -132,7 +133,7 @@ def setup_lines(facts):
     return [
         f"• Data: The Well, Rayleigh–Bénard convection + turbulent radiative layer, {cfg['resolution'][0]}×{cfg['resolution'][1]}, official splits ({test_trajectories(facts)} test trajectories).",
         f"• Task: {cfg['input_steps']} frames in → next frame out; free-running rollouts to {max(cfg['evaluation_horizons'])} steps; NMSE vs ground truth.",
-        f"• Backbone: official GPhyT-S ({cfg['layers']} layers, width {cfg['hidden_dim']}); variants differ only in residual composition: standard · Block AttnRes (new) · Full AttnRes · fixed Uniform Block (seeds {span(cfg['seeds'])} / {span(cfg['control_seeds'])}).",
+        f"• GPhyT-S ({cfg['layers']} layers, width {cfg['hidden_dim']}). Standard and Block AttnRes use seeds {span(cfg['seeds'])}. Full AttnRes and fixed Uniform Block use seeds {span(cfg['control_seeds'])}.",
         f"• Fair pairing: same initial backbone weights, same training examples, {frozen['updates']:,} updates each; {gpu_hours(facts):.1f} of {sum(cfg['gpu_hours'].values())} GPU-hours.",
         "• Controls: persistence, untrained models (post-hoc), uniform and random-shuffled routing on trained Block.",
     ]  # Local: every number from facts.
@@ -143,7 +144,7 @@ def caveat_lines(facts):
     negative = negative_density(facts)  # Local: positivity diagnostic.
     return [
         "• Radiative ranking is descriptive (unequal seeds; untrained controls post-hoc), not a significance claim vs every model.",
-        f"• Block predicts more negative densities than the baseline ({negative['block']:.1f}% vs {negative['standard']:.1f}% of cells).",
+        f"• Negative density over 24 radiative steps, mean cell fraction. Block {negative['block']:.1f}% vs standard {negative['standard']:.1f}%.",
         "• Learned vs fixed routing unresolved (mixed-sign seed effects); AttnRes variants cost more time and memory.",
         "• Small model, coarse grid, short training; test trajectories share initial frames with training at other parameters.",
     ]  # Local: limitations that bound every claim.
@@ -158,10 +159,11 @@ def titles(facts):
     """Local: claim headings shared by both images, numbers from facts."""
     primary = facts["primary"]  # Local: confirmatory result.
     favor = sum(effect < 0 for effect in primary["effects"])  # Local: seeds favoring Block.
+    direction = "lower" if primary["improvement"] > 0 else "higher" if primary["improvement"] < 0 else "change in"
     return dict(
-        radiative="Main result: radiative flow, 12-step error\nBlock has the lowest mean of all nine models",
-        paired=f"Preregistered two-dataset endpoint\n{100 * primary['improvement']:.1f}% lower error; {favor}/{len(primary['effects'])} paired seeds favor Block",
-        convection="Negative result: convection, 12-step error\nAll lose to persistence; training hurt routing",
+        radiative="Descriptive ranking, 12-step radiative flow\nBlock has the lowest mean of all nine models",
+        paired=f"Preregistered two-dataset endpoint\n{100 * abs(primary['improvement']):.1f}% {direction} error. {favor}/{len(primary['effects'])} paired seeds favor Block",
+        convection="Convection, 12-step error\nPersistence beats all four trained models",
     )  # Local: two-line headings fit their columns.
 
 
@@ -170,7 +172,7 @@ def x_summary(facts, path):
     size, head = 11.5, titles(facts)  # Local: base font size for a 1600×900 image; shared headings.
     fig = plt.figure(figsize=(16, 9), dpi=100, facecolor="white")  # Local: exactly 16:9 pixels.
     fig.text(0.012, 0.95, "Do Attention Residuals help a physics transformer? (GPhyT + Block AttnRes)", fontsize=24, fontweight="bold", color=INK)  # Local: headline question.
-    fig.text(0.012, 0.912, f"Controlled, preregistered comparison on two fluid simulations: {count(facts['primary']['n_pairs'])} paired seeds, untrained / fixed / random-routing controls, and a persistence baseline.", fontsize=13, color=MUTED)  # Local: subtitle.
+    fig.text(0.012, 0.912, f"Preregistered comparison with {count(facts['primary']['n_pairs'])} paired seeds on two fluid datasets. Untrained comparisons were added after seeing results.", fontsize=13, color=MUTED)
     heading(fig, 0.012, 0.835, "Setup", 14)  # Local: what was compared.
     text_panel(fig.add_axes([0.012, 0.47, 0.25, 0.36]), setup_lines(facts), size * 0.95, 52)  # Local: setup bullets.
     heading(fig, 0.012, 0.385, "Caveats", 14)  # Local: limitations.
@@ -193,7 +195,7 @@ def poster(facts, path):
     fig.text(0.012, 0.955, "Attention Residuals in the General Physics Transformer: a controlled GPhyT study", fontsize=34, fontweight="bold", color=INK)  # Local: names the architecture, not foundation-model scale.
     fig.text(0.012, 0.925, "Libor “Burny” Burian · Hypercurious Lab", fontsize=20, color=MUTED)  # Local: author and affiliation.
     motivation = [
-        "• Transformers add every layer's output to one residual stream with fixed unit weights.",
+        "• Standard GPhyT adds the output of each attention and MLP sublayer to the residual stream.",
         "• Attention Residuals (Kimi Team, 2026) replace that sum with learned softmax attention over earlier layers; on language models this is reported to curb hidden-state growth and dilution of layer contributions.",
         "• GPhyT (Wiesner et al., 2025) is a transformer that forecasts physical fields from context frames.",
         f"• Question: does Block AttnRes lower GPhyT's {facts['config']['evaluation_horizons'][1]}-step rollout error when seeds, training examples, and update count are held fixed?",

@@ -22,7 +22,9 @@ select:focus,input:focus,a:focus,button:focus { outline:3px solid #67c9c0; outli
 button { padding:10px 16px; margin-left:12px; border:1px solid var(--accent); border-radius:6px; color:var(--accent); background:white; cursor:pointer; } /* Local: animation playback has a visible native keyboard-accessible control. */
 #animation-image { width:100%; height:auto; } /* Local: preserve the scientific grid aspect ratio on desktop and mobile. */
 .chart { min-height:310px; width:100%; } /* Local: reserve stable space while Plotly loads. */
-.field-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; } /* Local: paired fields align horizontally on wide displays. */
+.field-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } /* Plotly should resize within each column. */
+.controls label, .controls select, .chart { max-width:100%; min-width:0; } /* Keep long rollout identifiers inside narrow screens. */
+[hidden] { display:none !important; } /* Preserve the loading state even for block-level images. */
 .table-wrap { overflow:auto; } /* Local: preserve all experiment columns on narrow screens. */
 table { width:100%; border-collapse:collapse; font-size:14px; } /* Local: compact parallel run comparison. */
 th,td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); } /* Local: rules associate values with rows. */
