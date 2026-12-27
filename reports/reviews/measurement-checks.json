@@ -1,0 +1,124 @@
+{
+  "primary": {
+    "n_pairs": 6,
+    "effects": [
+      -0.1466837515411973,
+      -0.2792059750393224,
+      -0.28820029239909273,
+      -0.4430340189388078,
+      -0.07947003323909113,
+      -0.4512263735091465
+    ],
+    "mean_log_ratio": -0.281303407444443,
+    "sd_log_ratio": 0.1509580961949144,
+    "improvement": 0.2452007109885831,
+    "improvement_ci95": [
+      0.11563251982290944,
+      0.35578593801520586
+    ],
+    "permutation_p": 0.03125
+  },
+  "tests": {
+    "rayleigh_benard_uniform": 15,
+    "turbulent_radiative_layer_2D": 9
+  },
+  "initial_train_matches_at_other_parameters": {
+    "rayleigh_benard_uniform": 15,
+    "turbulent_radiative_layer_2D": 9
+  },
+  "exploratory_12_step": {
+    "full_over_block": 0.8348632866605719,
+    "uniform_block_over_block": 1.0237629794234195,
+    "rayleigh_benard_uniform_shuffle": {
+      "mean_ratio": 2.6300866018012896,
+      "minimum_ratio": 1.6207882266633271
+    },
+    "rayleigh_benard_uniform_uniform": {
+      "mean_ratio": 2.5651823413076467,
+      "minimum_ratio": 1.8544428349567033
+    },
+    "turbulent_radiative_layer_2D_shuffle": {
+      "mean_ratio": 9.523585323040686,
+      "minimum_ratio": 4.653090081104642
+    },
+    "turbulent_radiative_layer_2D_uniform": {
+      "mean_ratio": 7.489570383006197,
+      "minimum_ratio": 2.746775513886391
+    },
+    "rayleigh_benard_uniform_standard": {
+      "improved_seeds": 6,
+      "ratio_of_means": 0.11200302985827762
+    },
+    "rayleigh_benard_uniform_block": {
+      "improved_seeds": 0,
+      "ratio_of_means": 3.671126788965166
+    },
+    "rayleigh_benard_uniform_full": {
+      "improved_seeds": 0,
+      "ratio_of_means": 13.812151106969468
+    },
+    "rayleigh_benard_uniform_uniform_block": {
+      "improved_seeds": 0,
+      "ratio_of_means": 3.211385782365741
+    },
+    "turbulent_radiative_layer_2D_standard": {
+      "improved_seeds": 6,
+      "ratio_of_means": 0.05594293719299124
+    },
+    "turbulent_radiative_layer_2D_block": {
+      "improved_seeds": 6,
+      "ratio_of_means": 0.5049275765563707
+    },
+    "turbulent_radiative_layer_2D_full": {
+      "improved_seeds": 3,
+      "ratio_of_means": 0.7682321509341208
+    },
+    "turbulent_radiative_layer_2D_uniform_block": {
+      "improved_seeds": 3,
+      "ratio_of_means": 0.6618150094593166
+    }
+  },
+  "intervention_settings": {
+    "rayleigh_benard_uniform": [
+      "Rayleigh_1e10_Prandtl_1",
+      "Rayleigh_1e10_Prandtl_1",
+      "Rayleigh_1e10_Prandtl_1",
+      "Rayleigh_1e10_Prandtl_1"
+    ],
+    "turbulent_radiative_layer_2D": [
+      "turbulent_radiative_layer_tcool_0.32",
+      "turbulent_radiative_layer_tcool_1.00",
+      "turbulent_radiative_layer_tcool_0.56",
+      "turbulent_radiative_layer_tcool_0.10"
+    ]
+  },
+  "evaluations": 49,
+  "recorded_gpu_seconds": 43951.955958399994,
+  "csv_rows": {
+    "accuracy_summary": 30,
+    "costs": 18,
+    "experiments": 18,
+    "intervention_accuracy_summary": 18,
+    "interventions": 72,
+    "metrics": 186,
+    "parameter_metrics": 864,
+    "physical_diagnostics": 155,
+    "power_sensitivity": 12,
+    "rollout_stability": 62,
+    "untrained/accuracy_summary": 24,
+    "untrained/comparison": 24,
+    "untrained/experiments": 18,
+    "untrained/metrics": 108
+  },
+  "trajectory_evaluations": 984,
+  "windows": 2952,
+  "logged_updates_checked": 57150,
+  "training_trajectories": 192,
+  "persistence_windows": 72,
+  "preview_windows": 98,
+  "radiative_target_cells": 5308416,
+  "negative_target_pressure": 0,
+  "negative_target_density": 0,
+  "negative_target_pressure_fraction": 0.0,
+  "negative_target_density_fraction": 0.0
+}
