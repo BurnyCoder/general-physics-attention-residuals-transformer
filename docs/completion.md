@@ -1,5 +1,11 @@
 # Completion checklist
 
+## Independent review, December 2026
+
+See the [current evidence and outstanding limits](../reports/reviews/independent-study.md). The entries below document the original release and later additions. Their page counts, test counts and publication receipts refer to those revisions.
+
+## October release history
+
 - [x] Pinned upstream code and licenses; environment locked
 - [x] Public protocol and initial implementation pushed before model execution
 - [x] Equation, gradient, integration, data-adapter, and resume tests pass (44 CPU tests including the final CLI logging regression; four pretraining budgeted full-scale CUDA checks)
@@ -25,6 +31,6 @@
 - [x] README restructured to the requested format with generated numbers (`uv run gphyt-study readme`), an X/Twitter summary image, a poster, a depth-routing graph, layman/expert explanations, a glossary, a run matrix, and a to-do list; no visualization removed and no GPU used ([audit](../reports/reviews/2026-12-09-readme-format-audit.md)).
 - [x] Final review, functional PRs merged, and all claims limited to measured scope ([release PR #9](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/pull/9) and [verification PR #10](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/pull/10), both merged)
 
-The [focused implementation review](review.md), [execution record](../reports/execution.md), and [final verification](../reports/final-verification.md) link each completed item to evidence. The original planned deliverables are complete; their charged GPU time was 11.745949 hours. The later initialization-only extension adds 0.462928 hours, bringing total usage to **12.208877 hours** under the unchanged phase allocations. Its separate checklist item records release completion. No synthetic fixtures enter public results. The findings remain conditional on the frozen scale, data, resolution, and training budget, and include major negative results.
+The [focused implementation review](review.md), [execution record](../reports/execution.md), and [final verification](../reports/final-verification.md) link each completed item to evidence. The original release recorded its deliverables as complete. In the archived ledger, the GPU time before the extension was 11.745949 hours. The later initialization-only extension adds 0.462928 hours, bringing total usage to **12.208877 hours** under the unchanged phase allocations. Its separate checklist item records release completion. No synthetic fixtures enter public results. The findings remain conditional on the frozen scale, data, resolution, and training budget, and include major negative results.
 
 A requested completion recheck on 2026-10-26 verified the actual files and public releases again: all 18 local and public checkpoint hashes, 57,150 update records, 31 evaluation files, unchanged scientific inputs, collection membership, and current public paper/data. The [machine-readable receipt](../reports/plan_completion_recheck.json) records the scope and outcomes. No additional model execution was needed.

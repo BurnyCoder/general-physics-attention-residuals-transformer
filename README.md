@@ -322,7 +322,7 @@ Both primary models use the same seeds **0–5**, identical shared backbone init
 | Persistence | Predict that nothing changes | Repeat the last context frame for every forecast step |
 | Rollout (autoregressive) | Keep predicting by feeding guesses back in | Each prediction replaces the oldest frame in the sliding context. No future target is fed back. |
 | NMSE | How wrong a forecast is, scaled by the size of the true field | Spatial MSE divided by mean squared standardized target plus a small stabilizer, per frame and field |
-| Paired seed | Two models started identically and shown the same data | Shared backbone initialization and sampler RNG; only the depth composition differs |
+| Paired seed | Two models with matching starting backbone weights and examples | Shared backbone initialization and sampler RNG; only the depth composition differs |
 | Log-error ratio | "How many times larger" an error is, on a log scale | `log(E_block / E_standard)`; averaged across datasets per seed for the primary endpoint |
 | Exact sign-permutation test | Checks whether all seeds leaning one way could be luck | Enumerates every sign flip of the paired effects to obtain an exact two-sided p-value |
 | Confidence interval (CI) | A plausible range for the true improvement | Student-t interval on seed log-ratios, back-transformed to percent; assumes independent, roughly normal seed effects |
