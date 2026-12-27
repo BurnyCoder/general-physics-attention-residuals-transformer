@@ -282,7 +282,7 @@ tests/test_command_logging.py,6ddd8c0e0438a569c9de7356c6df4d56707e10cc,"implemen
 tests/test_comparisons.py,0f07514b224218520e53bf216cd98968e8e68497,"implementation or test scope, see execution exclusions",retained
 tests/test_control_reporting.py,b4c2ee6053884b9f202fca8eed72c1c05af961e8,"implementation or test scope, see execution exclusions",retained
 tests/test_data_audit.py,d7acb9fd01aeaad77c30516dccaa78b05465069e,"implementation or test scope, see execution exclusions",retained
-tests/test_data_runtime.py,1b8ae100023401b5c6d7372d17c14491839fe224,"implementation or test scope, see execution exclusions",retained
+tests/test_data_runtime.py,1b8ae100023401b5c6d7372d17c14491839fe224,"implementation or test scope, see execution exclusions",revised
 tests/test_experiment.py,214fe1ac1cbdbbf76addb395240f77a929f820d9,"implementation or test scope, see execution exclusions",retained
 tests/test_headlines.py,2e4eb702519b54940907c7b2844c16db3f998828,"implementation or test scope, see execution exclusions",retained
 tests/test_intervention_precision.py,050b581536f6a9d421844369dc90880e4ff4515b,"implementation or test scope, see execution exclusions",retained
