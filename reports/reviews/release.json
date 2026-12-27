@@ -1,0 +1,115 @@
+{
+  "verified_utc": "2026-12-27T22:27:03+00:00",
+  "github": {
+    "repository": "BurnyCoder/general-physics-attention-residuals-transformer",
+    "starting_revision": "a4f6701c495aba5f7e592ce91c15c689f26290ba",
+    "study_revision": "9e9402e8a7ef827ef7b4d04ad113cefb9f58417d",
+    "pull_request": 27
+  },
+  "pages": {
+    "url": "https://burnycoder.github.io/general-physics-attention-residuals-transformer/",
+    "previous_revision": "2ce9e473ac6bb0d54dd9950e04e91782eb64c453",
+    "deployed_revision": "9e9402e8a7ef827ef7b4d04ad113cefb9f58417d",
+    "workflow": "https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/actions/runs/52180852426",
+    "deployment_id": 8889576894,
+    "sha256": {
+      "animations/initialized_convection.gif": "51896404c0fa373957f1e2e4f3bcae2e2e42962836e1b687abbeecba6045fe25",
+      "animations/initialized_convection.png": "f7d2d0f1ca550eb5c0c5146e3324d43cf8418d519c51c75e3713e74524dd47b3",
+      "animations/initialized_radiative_flow.gif": "2c48d10992d5fc295027ad4d38bbc759974e55f844345ae788e11d9748351e8d",
+      "animations/initialized_radiative_flow.png": "f501663a14ba799a52541882b8c94c57c4eee973cb4d48446436ab11b8bdb7e7",
+      "animations/interventions_convection.gif": "1d92c97b0baa013f9c9b04a23cef9d285cec382d952e637d5e5b255ed51f2a09",
+      "animations/interventions_convection.png": "5cd3ab22dc9471cd4011dfad629b363da5355531e40f37ba122fd195d46d7c55",
+      "animations/interventions_radiative_flow.gif": "ce90ae73a388e1774b8c9eeb9e0dd1038c9dbbc15d6b0e1b1c64ead82d3efbe7",
+      "animations/interventions_radiative_flow.png": "f8e09570159a43f29fa7934c08526ded17480a3f4a75c56b52b263e3b30f03c9",
+      "animations/trained_convection.gif": "585037fdddbaf080b72703e7cb5b371a1ab718560506eeb8397c7b778023ed78",
+      "animations/trained_convection.png": "6e6c6a1c105b035550ac0bd623b78e2b266e13310ccbd43e2b86a6284432a7af",
+      "animations/trained_radiative_flow.gif": "0f7d3698a487d6651f62a6214a9ea3777e7ec24970ac863b572c0b62c42be16b",
+      "animations/trained_radiative_flow.png": "d8d16764910f06090be4469ddddd920e7db731ccfdeed9aa7d13061d9e0950f1",
+      "app.js": "3f1a87d30f6956a3c46de3a7b4cdf5801d3d198e1f2995afdcf1a8a8ae974b9f",
+      "architecture.svg": "f0e7b5e27ee1714cf343271e9a8a9a549e2a2c9f646323745164c5d79b37144c",
+      "control_comparison.png": "a3c6de0c53420c27ec05cb8d15bdf0cb3f5946207d95ff38ca776227f0a86fa4",
+      "data/block_seed0_rayleigh_benard_uniform.json": "a90472331fdff8a8488b9724d612255de10866349f2baa28a0693a7448b8db4f",
+      "data/block_seed0_turbulent_radiative_layer_2D.json": "34874e246a02a90a6ba47c272436b56ca63322cc4fd7d8626220dd98f31114a9",
+      "data/full_seed0_rayleigh_benard_uniform.json": "171ffdb7b2b97164761907cb5925921ed372cc1d4da29d350107877af624f509",
+      "data/full_seed0_turbulent_radiative_layer_2D.json": "f8b961aa0a126593d8195f8efbfcd34e467710b6852dc254b186cf58d45d1957",
+      "data/standard_seed0_rayleigh_benard_uniform.json": "b65ce4b6191fab314e72e0d29605fb9353f74f3cafb7555eeb144667489e9877",
+      "data/standard_seed0_turbulent_radiative_layer_2D.json": "fbb89a202caa9949d34fd147dd5bfd28529824b872999ec237fe1aec58a865cf",
+      "data/study.json": "ea71b3bea17765bf3aa5615597d550127dff43b3f91c771b44a8b31075cb59ee",
+      "data/uniform_block_seed0_rayleigh_benard_uniform.json": "e5e5c0b0e67de628c31a12572d7f45a292939158ede042d1835f24286ad8061c",
+      "data/uniform_block_seed0_turbulent_radiative_layer_2D.json": "f38d7603f0c026a2c7e00223e1dc72124da286560fd65faba1b589619d303f3c",
+      "field_comparison.png": "185065609344d32901f97499a4c0c2ea2e6d16ff4500ced1a0ec745d9de04d5c",
+      "index.html": "f52c2912ccee3e2df72a112fab0853bc904677592ef6115a4b4008161ece4d8e",
+      "initialization_block.png": "381bc2752011a5c4061cd9ecd24a90e8d20e38419f9a48300272cc0833519e32",
+      "initialization_full.png": "c9515a1fd68ca5a8e46cd6f2797d809efd593858caaf90383826bf9ad8307fc0",
+      "initialization_standard.png": "5a3bacb694f98b4c4dd808a476d095183f36c53c6f2ff66a20a2f7ae35a9398a",
+      "initialization_uniform_block.png": "d1fe0fa64731b6381359fafe7944e26206fedae075e08aea911b2cfdcf3c2c28",
+      "paper.pdf": "9287c2f6a2485df50775152aa67de5681c82fd33eff23b5f5e534d993a9fa14a",
+      "plotly.min.js": "3b6e15d45dbb7fca5bd2094291e961ddc5472cd887009e6009a56dab668d721f",
+      "style.css": "756c71cd73e9433bb6a0ea9bea19d7932cbc957fe1e073b51c4e58675861f8aa"
+    }
+  },
+  "github_raw_sha256": {
+    "README.md": "7b76c16dc7b8d61c112e454a153f5317ff796799b94b7412b76e42d7bced6570",
+    "paper/main.pdf": "9287c2f6a2485df50775152aa67de5681c82fd33eff23b5f5e534d993a9fa14a",
+    "reports/reviews/independent-study.md": "9907233be3da726fb3bb79f600f12e8902d78821f47296ffbf109dd224ac25f6",
+    "reports/window_errors.csv": "f810fe898c4f651a8835e3bf898898d6ff6588cc07d08b3c39e83b865f9cc364"
+  },
+  "hugging_face": {
+    "collection": "BurnyCoder/gphyt-attention-residuals-6adee5fe6ceb5f9ae1ccb873",
+    "models": {
+      "standard": {
+        "repository": "BurnyCoder/gphyt-attnres-standard",
+        "before": "ba17c184d42e320719c15d60139bbce339730790",
+        "after": "25120d7972ce6d22ddfd72a228723b202f4a8b56",
+        "changed": [
+          "README.md"
+        ],
+        "unchanged_files": 52,
+        "unchanged_safetensors": 12,
+        "card_sha256": "a99a379c05e981010590195e227c918c8cf9902d741f194090574f11b672f252"
+      },
+      "block": {
+        "repository": "BurnyCoder/gphyt-attnres-block",
+        "before": "9c55a11175529ef2fc1abd957fa4fbe970262c51",
+        "after": "1463f3f0314b25354781980814861af26e2407e7",
+        "changed": [
+          "README.md"
+        ],
+        "unchanged_files": 52,
+        "unchanged_safetensors": 12,
+        "card_sha256": "c74a9ee677ffcfa2b8c3e809e943f80dbe4887309e50d28f47025a762e42b26e"
+      },
+      "full": {
+        "repository": "BurnyCoder/gphyt-attnres-full",
+        "before": "5db1f09941c546f1ba3e6ab31b45713e0f37ef95",
+        "after": "7bd936f678515ca0f35c14568cc2fd0c8b57fbaa",
+        "changed": [
+          "README.md"
+        ],
+        "unchanged_files": 31,
+        "unchanged_safetensors": 6,
+        "card_sha256": "b8f9280178ce81553e1e89c695ba49e255f9821bd24e687eb18c291c0fa22009"
+      },
+      "uniform_block": {
+        "repository": "BurnyCoder/gphyt-attnres-uniform-block",
+        "before": "85cee1181e65bba4f238407191f1184d4a06f65c",
+        "after": "7e5e7c16c86b1e7f1387dc013b8f3183928e53ce",
+        "changed": [
+          "README.md"
+        ],
+        "unchanged_files": 31,
+        "unchanged_safetensors": 6,
+        "card_sha256": "4cf1f7096f105193ca8a332de65cef1244c61d227f353c92a688988ba95d2800"
+      }
+    }
+  },
+  "readme_followup": {
+    "revision": "279ed685b577a38fb7b2f7b41c5b48d9242a8b08",
+    "pull_request": 28,
+    "readme_sha256": "c8730aca3656252d9278735a0572b26613f707adf22e0eff991b66b18bbaccab",
+    "branch_view": "https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/tree/main",
+    "visible_unique_images": 22,
+    "visible_unique_animations": 6,
+    "recorded_utc": "2026-12-27T22:30:20+00:00"
+  }
+}
