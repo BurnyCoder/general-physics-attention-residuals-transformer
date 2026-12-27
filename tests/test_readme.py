@@ -57,6 +57,25 @@ def test_contradicted_claim_raises():
         readme.blocks(facts)  # Global: the generator refuses rather than printing a false claim.
 
 
+def test_missing_or_duplicated_seed_cannot_support_a_comparison():
+    """The row count alone cannot show whether every intended seed is present."""
+    facts = readme.load()
+    rows = facts["seeds"]
+    mask = (rows["mode"] == "block") & (rows.seed == 1)
+    rows.loc[mask, "seed"] = 0
+    with pytest.raises(readme.ClaimError):
+        readme.seed_mean(facts, "block", readme.CONV, [0, 1, 2])
+
+
+def test_incomplete_intervention_cannot_support_all_seeds_claim():
+    """An incomplete panel can otherwise pass a check of all remaining ratios."""
+    facts = readme.load()
+    ratios = facts["interventions"]
+    facts["interventions"] = ratios.drop(ratios[ratios.horizon == 12].index[0])
+    with pytest.raises(readme.ClaimError):
+        readme.plain_language(facts)
+
+
 def test_readme_keeps_every_visualization():
     """Global: restructuring must not drop GIFs, videos, figures, or summary images."""
     text = README.read_text(encoding="utf-8")  # Local: public document under test.

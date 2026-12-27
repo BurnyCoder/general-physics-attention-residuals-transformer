@@ -1,10 +1,10 @@
 <!-- readme-headline:start -->
 
-# GPhyT + Block Attention Residuals beats GPhyT without Attention Residuals and all other tested baselines on radiative flow
+# GPhyT with Block Attention Residuals has the lowest mean 12-step radiative-flow error among the tested models
 
-**On this study's radiative-flow full test set, GPhyT + Block Attention Residuals has the lowest mean 12-step NMSE among all nine tested trained, initialized, and persistence models: 0.28917. That is 26.38% lower than GPhyT without Attention Residuals (0.39277) and 30.99% lower than persistence (0.41901).** It also has lower mean error than trained Full Attention Residuals (0.31735) and trained Uniform Block (0.34735), and than all four untrained models. [Trained and persistence scores](reports/accuracy_summary.csv) · [Untrained scores](reports/untrained/accuracy_summary.csv)
+**On the full radiative test split, GPhyT + Block Attention Residuals ranks first by mean 12-step normalized mean squared error (NMSE) at 0.28917 across four trained models, four initialized models and persistence. That is 26.38% lower than GPhyT without Attention Residuals (0.39277) and 30.99% lower than persistence (0.41901).** It also has lower mean error than trained Full Attention Residuals (0.31735) and trained Uniform Block (0.34735), and than all four untrained models. [Trained and persistence scores](reports/accuracy_summary.csv) · [Untrained scores](reports/untrained/accuracy_summary.csv)
 
-This is a descriptive mean ranking, emphasized after results, not a win in every seed. Standard/Block use six seeds and Full/Uniform three; initialized controls are post-hoc. The preregistered two-dataset test remains separate and does not establish significance against every comparator. Block still has the lowest mean among the trained variants on shared seeds 0–2; Full Attention Residuals beats it in seed 0 (0.30059 vs 0.30327). [Matched seed scores](reports/metrics.csv)
+This descriptive ranking was chosen for emphasis after seeing results. It varies by seed. Standard and Block use six seeds each, Full and Uniform Block use three each, and persistence has no seed. Initialized controls are post-hoc. The preregistered two-dataset test remains separate and does not establish significance against every comparator. Block still has the lowest mean among the trained variants on shared seeds 0–2; Full Attention Residuals beats it in seed 0 (0.30059 vs 0.30327). [Matched seed scores](reports/metrics.csv)
 
 **Unchanged preregistered result across both datasets:** Block Attention Residuals reduce the paired 12-step error endpoint by **24.52% versus GPhyT without Attention Residuals** (95% CI **11.56–35.58%**, exact paired **p = 0.03125**, six pairs). This inference concerns the equally weighted two-dataset comparison, not the radiative ranking against all baselines. All six primary pairs favor Block. The baseline retains GPhyT's original additive residual connections and transformer self-attention; `standard` means **without Attention Residuals**, not without self-attention. [Primary analysis](reports/primary_analysis.json)
 <!-- readme-headline:end -->
@@ -19,11 +19,11 @@ This repository compares GPhyT **with and without Attention Residuals**, trained
 
 - **What:** a controlled test of whether *Attention Residuals* (AttnRes), which replace a transformer's fixed "add every layer's output" residual stream with learned attention over earlier layers ([Kimi Team, 2026](https://arxiv.org/abs/2603.15031)), improve the *General Physics Transformer* (GPhyT, [Wiesner et al., 2025](https://arxiv.org/abs/2509.13805)) at forecasting two 2-D fluid simulations from [The Well](https://arxiv.org/abs/2412.00568) (Rayleigh–Bénard convection and a turbulent radiative layer).
 - **Why:** the AttnRes paper reports that standard PreNorm residuals accumulate layer outputs with fixed unit weights, so hidden states grow with depth and each layer's contribution is diluted; it demonstrated the fix on language models. GPhyT uses the same additive residual design and is rolled out autoregressively, so whether the fix transfers to physics forecasting is an open, testable question.
-- **How it works:** each model sees 4 consecutive simulation frames and predicts the next one; for evaluation its own predictions are fed back for up to 24 steps and compared with the simulator's ground truth using normalized mean squared error (NMSE, lower is better).
-- **Method:** four depth-composition variants on one GPhyT-S backbone (12 layers, width 192, about 7.9M parameters): the original additive residuals, Block AttnRes (the new method), Full AttnRes, and a fixed-averaging Uniform Block control. Paired seeds share initial backbone weights and the exact training examples; every run takes 3,175 updates at effective batch 16. The primary endpoint, test, and 5% practical threshold were [preregistered](docs/protocol.md); initialized (zero-update) controls were added post hoc.
+- **How it works:** each model sees 4 frames at a common stride and predicts the next sampled frame. During stride-one evaluation, its own predictions are fed back for up to 24 steps and compared with the simulator's ground truth using normalized mean squared error (NMSE, lower is better).
+- **Method:** four depth-composition variants on one GPhyT-S backbone (12 layers, width 192, about 7.9M parameters): the original additive residuals, Block AttnRes (the method under test), Full AttnRes, and a fixed-averaging Uniform Block control. Paired seeds share initial backbone weights and the exact training examples; every trained run takes 3,175 updates at effective batch 16. The primary endpoint, test, and 5% practical threshold were [preregistered](docs/protocol.md); initialized (zero-update) controls were added post hoc.
 - **Positive results:** Block has the lowest mean radiative-flow 12-step error of all nine tested models (0.28917). On the preregistered two-dataset endpoint it reduces error by 24.52% versus GPhyT without AttnRes (95% CI 11.56–35.58%, exact p = 0.03125, six paired seeds).
 - **Negative results:** on convection, every trained model is far worse than simply repeating the last frame (persistence 0.21738 vs 18,397.80–39,284.16 NMSE), and training made all three routing variants *worse* than their own untrained initializations there. Block also predicts more physically impossible negative densities than the baseline (27.30% vs 26.04% of cells) and costs more GPU time and memory. Whether *learned* routing beats *fixed* averaging is unresolved.
-- **Novelty:** a transfer study, not a new method: both published components are reused unchanged and no novelty-priority claim is made. What this repository adds is the controlled test itself (AttnRes inside a physics-forecasting backbone, with paired seeds, a preregistered endpoint, and untrained, fixed-averaging, and random-routing controls). Web, GitHub, Hugging Face, and Kaggle searches found no identical study, which is not proof that none exists ([source review](docs/sources.md)).
+- **Novelty:** this study tests a transfer of an existing mechanism. It combines the [upstream backbone and reference operator](vendor/provenance.json) with a [local implementation of the depth connections](src/gphyt_attnres_study/model.py). What this repository adds is the controlled test itself (AttnRes inside a physics-forecasting backbone, with paired seeds, a preregistered endpoint, and untrained, fixed-averaging, and random-routing controls). Web, GitHub, Hugging Face, and Kaggle searches found no identical study, which is not proof that none exists ([source review](docs/sources.md)).
 - **Stack:** PyTorch (BF16 autocast), the official [GPhyT](https://github.com/FloWsnr/General-Physics-Transformer) and [FLA AttnRes](https://github.com/fla-org/flash-linear-attention) code (vendored), [uv](https://docs.astral.sh/uv/), SciPy/statsmodels, Matplotlib, Streamlit/Plotly, LaTeX, GitHub Pages, and Hugging Face.
 <!-- readme-tldr:end -->
 
@@ -53,7 +53,7 @@ flowchart TB
     S1["x ← x + Attn(Norm(x))"] --> S2["x ← x + MLP(Norm(x))"] --> S3["repeat per layer"]
   end
   subgraph AR["Block / Full / Uniform Block AttnRes"]
-    BANK["Source bank v_i<br/>Block: h0, block sums, partial sum<br/>Full: h0, every sublayer output"] --> READ["Depth read before each sublayer<br/>α_i = softmax_i(w_l · RMSNorm(v_i)); input = Σ α_i v_i<br/>Uniform Block: w_l frozen at 0 → equal weights (a mean)"] --> SUB["Attn(Norm) or MLP(Norm)<br/>raw output appended to the bank, no skip add<br/>repeat per sublayer"]
+    BANK["Source bank v_i<br/>Block: h0, block sums, partial sum<br/>Full: h0, every sublayer output"] --> READ["Depth read before each sublayer<br/>α_i = softmax_i(w_l · RMSNorm(v_i)); input = Σ α_i v_i<br/>Uniform Block: w_l frozen at 0 → equal weights (a mean)"] --> SUB["Attn(Norm) or MLP(Norm)<br/>Full: append the raw output<br/>Block: add it to the current block sum<br/>repeat per sublayer"]
   end
   IN --> S1
   IN --> BANK
@@ -62,8 +62,8 @@ flowchart TB
 ```
 
 - **Standard residuals (baseline):** each sublayer adds its output to one running sum with weight 1, as in the upstream GPhyT code.
-- **Block Attention Residuals (new method):** sublayer outputs are summed within fixed-size blocks. Before every sublayer, a learned per-site pseudo-query `w_l` scores the RMS-normalized embedding, completed block sums, and the current partial block. A softmax over those depth sources gives the weights, and the sublayer receives their weighted sum ([Attention Residuals, eq. 2–6](https://arxiv.org/abs/2603.15031)).
-- **Full Attention Residuals (exploratory):** the same read over every individual sublayer output instead of block sums.
+- **Block Attention Residuals (method under test):** sublayer outputs are summed within fixed-size blocks. Before every sublayer, a learned per-site pseudo-query `w_l` scores the RMS-normalized embedding, completed block sums, and any nonempty partial block. A softmax over those depth sources gives the weights, and the sublayer receives their weighted sum ([Attention Residuals, eq. 2–6](https://arxiv.org/abs/2603.15031)).
+- **Full Attention Residuals (exploratory):** the read includes the embedding and every preceding raw sublayer output.
 - **Uniform Block (control):** the Block source schedule with queries frozen at zero, so every source gets equal weight (a mean, not the standard sum). It tests whether *learning* the weights matters.
 - Queries start at zero and key-normalization scales at one, so every learned read starts as a uniform mean ([FLA reference](https://github.com/fla-org/flash-linear-attention/blob/a400aff6ec0eb81cc88721aedba782cd7d535357/fla/ops/attnres/naive.py), [protocol](docs/protocol.md)).
 
@@ -83,7 +83,9 @@ flowchart TB
 | Uniform Block, **untrained** | Initialized fixed-averaging control (0 updates) | 3 | 7,780.76 | 0.52484 |
 | Persistence | Parameter-free baseline | deterministic | 0.21738 | 0.41901 |
 
-Values cover the **full test population** (24 test trajectories × 3 fixed windows), with arithmetic seed means from the [trained-model and persistence scores](reports/accuracy_summary.csv) and [untrained-model scores](reports/untrained/accuracy_summary.csv). The untrained rows are **post-hoc controls with zero optimizer updates**, evaluated on the same test population and architecture-specific seeds as their trained counterparts; they do not enter the original confirmatory comparison. The separate preregistered 24.52% result uses the six primary pairs and equally weighted dataset **log-error ratios**, not the ratio of these table means. Standard and Block use seeds 0–5; Full and Uniform Block use seeds 0–2; persistence has no seed uncertainty. All horizons and uncertainty estimates appear in the [paper tables](paper/main.pdf).
+Values cover the **full test population** (24 test trajectories × 3 fixed windows), with arithmetic seed means from the [trained-model and persistence scores](reports/accuracy_summary.csv) and [untrained-model scores](reports/untrained/accuracy_summary.csv). The untrained rows are **post-hoc controls with zero optimizer updates**, evaluated on the same test population and architecture-specific seeds as their trained counterparts; they do not enter the original confirmatory comparison. The separate preregistered 24.52% result uses the six primary pairs and equally weighted dataset **log-error ratios**, not the ratio of these table means. Standard and Block use seeds 0–5; Full and Uniform Block use seeds 0–2; persistence has no seed uncertainty. See the [paper tables](paper/main.pdf) and the [trained](reports/accuracy_summary.csv) and [initialized](reports/untrained/accuracy_summary.csv) CSVs for all horizons and seed intervals.
+
+**Why the convection average is so large (post hoc).** The three forecast starts have equal weight. The first accounts for 99.99941% of Block’s summed 12-step error across seeds and trajectories. Block’s mean NMSE there is 90,017.39 versus 0.04172 for persistence. In the middle and last windows Block has lower mean error (0.34056 vs 0.41193 and 0.18895 vs 0.19850). All windows remain in the primary comparison. [All models and both datasets](reports/window_errors.csv) · [Calculation](src/gphyt_attnres_study/window_errors.py)
 <!-- readme-results:end -->
 
 **Side by side: Block versus every comparator, at both datasets and both long horizons.**
@@ -106,7 +108,7 @@ Ratios below 1 mean Block has the lower mean error. These are **descriptive rati
 
 ![Mean seed NMSE versus forecast horizon for every trained architecture and persistence, convection and radiative flow](reports/figures/forecast_errors.png)
 
-*Error versus forecast horizon (1, 12, and 24 steps; seed means, linear axes starting at zero).* On convection, persistence sits on the zero line, far below every model. On radiative flow, Block and Full stay below persistence through 24 steps. Source: [accuracy_summary.csv](reports/accuracy_summary.csv).
+*Error versus forecast horizon (1, 12, and 24 steps; seed means, linear axes starting at zero).* On convection, persistence has a positive error too small to distinguish from zero on this scale. On radiative flow, Block and Full have lower mean error than persistence at all three reported horizons. Source: [accuracy_summary.csv](reports/accuracy_summary.csv).
 
 ![Paired seed effects and confidence interval](reports/figures/paired_effects.png)
 
@@ -116,7 +118,7 @@ Ratios below 1 mean Block has the lower mean error. These are **descriptive rati
 
 <!-- readme-io:start -->
 
-- **Input:** 4 consecutive frames, each with 5 standardized field channels (pressure, density, buoyancy, velocity x, velocity y; absent channels are zero and masked) on a 128×64 grid, plus GPhyT's finite-difference features.
+- **Input:** 4 sampled frames at a common stride, each with 5 standardized field channels (pressure, density, buoyancy, velocity x, velocity y; absent channels are zero and masked) on a 128×64 grid, plus GPhyT's finite-difference features.
 - **Output:** the next frame. For evaluation the prediction is appended to the context and the model runs free for 24 steps from 3 fixed start windows per test trajectory; errors are reported at 1, 12, and 24 steps.
 - **Ground truth:** the official simulation frames from The Well, area-averaged to the same grid. Convection panels show buoyancy (not temperature); radiative panels show density.
 <!-- readme-io:end -->
@@ -172,7 +174,7 @@ On the radiative layer, the new version was the most accurate of everything test
 - **What is controlled.** Paired models copy identical shared backbone weights, draw the same training examples from a separate sampler RNG, and use the same optimizer, schedule, update count, precision, and final-checkpoint rule. Equal updates match data exposure, not compute: all three AttnRes-style variants used more training time and peak memory than the baseline ([costs](reports/costs.csv)).
 - **What is not established.** The nine-model radiative ranking is descriptive: Full and Uniform Block have fewer seeds, and the untrained controls were specified after results. It carries no significance claim against every comparator. Learned versus fixed routing is unresolved. The routing interventions show dependence on routing *inside trained Block models*, not that learned routing explains the Block–standard difference.
 - **Metric caveat.** In a post-hoc decomposition of one saved convection example (Standard, seed 0, first test window), the two velocity terms dominate NMSE: their minimum standardized target energies fall below the fixed denominator stabilizer, so small target energy amplifies velocity errors. This explains one example's contributions, not every large error. The [decomposition of four fixed cases](reports/final_metric_audit.json) and the [interpretation](reports/interpretation.md) give the values; no metric setting was changed after outcomes.
-- **Generalization caveat.** Test trajectories share first frames with training trajectories at other parameter settings ([data audit](reports/data-preparation.md)), so claims concern these official splits, not unseen initial conditions.
+- **Generalization caveat.** Test trajectories share first frames with training trajectories at other parameter settings ([data audit](reports/data-preparation.md)). A [retrospective comparison](reports/reviews/methods-and-data.md) found no exact match to the four-frame test inputs among eligible training contexts. Sharing individual frames still limits claims about new initial conditions.
 
 ### Where the methods got better or worse
 
@@ -183,8 +185,8 @@ On the radiative layer, the new version was the most accurate of everything test
 - **Better than the original trained model:** Block made smaller average 12-step prediction errors on both physics datasets (30,005.97 vs 39,284.16 on convection; 0.28917 vs 0.39277 on radiative flow). Its preregistered combined error score was 24.52% lower. Full Attention Residuals also beat the original model on both datasets when comparing the same three seeds. [Measured errors](reports/metrics.csv)
 - **Still much worse than a very simple baseline on convection:** persistence means predicting that the next frame will look exactly like the last observed frame. Every trained variant lost badly to this simple rule on convection under the study's fixed error measure (0.21738 for persistence). On radiative flow, GPhyT + Block Attention Residuals and Full Attention Residuals beat persistence at both 12 and 24 steps; GPhyT without Attention Residuals and Uniform Block beat it at 12 steps but fell behind at 24. [All forecast horizons](reports/accuracy_summary.csv)
 - **Full versus Block was a tradeoff:** on the same three seeds, Full had lower 12-step error on convection (18,397.80 vs 28,065.50) but higher error on radiative flow (0.31735 vs 0.29203) than Block. These three-seed comparisons are exploratory; they do not establish a generally best architecture. [Matched runs](reports/metrics.csv)
-- **Learning the routing weights did not clearly beat fixed averaging:** the trained Uniform Block control had lower convection error (24,987.04 vs 28,065.50) but higher radiative-flow error (0.34735 vs 0.29203) than Block on the same three seeds. Their combined log-ratio comparison favored Uniform Block in one and Block in two of the three seeds, so the extra benefit of learning these weights remains unresolved. [Paired control comparisons](reports/final_metric_audit.json)
-- **Disrupting a trained Block model made it worse:** replacing its learned routing with equal weights or randomly shuffling those weights increased 12-step error in all 24 seed × dataset × intervention comparisons on the smaller diagnostic subset (first four test trajectories per dataset; smallest increase ×1.62). The trained model uses its learned routing, but this does not establish that learning routing is better than training with fixed averaging from the start. [Matched intervention results](reports/interventions.csv)
+- **Learning the routing weights did not clearly beat fixed averaging:** the trained Uniform Block control had lower convection error (24,987.04 vs 28,065.50) but higher radiative-flow error (0.34735 vs 0.29203) than Block on the same three seeds. Their combined log-ratio comparison favored Uniform Block in one and Block in two of the three seeds, so the extra benefit of learning these weights remains unresolved. [Matched measurements](reports/metrics.csv) · [Historical comparison](reports/final_metric_audit.json)
+- **Disrupting a trained Block model made it worse:** replacing its learned routing with equal weights or randomly shuffling those weights increased 12-step error in all 24 seed × dataset × intervention comparisons on the smaller diagnostic subset (first four test trajectories per dataset; smallest increase ×1.62). The convection subset covers only one Rayleigh number. Changing the weights also changes later hidden states and forecast inputs. This test shows routing dependence in the trained models on that subset. It leaves the benefit over training with fixed averaging unresolved. [Matched intervention results](reports/interventions.csv) · [Subset and implementation](reports/reviews/methods-and-data.md)
 - **Lower prediction error came with costs and physical mistakes:** Block and Full took longer to train (mean 2,460 s and 2,756 s per run versus 1,570 s) and used more peak GPU memory (366 and 546 MiB versus 278 MiB) than the original model in these runs. Block also produced more physically impossible negative-density cells than the original model in the 24-step radiative forecasts: 27.30% versus 26.04%. Better error scores therefore did not mean better behavior on every physical check. [Measured costs](reports/costs.csv) · [Physical diagnostics](reports/physical_diagnostics.csv)
 - **The untrained baselines expose a training failure on convection:** training lowered 12-step radiative-flow error in all 18 architecture/seed comparisons. On convection, however, Block, Full, and Uniform Block became worse than their own initialized models in every tested seed; their mean errors increased by factors of **3.67, 13.81, 3.21**, respectively. The model without Attention Residuals improved on convection in 6/6 seeds, but still lost badly to persistence. These later, explicitly post-hoc controls show why beating the trained baseline alone is insufficient. [Initialized-versus-trained evidence](reports/untrained/summary.md)
 <!-- readme-plain-language:end -->
@@ -261,7 +263,7 @@ Token-mean depth-routing weights on the prespecified first test trajectory/windo
 
 All 18 training runs and 31 original evaluations completed, but these forecasts are not physically reliable substitutes for a simulator. The conclusions apply to the tested datasets, resolution, model size, and training budget. See [interpretation and limitations](reports/interpretation.md), [all experiments](reports/summary.md), and [primary statistical results](reports/primary_analysis.json).
 
-The **[GPhyT without Attention Residuals baseline is on Hugging Face](https://huggingface.co/BurnyCoder/gphyt-attnres-standard)** with all six seed checkpoints, configurations, normalization statistics, training logs, and evaluation results. Its seed-0 checkpoint was downloaded, hash-checked, and re-evaluated; [release evidence](reports/publication.json) records the match. All four repositories ([collection](https://huggingface.co/collections/BurnyCoder/gphyt-attention-residuals-6adee5fe6ceb5f9ae1ccb873): 18 trained + 18 initialized checkpoints) also contain the **initialized, zero-update weights** under `untrained/seedN/model.safetensors`, with a separate `untrained/config.json`, provenance, and full-test errors. These reconstructed initializations are distinct from the trained `seedN/` checkpoints.
+The **[GPhyT without Attention Residuals baseline is on Hugging Face](https://huggingface.co/BurnyCoder/gphyt-attnres-standard)** with all six seed checkpoints, configurations, normalization statistics, training logs, and evaluation results. At release its seed-0 checkpoint was downloaded, hash-checked, and re-evaluated on the first test trajectory of each dataset. [Release evidence](reports/publication.json) records the match. All four repositories ([collection](https://huggingface.co/collections/BurnyCoder/gphyt-attention-residuals-6adee5fe6ceb5f9ae1ccb873): 18 trained + 18 initialized checkpoints) also contain the **initialized, zero-update weights** under `untrained/seedN/model.safetensors`, with a separate `untrained/config.json`, provenance, and full-test errors. These reconstructed initializations are distinct from the trained `seedN/` checkpoints.
 
 Including the initialization extension, the project used **12.208877 of 24 GPU-hours**: 11.068 of the 18 training hours, 1.119727 of the 2 evaluation hours (test evaluation, initialized controls, and the release-checkpoint re-evaluation), and 0.021 of the 2 profiling/validation hours (timing profile, pre-training verification, and the CUDA implementation checks); the 2 contingency hours were not used. The complete [GPU ledger](reports/gpu_budget.json) and [budget verification](reports/untrained_baseline_verification.json) record every session.
 
@@ -279,7 +281,7 @@ The study uses GPhyT-S with either standard residuals, Block Attention Residuals
 - **Model:** GPhyT-S from the official code: 12 transformer layers, width 192, MLP width 768, 3 heads, 1×16×16 patches, absolute positions, finite-difference input features, and the upstream outer next-state update. Parameters: 7,919,045 (standard) and 7,928,645 (AttnRes variants; Uniform Block freezes its 9,600 routing parameters). Block groups 4 sublayers (2 transformer layers) per block.
 - **Data:** [The Well](https://arxiv.org/abs/2412.00568) `rayleigh_benard_uniform` (Prandtl 1, Rayleigh 1e6, 1e8, 1e10) and `turbulent_radiative_layer_2D` (all cooling settings), official train/valid/test splits, area-averaged to 128×64, standardized with training-split statistics only.
 - **Training:** next-frame masked MSE with AdamW (lr 0.0001, weight decay 0.0001), 5% warmup then cosine decay to 1e-06, gradient clipping 1, BF16 autocast, effective batch 16 (microbatch 4), 3,175 updates, balanced sampling over datasets, parameters, trajectories, and strides 1–8. The final fixed-update checkpoint is evaluated; no checkpoint is selected on test data.
-- **Evaluation:** stride-1 free-running rollouts from start fractions 0, 0.5, 1 of each test trajectory; NMSE per frame and active field is spatial MSE divided by mean squared target plus 1e-06, averaged over fields, frames, windows, then trajectories. Horizons: 1, 12, 24 steps.
+- **Evaluation:** stride-1 free-running rollouts from start fractions 0, 0.5, 1 of the valid range of starts for the longest rollout. NMSE per frame and active field is spatial MSE divided by the mean squared training-standardized target plus 1e-06, averaged over fields, frames, windows, then trajectories. Horizons: 1, 12, 24 steps.
 - **Statistics:** for each of the six paired seeds, the primary effect averages the Block/standard log-error ratios of the two datasets; the improvement is 1 − exp(mean). A two-sided exact sign-permutation test over all 2^6 sign assignments and a Student-t 95% interval are preregistered; 5% is the practical threshold. Full and Uniform Block comparisons are exploratory.
 <!-- readme-method:end -->
 
@@ -292,7 +294,7 @@ The study uses GPhyT-S with either standard residuals, Block Attention Residuals
 | Run family | Depth composition | Role | Seeds | Updates | Evaluation |
 | --- | --- | --- | --- | --- | --- |
 | GPhyT without Attention Residuals | Upstream additive residuals | Trained baseline | 0–5 | 3,175 | Full test: 24 trajectories × 3 windows |
-| GPhyT + Block Attention Residuals | Learned softmax over block sums (4 sublayers) | New method | 0–5 | 3,175 | Full test: 24 trajectories × 3 windows |
+| GPhyT + Block Attention Residuals | Learned softmax over block sums (4 sublayers) | Primary architecture | 0–5 | 3,175 | Full test: 24 trajectories × 3 windows |
 | Full Attention Residuals | Learned softmax over every sublayer output | Exploratory architecture | 0–2 | 3,175 | Full test: 24 trajectories × 3 windows |
 | Uniform Block | Fixed equal weights over the Block sources | Fixed-averaging control | 0–2 | 3,175 | Full test: 24 trajectories × 3 windows |
 | All four, untrained | As above, freshly initialized | Post-hoc zero-update baselines | Same as trained | 0 | Full test: 24 trajectories × 3 windows |
@@ -318,7 +320,7 @@ Both primary models use the same seeds **0–5**, identical shared backbone init
 | Uniform Block | Look back at every group with equal weight | Block schedule with queries frozen at zero: a fixed mean over sources |
 | Routing intervention | Overwrite a trained model's choices to see if it relied on them | Replace learned depth weights by uniform weights or permute them across sources, without retraining |
 | Persistence | Predict that nothing changes | Repeat the last context frame for every forecast step |
-| Rollout (autoregressive) | Keep predicting by feeding guesses back in | Free-running multi-step forecast conditioned only on model outputs after the context |
+| Rollout (autoregressive) | Keep predicting by feeding guesses back in | Each prediction replaces the oldest frame in the sliding context. No future target is fed back. |
 | NMSE | How wrong a forecast is, scaled by the size of the true field | Spatial MSE divided by mean squared standardized target plus a small stabilizer, per frame and field |
 | Paired seed | Two models started identically and shown the same data | Shared backbone initialization and sampler RNG; only the depth composition differs |
 | Log-error ratio | "How many times larger" an error is, on a log scale | `log(E_block / E_standard)`; averaged across datasets per seed for the primary endpoint |
@@ -330,6 +332,10 @@ Both primary models use the same seeds **0–5**, identical shared backbone init
 | Buoyancy | How strongly warm fluid wants to rise | The convection scalar in The Well's Rayleigh–Bénard data (not temperature) |
 | Rayleigh–Bénard convection | Fluid heated from below that churns | Buoyancy-driven flow between plates, set by Rayleigh and Prandtl numbers |
 | Turbulent radiative layer | Mixing gas layers that cool by radiation | 2-D turbulent mixing layer with radiative cooling and open boundaries ([Fielding et al.](https://doi.org/10.3847/2041-8213/ab8d2c)) |
+
+## Independent verification
+
+The [independent review](reports/reviews/independent-study.md) links the evidence for the conclusions, corrections and limits. To check the saved measurements from a clone after installation, run `uv run --no-sync python scripts/recheck_measurements.py`. [Verification instructions](reports/reviews/measurement-checks.md) distinguish the public checks from those requiring the original arrays. The [window breakdown](reports/window_errors.csv) can be rebuilt with `uv run --no-sync python -m gphyt_attnres_study.window_errors`.
 
 ## How to use the repository
 
@@ -365,7 +371,7 @@ uv run gphyt-study analyze
 uv run gphyt-study report
 # Optional: rebuild only the GIFs and public viewer from saved rollouts, without model execution.
 uv run --no-sync python -m gphyt_attnres_study animate
-# Optional: rebuild only the README numbers and summary images from committed reports (CPU only, no study root).
+# Optional: rebuild only the README numbers and summary images from committed reports (CPU only, no prior study data, writable log directory).
 uv run gphyt-study readme
 uv run gphyt-study dashboard
 uv run gphyt-study publish
@@ -384,7 +390,7 @@ To replicate this study at its original update count, run `prepare`, then `uv ru
 1. Download the selected official files and save their source revision, checksums, and split metadata.
 2. Validate uniform grids and fields, detect duplicate trajectories, resize on CPU, and fit normalization on training trajectories only.
 3. Publish prospective power sensitivity; profile all model variants and freeze a common update count.
-4. Train six baseline/Block pairs, then three Full/Uniform controls with the same shared initialization and data schedules.
+4. Train six baseline/Block pairs, then three pairs of Full and Uniform Block controls with the same shared initialization and data schedules.
 5. Evaluate fixed forecast windows, persistence, physical diagnostics, and routing interventions; analyze independent seed effects.
 6. Generate reports, plots, videos, dashboard inputs, a paper, the README numbers and summary images, and publication-ready checkpoints.
 
@@ -413,7 +419,9 @@ The [public study explorer](https://burnycoder.github.io/general-physics-attenti
 
 The completed dashboard and public viewer were checked against the saved metrics, including dataset/horizon filters, routing, and forecast frames; see [release verification](reports/final-verification.md).
 
-![Verified public results explorer](assets/public-results.png)
+![Earlier public results explorer at the October release](assets/public-results.png)
+
+This screenshot shows the earlier explorer. The [live viewer](https://burnycoder.github.io/general-physics-attention-residuals-transformer/) now aligns the field axes with the GIFs and uses one color scale over all saved frames of each selected prediction and target.
 
 ## Features and technologies
 
