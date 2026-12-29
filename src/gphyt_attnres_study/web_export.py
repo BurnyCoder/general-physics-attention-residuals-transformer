@@ -8,6 +8,8 @@ import shutil  # Local: copy only explicitly public media and the paper.
 import numpy as np  # Local: deterministic visual precision reduction, without altering evaluation metrics.
 import pandas as pd  # Local: read report tables with explicit null preservation.
 from plotly.offline import get_plotlyjs  # Local: bundle the pinned Plotly renderer without a third-party CDN dependency.
+from .archive_note import archive_note
+from .learning import binned_history
 from .comparisons import MODES  # Global: public field examples cover every trained architecture in the matched comparison.
 from .runtime import PROJECT, read_json, root, stamp, write_json  # Global: one source of artifact paths and timestamps.
 
@@ -25,11 +27,8 @@ def export_site():
     destination.mkdir(parents=True, exist_ok=True)  # Local: make the explicit public export directory.
     curves, routing, rollouts = {}, {}, []  # Local: actual saved evidence only.
     for path in sorted((root() / "runs").glob("*/metrics.jsonl")):
-        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]  # Local: export after a completed pipeline phase, not midway through an append.
-        if rows:
-            frame = pd.DataFrame(rows).drop_duplicates("step", keep="last")  # Local: retain replayed updates once while full logs remain in the model release.
-            grouped = frame.groupby((frame.step - 1) // 50).agg(step=("step", "max"), loss=("loss", "mean"), gradient_norm=("gradient_norm", "mean"), seconds=("seconds", "mean"))  # Local: fixed disjoint fifty-update means include every update.
-            curves[path.parent.name] = json.loads(grouped.to_json(orient="records"))  # Global: public curves disclose their aggregation explicitly.
+        if rows := binned_history(path):
+            curves[path.parent.name] = rows
     for path in sorted((root() / "evaluation").glob("*.json")):
         result = read_json(path)  # Local: raw evaluation provides routing diagnostics.
         if result.get("routing") and result.get("intervention") is None:
@@ -50,6 +49,7 @@ def export_site():
         rollouts.append(dict(name=path.stem, file=f"data/{filename}", field=payload["field"]))  # Local: browser selects only exported files.
     ledger = read_json(root() / "gpu_budget.json", {"sessions": []})  # Local: sum actual recorded usage, not the requested allocation.
     payload = dict(updated=stamp(), primary=read_json(PROJECT / "reports/primary_analysis.json", {}), runs=table_records("experiments.csv"), metrics=table_records("metrics.csv"), interventions=table_records("interventions.csv"), power=read_json(PROJECT / "reports/power_sensitivity.json", {}).get("rows", []), gpu_hours=sum(row["seconds"] for row in ledger["sessions"]) / 3600, curves=curves, routing=routing, rollouts=rollouts, datasets=list(read_json(PROJECT / "configs/study.json")["data"]))  # Global: every browser claim points back to saved evidence.
+    payload["archive_note"] = archive_note(payload["primary"])
     payload["accuracy"] = table_records("accuracy_summary.csv")  # Global: the prominent baseline table uses the paper's measured reductions, without a second statistical calculation.
     payload["radiative_highlight"] = read_json(PROJECT / "reports/radiative_highlight.json")  # Global: complete measured evidence, not hard-coded copy, drives the lead claim.
     payload["intervention_accuracy"] = table_records("intervention_accuracy_summary.csv")  # Global: random-control absolute scores retain their matched-subset population.

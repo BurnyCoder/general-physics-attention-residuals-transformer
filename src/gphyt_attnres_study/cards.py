@@ -4,6 +4,7 @@ See https://huggingface.co/docs/hub/model-cards for the Hub Markdown format.
 """
 from pathlib import Path
 
+from .archive_note import archive_note
 from .headlines import radiative_highlight
 from .runtime import PROJECT, read_json
 
@@ -34,7 +35,7 @@ The architecture uses twelve layers, width 192, MLP width 768, three heads, four
 The [GPhyT without Attention Residuals baseline](https://huggingface.co/BurnyCoder/gphyt-attnres-standard)
 contains all six seeds (0–5). It keeps the original GPhyT additive residual connections and
 transformer self-attention. The primary Block Attention Residuals comparison uses the same
-six seeds, identical shared backbone initialization and paired training examples, AdamW and
+six seeds, matched backbone initialization procedures and paired training examples, AdamW and
 learning-rate schedule, effective batch size 16, BF16 autocast, and fixed update count.
 The models have matched training procedures and updates, not identical GPU time.
 The [baseline table and all-model physics-field examples](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer#readme)
@@ -92,6 +93,22 @@ see the [data report]({STUDY}/reports/data-preparation.md) and [overlap counts](
     if initialized:
         card += f"\n## Initialization-only baselines (post-hoc)\n\n{sum(row['status'] == 'complete' for row in initialized)}/{len(initialized)} initialization-only evaluations completed. `untrained/seedN/model.safetensors` contains reconstructed initialized weights with **zero optimizer updates**, not a trained checkpoint. Use `untrained/config.json` and the same top-level normalization statistics. `untrained/seedN/evaluation.json` and `initialization_status.json` preserve exact hashes and measured scores. These user-requested controls were specified after the trained results were known and do not change the original confirmatory comparison. The original constructor and seeds reconstruct the states; historical step-zero files were not saved during training.\n\nSee the [initialized-versus-trained scores and field examples](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/main/reports/untrained/summary.md) for the complete measured comparison. The archived Block and Uniform Block initial states and saved first-window predictions agree for shared seeds; do not count them as independent evidence.\n"  # Global: clearly distinguish stage, provenance, and post-result status on the public model card.
         card += "\nIn these post-hoc 12-step comparisons, training lowers radiative-flow error for all four architectures, but increases convection error for Block, Full, and Uniform Block in every tested seed. GPhyT without Attention Residuals improves on both datasets. Final trained-model rankings therefore do not establish improvement over each architecture's own initialized state. These are descriptive findings on the fixed test population.\n"  # Global: disclose the newly measured training failure alongside the released initialized weights.
+    primary = read_json(PROJECT / "reports/primary_analysis.json", {})
+    note = archive_note(primary)
+    if note:
+        lo, hi = primary["improvement_ci95"]
+        card += ("\n## Independent checks of the archived results\n\n"
+                 f"The paired two-dataset reduction was **{primary['improvement']:.2%}** "
+                 f"(95% t interval {lo:.2%} to {hi:.2%}, exact two-sided p = {primary['permutation_p']:.5f}). "
+                 "This conditions on the selected trajectories and assumes independent seed pairs. "
+                 "The interval assumes approximately normal paired log ratios. The test assumes sign "
+                 "invariance under the null. The historical starting weights were reconstructed.\n\n"
+                 f"{note}\n\n"
+                 "Depth averaging also changes the scale of the signal entering the decoder. "
+                 "The baseline comparison alone cannot isolate the effect of learning the routing weights. "
+                 f"See the [independent review]({STUDY}/reports/reviews/2026-12-29-review.md), "
+                 f"[recorded fields]({STUDY}/results/saved-fields.json) and "
+                 f"[sensitivity calculations]({STUDY}/results/seed-statistics.json).\n")
     return card
 
 

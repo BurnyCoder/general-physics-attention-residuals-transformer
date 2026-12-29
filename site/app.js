@@ -97,6 +97,29 @@ function showAnimation(play=false) { // Global: animation and still modes use th
   el("animation-toggle").disabled=false; el("animation-toggle").textContent=play?"Show frame 1":"Play 24 steps"; el("animation-toggle").setAttribute("aria-pressed",String(play)); // Local: users explicitly control motion, including with a keyboard.
   el("animation-caption").textContent=`${entry.field} · ${entry.label} · ${entry.frames} saved forecast steps · shared scale [${entry.vmin.toPrecision(4)}, ${entry.vmax.toPrecision(4)}] in training-standardized units. Magenta marks nonfinite values.`; // Global: scale and group identity remain visible beside every clip.
 } // Local: end the saved animation display.
+function canInterpret(snapshot) {
+  // The text describes a specific completed release. Never carry it over to partial or reversed results.
+  if (!snapshot.archive_note || snapshot.primary?.status!=="complete" || !(snapshot.primary.improvement>0)
+      || snapshot.primary.n_pairs!==6 || snapshot.runs?.length!==18 || !Array.isArray(snapshot.accuracy)) return false;
+  const expected={standard:6,block:6,full:3,uniform_block:3};
+  const completed=new Set(snapshot.runs.filter(r=>r.status==="complete").map(r=>r.run));
+  for (const [mode,count] of Object.entries(expected)) {
+    for (let seed=0;seed<count;seed++) if (!completed.has(mode+"_seed"+seed)) return false;
+  }
+  for (const dataset of ["rayleigh_benard_uniform","turbulent_radiative_layer_2D"]) {
+    const rows=snapshot.accuracy.filter(r=>r.dataset===dataset && r.horizon===12);
+    if (rows.length!==5) return false;
+    for (const [mode,count] of Object.entries({...expected,persistence:1})) {
+      const row=rows.find(r=>r.mode===mode);
+      if (row?.n_planned!==count || row.n_finite!==count || !Number.isFinite(row.mean)) return false;
+    }
+    if (dataset==="rayleigh_benard_uniform") {
+      const persistence=rows.find(r=>r.mode==="persistence").mean;
+      if (rows.some(r=>r.mode!=="persistence" && r.mean<=persistence)) return false;
+    }
+  }
+  return true;
+}
 async function initialize() { // Global: load the published evidence before presenting any numerical claim.
   const response=await fetch("data/study.json"); if(!response.ok) throw new Error(`Cannot load study (${response.status})`); study=await response.json(); // Local: explicit HTTP checks distinguish missing deployment data.
   const highlight=study.radiative_highlight; // Global: the paper and viewer consume one evidence-checked descriptive headline.
@@ -108,9 +131,10 @@ async function initialize() { // Global: load the published evidence before pres
   el("budget").textContent=`Recorded GPU time: ${study.gpu_hours.toFixed(3)} / 24 hours.`; el("updated").textContent=`Published snapshot: ${study.updated}. This public page is a saved snapshot, not a live training monitor.`; // Local: disclose staleness explicitly.
   const p=study.primary;
   el("effect").textContent=p.status==="complete"?
-    `Estimated error reduction for Block versus standard GPhyT is ${(100*p.improvement).toFixed(2)}% (95% CI [${p.improvement_ci95.map(v=>(100*v).toFixed(2)).join(", ")}]%, exact paired p=${p.permutation_p.toFixed(5)}, ${p.n_pairs} pairs).`:
+    `Estimated change for Block versus standard GPhyT is ${(100*Math.abs(p.improvement)).toFixed(2)}% ${p.improvement>=0?"lower":"higher"} error (95% CI for reduction [${p.improvement_ci95.map(v=>(100*v).toFixed(2)).join(", ")}]%, exact paired p=${p.permutation_p.toFixed(5)}, ${p.n_pairs} pairs).`:
     "The primary effect and confidence interval require all six finite paired endpoints.";
-  el("interpretation").hidden=p.status!=="complete" || completed!==study.runs.length;
+  el("interpretation").hidden=!canInterpret(study);
+  el("archive-note").textContent=study.archive_note||"";
   scoreTable("baseline",study.accuracy,[["standard","GPhyT without Attention Residuals · trained baseline"],["block","Block Attention Residuals · tested method"],["full","Full Attention Residuals · exploratory"],["uniform_block","Uniform Block · trained averaging control"],["persistence","Persistence · parameter-free baseline"]]); // Global: all trained variants share the full test population; only six primary pairs support the preregistered two-dataset inference.
   scoreTable("control-scores",study.intervention_accuracy,[["block","Block · original on matched subset"],["block_uniform","Block · uniform routing intervention"],["block_shuffle","Block · shuffled routing (random control)"]]); // Global: interventions compare the same trained weights and same smaller population.
   if(study.comparison_image) { el("comparison-image").src=study.comparison_image; el("comparison").hidden=false; } // Global: show the all-model example only when the exporter has actual measured fields.

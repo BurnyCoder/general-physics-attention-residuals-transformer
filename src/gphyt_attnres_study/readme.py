@@ -12,6 +12,7 @@ import matplotlib  # Local: headless rendering for reproducible batch images.
 matplotlib.use("Agg")  # Local: never open a native window; https://matplotlib.org/stable/users/explain/figure/backends.html.
 import matplotlib.pyplot as plt  # Local: standard figure/axes API.
 import pandas as pd  # Local: the report CSVs are small tidy tables.
+from .archive_note import archive_note
 from .headlines import radiative_highlight  # Global: one guarded radiative claim shared with paper, site, and model cards.
 from .markdown import markdown_table, replace_block  # Global: shared torch-free table renderer and bounded-block replacer.
 from .runtime import LOG, PROJECT, config  # Local: project paths, logger, and the versioned study configuration.
@@ -168,7 +169,7 @@ def tldr(facts):
     negative = negative_density(facts)  # Local: 24-step radiative negative-density percentages.
     lines = [
         "- **What:** a controlled test of whether *Attention Residuals* (AttnRes), which replace a transformer's fixed \"add every layer's output\" residual stream with learned attention over earlier layers ([Kimi Team, 2026](https://arxiv.org/abs/2603.15031)), improve the *General Physics Transformer* (GPhyT, [Wiesner et al., 2025](https://arxiv.org/abs/2509.13805)) at forecasting two 2-D fluid simulations from [The Well](https://arxiv.org/abs/2412.00568) (Rayleigh–Bénard convection and a turbulent radiative layer).",  # Local: one-sentence project description with primary sources.
-        "- **Why:** the AttnRes paper reports that standard PreNorm residuals accumulate layer outputs with fixed unit weights, so hidden states grow with depth and each layer's contribution is diluted; it demonstrated the fix on language models. GPhyT uses the same additive residual design and is rolled out autoregressively, so whether the fix transfers to physics forecasting is an open, testable question.",  # Local: motivation as stated in the cited abstracts.
+        "- **Why:** the AttnRes paper reports that standard PreNorm residuals accumulate layer outputs with fixed unit weights, so hidden states grow with depth and each layer's contribution is diluted; it reported gains in language models. GPhyT uses the same additive residual design and is rolled out autoregressively, so whether the fix transfers to physics forecasting is an open, testable question.",  # Local: motivation as stated in the cited abstracts.
         f"- **How it works:** each model sees {cfg['input_steps']} frames at a common stride and predicts the next sampled frame. During stride-one evaluation, its own predictions are fed back for up to {max(cfg['evaluation_horizons'])} steps and compared with the simulator's ground truth using normalized mean squared error (NMSE, lower is better).",  # Local: the input/output contract.
         f"- **Method:** four depth-composition variants on one GPhyT-S backbone ({cfg['layers']} layers, width {cfg['hidden_dim']}, about {parameters(facts)['standard'] / 1e6:.1f}M parameters): the original additive residuals, Block AttnRes (the method under test), Full AttnRes, and a fixed-averaging Uniform Block control. Paired seeds share initial backbone weights and the exact training examples; every trained run takes {frozen['updates']:,} updates at effective batch {cfg['batch_size']}. The primary endpoint, test, and {100 * primary['minimum_meaningful_improvement']:.0f}% practical threshold were [preregistered](docs/protocol.md); initialized (zero-update) controls were added post hoc.",  # Local: method summary from config and frozen protocol.
         f"- **Positive results:** Block has the lowest mean radiative-flow 12-step error of all nine tested models ({number(mean(trained, 'block', RAD))}). On the preregistered two-dataset endpoint it reduces error by {100 * primary['improvement']:.2f}% versus GPhyT without AttnRes (95% CI {100 * low:.2f}–{100 * high:.2f}%, exact p = {primary['permutation_p']:.5f}, {count(primary['n_pairs'])} paired seeds).",  # Local: positive highlights.
@@ -209,6 +210,8 @@ def window_comparison(facts):
         f"In the middle and last windows Block has lower mean error ({block.middle:.5f} vs {last.middle:.5f} "
         f"and {block['last']:.5f} vs {last['last']:.5f}). All windows remain in the primary comparison. "
         "[All models and both datasets](reports/window_errors.csv) · [Calculation](src/gphyt_attnres_study/window_errors.py)"
+        + (f"\n\n**Independent checks.** {note} [Field checks](results/saved-fields.json) · "
+           "[All sensitivity estimates](results/seed-statistics.json)" if (note := archive_note(facts["primary"])) else "")
     )
 
 
@@ -350,7 +353,7 @@ def run_matrix(facts):
         ("Block + shuffled routing", "Trained Block, source-depth weights permuted", "Random control", span(cfg["seeds"]), "0 extra", f"First {subset} test trajectories per dataset"),
         ("Persistence", "Repeat the last input frame", "Parameter-free baseline", "—", "0", full),
     ]  # Local: every run family in the study.
-    return markdown_table(pd.DataFrame(rows, columns=["Run family", "Depth composition", "Role", "Seeds", "Updates", "Evaluation"])) + f"\n\nBoth primary models use the same seeds **{span(cfg['seeds'])}**, identical shared backbone initialization and paired training examples, AdamW settings and learning-rate schedule, **{frozen['updates']:,} optimizer updates**, effective batch **{cfg['batch_size']}**, BF16 autocast, and the same final-checkpoint evaluation. This matches the training procedure and update count; GPU time differs by architecture. Full and Uniform Block reuse the same recipe on seeds {span(cfg['control_seeds'])}; only the depth composition differs. Training data for every model: the train splits of both datasets ({sum(r['split'] == 'train' for r in facts['manifest']['records'])} trajectories)."  # Local: shared settings.
+    return markdown_table(pd.DataFrame(rows, columns=["Run family", "Depth composition", "Role", "Seeds", "Updates", "Evaluation"])) + f"\n\nBoth primary models use the same seeds **{span(cfg['seeds'])}**, identical shared backbone initialization and paired training examples, AdamW settings and learning-rate schedule, **{frozen['updates']:,} optimizer updates**, effective batch **{cfg['batch_size']}**, BF16 autocast, and the same final-checkpoint evaluation. This matches the training procedure and update count; GPU time differs by architecture. Full and Uniform Block reuse the same recipe on seeds {span(cfg['control_seeds'])}; only the depth composition differs. Training data for the four trained variants: the train splits of both datasets ({sum(r['split'] == 'train' for r in facts['manifest']['records'])} trajectories)."  # Local: shared settings.
 
 
 def blocks(facts):
@@ -383,6 +386,6 @@ def readme():
     """Global: regenerate README blocks and summary images from committed evidence; CPU only."""
     facts = load()  # Local: committed reports and configuration.
     path = PROJECT / "README.md"  # Local: public document.
-    path.write_text(apply(path.read_text(encoding="utf-8"), blocks(facts)), encoding="utf-8")  # Global: numbers come only from files.
+    path.write_text(apply(path.read_text(encoding="utf-8"), blocks(facts)), encoding="utf-8", newline="\n")  # Global: regenerate measured blocks only.
     summary_graphics(facts)  # Local: images use the same facts.
     LOG.info("README blocks and summary images regenerated from committed reports")  # Local: audit trail.

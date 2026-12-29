@@ -98,7 +98,7 @@ def empirical_figures(frames, primary, save_figure):
         axis.errorbar([7], [100 * mean], yerr=[[100 * (mean - low)], [100 * (high - mean)]], fmt="D", color="black", capsize=5, label="Primary effect, 95% CI")  # Global: uncertainty is across seeds, not pixels or correlated frames.
         axis.axhline(0, color="black", linewidth=.8)  # Local: negative effects explicitly indicate worse forecasts.
         axis.axhline(5, color="tab:orange", linestyle="--", label="Prespecified 5% threshold")  # Global: distinguish practical importance from a test of any difference.
-        axis.set(xticks=[0, 1, 2, 3, 4, 5, 7], xticklabels=["0", "1", "2", "3", "4", "5", "Mean"], xlabel="Paired seed / pooled estimate", ylabel="Block error reduction (%)")  # Local: use the mathematically correct direction of improvement.
+        axis.set(xticks=[0, 1, 2, 3, 4, 5, 7], xticklabels=["0", "1", "2", "3", "4", "5", "Pooled"], xlabel="Paired seed / pooled estimate", ylabel="Block error reduction (%)")  # Local: use the mathematically correct direction of improvement.
         axis.legend(frameon=False, fontsize=8)  # Local: explain point and interval semantics.
         save_figure(figure, "paired_effects")  # Global: this is the only confirmatory comparison figure.
     for name in ("block_seed0", "full_seed0"):
@@ -170,7 +170,7 @@ def measured_latex(frames):
                 selected = group[group.run.eq("persistence") if mode == "persistence" else group.run.str.startswith(mode + "_seed")]  # Local: exclude intervention runs and other architectures.
                 row[LABELS[mode]] = aggregate_estimates(selected.value.tolist(), 1 if mode == "persistence" else len(config()["seeds"]))["mean"]  # Global: average only a complete planned seed set.
             rows.append(row)  # Local: one physical quantity receives one explicit row.
-        text += "\\begin{table}[ht]\\centering\\scriptsize\n" + pd.DataFrame(rows).to_latex(index=False, escape=True, float_format="%.3g", na_rep="undefined") + "\\caption{Secondary physical diagnostics averaged over all 24 forecast steps, then windows, trajectories, and complete planned seed sets. Divergence uses the stored physical coordinates and coarsened target; positivity rates are fractions. These diagnostics do not establish exact conservation. All architectures and interventions are retained in physical\\_diagnostics.csv.}\\end{table}\n"  # Global: physical claims remain limited to the measured proxy.
+        text += "\\begin{table}[ht]\\centering\\scriptsize\n" + pd.DataFrame(rows).to_latex(index=False, escape=True, float_format="%.3g", na_rep="undefined") + "\\caption{Secondary physical diagnostics. Within each window, divergence is a root mean square over space and all 24 steps. Positivity violations are cell fractions over the same dimensions. We average these values over windows, trajectories and complete seed sets. These coarse-grid checks do not establish exact conservation. Trained variants, interventions and persistence are retained in physical\\_diagnostics.csv.}\\end{table}\n"  # Global: physical claims remain limited to the measured proxy.
     stability = frames["rollout_stability"]  # Local: raw failure counts complement undefined aggregate NMSE.
     if len(stability):
         ordinary = stability[stability.intervention.isna()]  # Local: distinguish ordinary forecasts from deliberate interventions.

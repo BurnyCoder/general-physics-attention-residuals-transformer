@@ -1,0 +1,142 @@
+{
+  "registry": {
+    "url": "https://raw.githubusercontent.com/PolymathicAI/the_well/aac88c0b5eb9cbe4b7b2797eaaa550a43706fb44/the_well/utils/registry.yaml",
+    "sha256": "2018d48aa7d9f71807605b763f2331525ceca5e0330f03948439c2082fdfc405"
+  },
+  "data_sha256": "a484c72ced62d0ea8aa1d6b8b37665af0c25baad49656b973ec0e6b3a76d2663",
+  "files": 36,
+  "bytes": 38607016176,
+  "trajectories": 240,
+  "rayleigh_benard_uniform": {
+    "files_by_split_and_hdf5_name": {
+      "train/rayleigh_benard_uniform": 3,
+      "valid/rayleigh_benard": 3,
+      "test/rayleigh_benard_uniform": 3
+    },
+    "frame_interval_range": [
+      0.24520492553710938,
+      0.2569866180419922
+    ],
+    "trajectories": {
+      "train": 120,
+      "valid": 15,
+      "test": 15
+    },
+    "train_stats": {
+      "count": [
+        196608000,
+        0,
+        196608000,
+        196608000,
+        196608000
+      ],
+      "mean": [
+        8.683389818494488e-05,
+        0.0,
+        0.3579398486179639,
+        -6.05601807241839e-05,
+        -1.0682804629326258e-13
+      ],
+      "std": [
+        0.11892277377957607,
+        1.0,
+        0.1923749016037647,
+        0.186157695017875,
+        0.19095231644459995
+      ]
+    },
+    "cross_split_trajectories": 0,
+    "cross_split_initial_states": 25,
+    "nearest_same_initial_state_context_rmse": {
+      "minimum": 8.078077886071949e-05,
+      "median": 0.032327527774939115,
+      "maximum": 0.12930973936680626,
+      "matched_test_trajectories": 15
+    },
+    "initially_seen_in_train": {
+      "valid": 15,
+      "test": 15
+    },
+    "same_parameter_cross_split_initial_states": 0,
+    "prepared": {
+      "training_windows": 174720,
+      "test_windows": 45,
+      "matching_contexts": 0,
+      "test_target_slots": 1080,
+      "target_slots_seen_in_training": 0
+    },
+    "normalized": {
+      "training_windows": 174720,
+      "test_windows": 45,
+      "matching_contexts": 0,
+      "test_target_slots": 1080,
+      "target_slots_seen_in_training": 0
+    }
+  },
+  "turbulent_radiative_layer_2D": {
+    "files_by_split_and_hdf5_name": {
+      "train/turbulent_radiative_layer_2D": 9,
+      "valid/turbulent_radiative_layer_2D": 9,
+      "test/turbulent_radiative_layer_2D": 9
+    },
+    "frame_interval_range": [
+      1.5970306396484375,
+      1.5970458984375
+    ],
+    "trajectories": {
+      "train": 72,
+      "valid": 9,
+      "test": 9
+    },
+    "train_stats": {
+      "count": [
+        59572224,
+        59572224,
+        0,
+        59572224,
+        59572224
+      ],
+      "mean": [
+        0.9447456136872467,
+        34.84718406883499,
+        0.0,
+        0.0061707397392260655,
+        -0.024651353878032505
+      ],
+      "std": [
+        0.060630675659154996,
+        44.03303135976963,
+        1.0,
+        0.04135359643904756,
+        0.03992760412086178
+      ]
+    },
+    "cross_split_trajectories": 0,
+    "cross_split_initial_states": 8,
+    "nearest_same_initial_state_context_rmse": {
+      "minimum": 0.00682151360075088,
+      "median": 0.028300175476863705,
+      "maximum": 0.08800114443056137,
+      "matched_test_trajectories": 9
+    },
+    "initially_seen_in_train": {
+      "valid": 9,
+      "test": 9
+    },
+    "same_parameter_cross_split_initial_states": 0,
+    "prepared": {
+      "training_windows": 47808,
+      "test_windows": 27,
+      "matching_contexts": 0,
+      "test_target_slots": 648,
+      "target_slots_seen_in_training": 0
+    },
+    "normalized": {
+      "training_windows": 47808,
+      "test_windows": 27,
+      "matching_contexts": 0,
+      "test_target_slots": 648,
+      "target_slots_seen_in_training": 0
+    }
+  }
+}

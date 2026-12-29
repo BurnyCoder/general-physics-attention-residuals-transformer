@@ -20,6 +20,11 @@ def test_full_rollout_scale_and_axis_order(tmp_path, monkeypatch):
     app = AppTest.from_file(str(script)).run(timeout=45)
     assert not app.exception
     charts = [json.loads(c.proto.spec) for c in app.get("plotly_chart")]
+    errors = next(c for c in charts if c["layout"].get("title", {}).get("text") == "Full-test NMSE by dataset and run")
+    assert {row["yaxis"] for row in errors["data"]} == {"y", "y2"}
+    assert all(errors["layout"][axis].get("matches") is None for axis in ("yaxis", "yaxis2"))
+    assert any("21.72%" in item.value for item in app.markdown)
+    assert any(item.value == "No local ledger" for item in app.sidebar.metric)
     heatmaps = [c for c in charts if c["data"][0]["type"] == "heatmap"]
     assert len(heatmaps) == 3
     for chart in heatmaps[:2]:

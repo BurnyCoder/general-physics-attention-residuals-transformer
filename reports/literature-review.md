@@ -1,0 +1,12 @@
+# Literature relevant to the hypothesis
+
+Retrospective source check, 29 December 2026. The original [source register](../docs/sources.md) and [protocol](preregistration.md) retain their dates. This supplement separates the motivation for the experiment from the evidence that it worked.
+
+| Source | What transfers | What must be tested here |
+|---|---|---|
+| [Wiesner et al., Towards a Physics Foundation Model, §3 and Appendix A](https://arxiv.org/pdf/2509.13805v4) | A transformer can represent fields as patches and predict state increments from context. [Official implementation](https://github.com/FloWsnr/General-Physics-Transformer/tree/df1527c4773ababc6f8af0d117fb5803fa3bf74b). | The field set, resolution, augmentation, optimizer schedule and training scale differ. Here both datasets enter training. The reported errors cannot measure zero-shot transfer. |
+| [Kimi Team, Attention Residuals, equations 2–6](https://arxiv.org/pdf/2603.15031v1) | Learned pseudo-queries mix causally available depth sources. Grouping writers reduces the number of sources. [FLA reference operator](https://github.com/fla-org/flash-linear-attention/blob/a400aff6ec0eb81cc88721aedba782cd7d535357/fla/ops/attnres/naive.py). | Language modeling motivates the intervention. The gains, stability and efficiency do not automatically carry over to coarse physical fields or a different execution path. |
+| [Ohana et al., The Well, §E.3 and datasheet](https://arxiv.org/pdf/2412.00568) | Simulator metadata, official trajectory splits and fieldwise error conventions. [Reference distribution](https://github.com/PolymathicAI/the_well). | Within-parameter splits can repeat initial conditions across parameters. The local denominator differs from the headline variance-scaled metric. |
+| [Pincha et al., §§1–3 and Appendix A](https://arxiv.org/pdf/2610.33967) | Dataset-specific tuning can alter the TFNO baseline considerably. [Training and configuration examples](https://github.com/neuraloperator/the_well_baselines). | This single-seed neural-operator study cannot predict the sensitivity of the local transformer. A single shared configuration leaves it unmeasured. |
+
+The [method comparison](reviews/2026-12-29-methods.md) maps each relevant operation to implementation and measured state. The [data checks](reviews/2026-12-29-data.md) and [forecast checks](reviews/2026-12-29-fields.md) address the benchmark assumptions directly.
