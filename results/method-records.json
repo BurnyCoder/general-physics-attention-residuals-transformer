@@ -1,0 +1,32 @@
+{
+  "local_vendor_files": 15,
+  "upstream_compared": true,
+  "runs": 18,
+  "recorded_revisions": {
+    "5ceae76f399c6504bf61e3cb1649d201e4c99056": 1,
+    "d43e6479e8a9b9174eeeb536a22ef863b7862df0": 6,
+    "4e4d4f77f8ade964f0fae03a78bd7aefba2aaa10": 1,
+    "4583931575ec13683da4beb18a66ccb4fd4c2d3e": 10
+  },
+  "updates_per_run": 3175,
+  "examples_per_run": 50800,
+  "parameters": {
+    "standard": 7919045,
+    "block": 7928645,
+    "full": 7928645,
+    "uniform_block": 7928645
+  },
+  "single_source_parameters": 384,
+  "routing_traces": 864,
+  "site_records": 21600,
+  "final_sources": {
+    "block": 7,
+    "full": 25
+  },
+  "private_records": {
+    "training_rows": 57150,
+    "validation_rows": 108,
+    "checkpoints": 36,
+    "matched_sampler_states": 18
+  }
+}
