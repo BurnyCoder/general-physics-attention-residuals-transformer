@@ -50,19 +50,62 @@ def power():
     return result  # Local: reporting and dashboard consume the same numbers.
 
 
+def validate_primary(name, result, test):
+    """Verify cached 12-step scores before using them for inference (docs/protocol.md).
+
+    An absent run still gives an undefined pair. A present but contradictory record
+    must stop publication, including when its old aggregate looks plausible.
+    """
+    rows = result["trajectories"]
+    expected = [(r["dataset"], r["sha256"]) for r in test]
+    actual = [(r["dataset"], r["source_sha256"]) for r in rows]
+    if (result.get("run") != name or result.get("intervention") or not expected
+            or actual != expected or len(set(actual)) != len(actual)):
+        raise ValueError(f"{name}: wrong run or test trajectories")
+
+    def checked_mean(values, saved):
+        # A divergent forecast invalidates each affected aggregate, including its dataset.
+        if None in values:
+            if saved is not None:
+                raise ValueError(f"{name}: missing error bypassed in aggregate")
+            return None
+        mean = math.fsum(values) / len(values)
+        if saved is None or not math.isfinite(mean) or not math.isclose(mean, saved, rel_tol=1e-12):
+            raise ValueError(f"{name}: inconsistent 12-step NMSE")
+        return mean
+
+    by_dataset = {}
+    for row in rows:
+        windows = row["windows"]
+        if len(windows) != 3 or any((w["finite_forecast_steps"] < 12 and w["12"] is not None)
+                                    or (w["12"] is not None and w["12"] < 0) for w in windows):
+            raise ValueError(f"{name}: invalid primary windows")
+        score = checked_mean([w["12"] for w in windows], row["nmse"]["12"])
+        by_dataset.setdefault(row["dataset"], []).append(score)
+    for dataset, values in by_dataset.items():
+        checked_mean(values, result["datasets"][dataset]["12"])
+
+
 def analyze():
     """Local: aggregate existing results only; global: missing experiments remain explicitly missing."""
     cfg, records, effects = config(), [], []  # Local: the planned seeds are fixed, not inferred from successful result files.
+    manifest = read_json(PROJECT / "reports/data_manifest.json", {})
+    test = [r for r in manifest.get("records", []) if r["split"] == "test"]
+    planned = {f"{mode}_seed{s}" for mode in ("standard", "block") for s in cfg["seeds"]}
+    primary = {}
     for path in sorted((root() / "evaluation").glob("*.json")):
         result = read_json(path)  # Local: each result retains raw trajectory evidence.
+        if path.stem in planned:
+            validate_primary(path.stem, result, test)
+            primary[path.stem] = result["datasets"]  # Use only the snapshot that passed validation.
         for dataset, metrics in result["datasets"].items():
             for horizon, value in metrics.items():
                 records.append(dict(run=result.get("run", "persistence"), intervention=result.get("intervention"), dataset=dataset, horizon=int(horizon), nmse=value))  # Local: one row per aggregate makes filtering transparent.
     for seed in cfg["seeds"]:
         ratios = []  # Local: each seed requires both datasets and both primary variants.
         for dataset in cfg["data"]:
-            baseline = read_json(root() / "evaluation" / f"standard_seed{seed}.json", {}).get("datasets", {}).get(dataset, {}).get("12")  # Local: missing baseline is not imputed.
-            treatment = read_json(root() / "evaluation" / f"block_seed{seed}.json", {}).get("datasets", {}).get(dataset, {}).get("12")  # Local: missing or divergent treatment is not dropped.
+            baseline = primary.get(f"standard_seed{seed}", {}).get(dataset, {}).get("12")
+            treatment = primary.get(f"block_seed{seed}", {}).get(dataset, {}).get("12")
             ratios.append(math.log(treatment / baseline) if baseline and treatment and baseline > 0 and treatment > 0 else float("nan"))  # Local: undefined/zero ratios remain explicitly undefined.
         effects.append(float(np.mean(ratios)))  # Global: equal dataset weights precede seed-level inference.
     summary = paired_summary(effects)  # Local: six-pair test or a clearly undefined result.
