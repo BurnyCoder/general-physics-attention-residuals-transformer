@@ -1,0 +1,270 @@
+{
+  "base": "64c049b5d388803328596eac21ac33eef05c2d7b",
+  "inventory": {
+    "retained": 89,
+    "extensions": {
+      ".svg": 2,
+      ".png": 44,
+      ".pdf": 14,
+      ".gif": 12,
+      ".mp4": 4,
+      ".js": 2,
+      ".json": 9,
+      ".html": 1,
+      ".css": 1
+    },
+    "changed": [
+      "paper/main.pdf",
+      "reports/figures/learning_curves.pdf",
+      "reports/figures/learning_curves.png",
+      "reports/figures/paired_effects.pdf",
+      "reports/figures/paired_effects.png",
+      "site/app.js",
+      "site/data/study.json",
+      "site/index.html",
+      "site/paper.pdf"
+    ],
+    "videos": [
+      "reports/videos/block_seed0_rayleigh_benard_uniform.mp4",
+      "reports/videos/block_seed0_turbulent_radiative_layer_2D.mp4",
+      "reports/videos/standard_seed0_rayleigh_benard_uniform.mp4",
+      "reports/videos/standard_seed0_turbulent_radiative_layer_2D.mp4"
+    ]
+  },
+  "references": {
+    "readme_images": [
+      "assets/summary-x.png",
+      "assets/poster.png",
+      "assets/architecture.svg",
+      "reports/figures/forecast_errors.png",
+      "reports/figures/paired_effects.png",
+      "reports/animations/trained_radiative_flow.gif",
+      "reports/animations/trained_convection.gif",
+      "reports/animations/initialized_radiative_flow.gif",
+      "reports/animations/initialized_convection.gif",
+      "reports/animations/interventions_radiative_flow.gif",
+      "reports/animations/interventions_convection.gif",
+      "reports/figures/field_comparison.png",
+      "reports/figures/initialization_standard.png",
+      "reports/figures/initialization_block.png",
+      "reports/figures/initialization_full.png",
+      "reports/figures/initialization_uniform_block.png",
+      "reports/figures/control_comparison.png",
+      "reports/figures/learning_curves.png",
+      "reports/figures/routing_block_seed0.png",
+      "reports/figures/routing_full_seed0.png",
+      "reports/figures/power_sensitivity.png",
+      "assets/public-results.png"
+    ],
+    "readme_media_links": [
+      "paper/main.pdf",
+      "reports/figures/control_comparison.pdf",
+      "reports/figures/field_comparison.pdf",
+      "reports/videos"
+    ],
+    "paper": [
+      "reports/figures/architecture.png",
+      "reports/figures/paired_effects.pdf",
+      "reports/figures/forecast_errors.pdf",
+      "reports/figures/control_comparison.pdf",
+      "reports/figures/field_comparison.pdf",
+      "reports/figures/routing_block_seed0.pdf",
+      "reports/figures/routing_full_seed0.pdf",
+      "reports/figures/learning_curves.pdf",
+      "reports/figures/power_sensitivity.pdf",
+      "reports/figures/initialization_standard.pdf",
+      "reports/figures/initialization_block.pdf",
+      "reports/figures/initialization_full.pdf",
+      "reports/figures/initialization_uniform_block.pdf"
+    ],
+    "site": [
+      "site/animations/initialized_convection.gif",
+      "site/animations/initialized_convection.png",
+      "site/animations/initialized_radiative_flow.gif",
+      "site/animations/initialized_radiative_flow.png",
+      "site/animations/interventions_convection.gif",
+      "site/animations/interventions_convection.png",
+      "site/animations/interventions_radiative_flow.gif",
+      "site/animations/interventions_radiative_flow.png",
+      "site/animations/trained_convection.gif",
+      "site/animations/trained_convection.png",
+      "site/animations/trained_radiative_flow.gif",
+      "site/animations/trained_radiative_flow.png",
+      "site/app.js",
+      "site/architecture.svg",
+      "site/control_comparison.png",
+      "site/data/block_seed0_rayleigh_benard_uniform.json",
+      "site/data/block_seed0_turbulent_radiative_layer_2D.json",
+      "site/data/full_seed0_rayleigh_benard_uniform.json",
+      "site/data/full_seed0_turbulent_radiative_layer_2D.json",
+      "site/data/standard_seed0_rayleigh_benard_uniform.json",
+      "site/data/standard_seed0_turbulent_radiative_layer_2D.json",
+      "site/data/study.json",
+      "site/data/uniform_block_seed0_rayleigh_benard_uniform.json",
+      "site/data/uniform_block_seed0_turbulent_radiative_layer_2D.json",
+      "site/field_comparison.png",
+      "site/initialization_block.png",
+      "site/initialization_full.png",
+      "site/initialization_standard.png",
+      "site/initialization_uniform_block.png",
+      "site/paper.pdf",
+      "site/plotly.min.js",
+      "site/style.css"
+    ]
+  },
+  "revised_charts": {
+    "paired_seeds": 6,
+    "bins_per_run": 64,
+    "nearby_seed_color": {
+      "block_seed0": 60,
+      "block_seed1": 61,
+      "block_seed2": 62,
+      "block_seed3": 63,
+      "block_seed4": 64,
+      "block_seed5": 64,
+      "full_seed0": 63,
+      "full_seed1": 64,
+      "full_seed2": 64,
+      "standard_seed0": 59,
+      "standard_seed1": 62,
+      "standard_seed2": 62,
+      "standard_seed3": 63,
+      "standard_seed4": 64,
+      "standard_seed5": 64,
+      "uniform_block_seed0": 63,
+      "uniform_block_seed1": 64,
+      "uniform_block_seed2": 64
+    }
+  },
+  "original_counts": {
+    "readme_images": 22,
+    "readme_media_links": 4,
+    "paper": 13,
+    "site": 32
+  },
+  "mermaid_before_after": [
+    2,
+    2
+  ],
+  "identical_site_copies": 20,
+  "compiled_pdf": {
+    "numbered_figures": 13,
+    "matching_raster_dimensions": 71
+  },
+  "gifs": {
+    "trained_radiative_flow.gif": {
+      "distinct_frames": 24,
+      "duration_ms": 200,
+      "poster_rgb_mae": 0.04334,
+      "range": [
+        -2.134460210800171,
+        2.704223394393921
+      ],
+      "max_frame_rgb_mae": {
+        "truth": 0.00533,
+        "standard_seed0_turbulent_radiative_layer_2D": 0.1953,
+        "block_seed0_turbulent_radiative_layer_2D": 0.069,
+        "full_seed0_turbulent_radiative_layer_2D": 0.02858,
+        "uniform_block_seed0_turbulent_radiative_layer_2D": 0.15466
+      }
+    },
+    "initialized_radiative_flow.gif": {
+      "distinct_frames": 24,
+      "duration_ms": 200,
+      "poster_rgb_mae": 0.02578,
+      "range": [
+        -30.085041046142578,
+        36.65479278564453
+      ],
+      "max_frame_rgb_mae": {
+        "truth": 4e-05
+      }
+    },
+    "interventions_radiative_flow.gif": {
+      "distinct_frames": 24,
+      "duration_ms": 200,
+      "poster_rgb_mae": 0.0501,
+      "range": [
+        -2.7699217796325684,
+        3.252835273742676
+      ],
+      "max_frame_rgb_mae": {
+        "truth": 0.00251,
+        "standard_seed0_turbulent_radiative_layer_2D": 0.07469,
+        "block_seed0_turbulent_radiative_layer_2D": 0.04082
+      }
+    },
+    "trained_convection.gif": {
+      "distinct_frames": 24,
+      "duration_ms": 200,
+      "poster_rgb_mae": 0.04012,
+      "range": [
+        -3.2229843139648438,
+        2.3582112789154053
+      ],
+      "max_frame_rgb_mae": {
+        "truth": 0.01281,
+        "standard_seed0_rayleigh_benard_uniform": 0.06174,
+        "block_seed0_rayleigh_benard_uniform": 0.00309,
+        "full_seed0_rayleigh_benard_uniform": 0.02827,
+        "uniform_block_seed0_rayleigh_benard_uniform": 0.00681
+      }
+    },
+    "initialized_convection.gif": {
+      "distinct_frames": 24,
+      "duration_ms": 200,
+      "poster_rgb_mae": 0.02495,
+      "range": [
+        -38.424583435058594,
+        32.059349060058594
+      ],
+      "max_frame_rgb_mae": {
+        "truth": 0.0
+      }
+    },
+    "interventions_convection.gif": {
+      "distinct_frames": 24,
+      "duration_ms": 200,
+      "poster_rgb_mae": 0.04206,
+      "range": [
+        -3.2229843139648438,
+        4.044225215911865
+      ],
+      "max_frame_rgb_mae": {
+        "truth": 0.00027,
+        "standard_seed0_rayleigh_benard_uniform": 0.07944,
+        "block_seed0_rayleigh_benard_uniform": 0.00076
+      }
+    }
+  },
+  "mp4": {
+    "reports/videos/block_seed0_rayleigh_benard_uniform.mp4": {
+      "frames": 24,
+      "fps": 6,
+      "max_frame_rgb_mae": 2.76693,
+      "prediction_cells": 196608,
+      "outside_truth_range": 819
+    },
+    "reports/videos/block_seed0_turbulent_radiative_layer_2D.mp4": {
+      "frames": 24,
+      "fps": 6,
+      "max_frame_rgb_mae": 3.52861,
+      "prediction_cells": 196608,
+      "outside_truth_range": 50115
+    },
+    "reports/videos/standard_seed0_rayleigh_benard_uniform.mp4": {
+      "frames": 24,
+      "fps": 6,
+      "max_frame_rgb_mae": 3.14433,
+      "prediction_cells": 196608,
+      "outside_truth_range": 12123
+    },
+    "reports/videos/standard_seed0_turbulent_radiative_layer_2D.mp4": {
+      "frames": 24,
+      "fps": 6,
+      "max_frame_rgb_mae": 3.57737,
+      "prediction_cells": 196608,
+      "outside_truth_range": 84938
+    }
+  }
+}
