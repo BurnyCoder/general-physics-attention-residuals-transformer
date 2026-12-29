@@ -1,0 +1,92 @@
+{
+  "checked_at_utc": "2026-12-29T21:31:40+00:00",
+  "release": "b72fe96483b8283ba11a78d84b6084b96d8f0935",
+  "github_readme": {
+    "commit": "b72fe96483b8283ba11a78d84b6084b96d8f0935",
+    "readme_sha256": "9a05912a705009d957388931083d37e0f544cf380b181ed7c294d2e676d69f10",
+    "rendered_image_references": 22,
+    "missing": [],
+    "collapsed": []
+  },
+  "pages_workflow": "https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/actions/runs/52617891495",
+  "pages": {
+    "url": "https://burnycoder.github.io/general-physics-attention-residuals-transformer/",
+    "commit": "b72fe96483b8283ba11a78d84b6084b96d8f0935",
+    "sha256": {
+      "animations/initialized_convection.gif": "51896404c0fa373957f1e2e4f3bcae2e2e42962836e1b687abbeecba6045fe25",
+      "animations/initialized_convection.png": "f7d2d0f1ca550eb5c0c5146e3324d43cf8418d519c51c75e3713e74524dd47b3",
+      "animations/initialized_radiative_flow.gif": "2c48d10992d5fc295027ad4d38bbc759974e55f844345ae788e11d9748351e8d",
+      "animations/initialized_radiative_flow.png": "f501663a14ba799a52541882b8c94c57c4eee973cb4d48446436ab11b8bdb7e7",
+      "animations/interventions_convection.gif": "1d92c97b0baa013f9c9b04a23cef9d285cec382d952e637d5e5b255ed51f2a09",
+      "animations/interventions_convection.png": "5cd3ab22dc9471cd4011dfad629b363da5355531e40f37ba122fd195d46d7c55",
+      "animations/interventions_radiative_flow.gif": "ce90ae73a388e1774b8c9eeb9e0dd1038c9dbbc15d6b0e1b1c64ead82d3efbe7",
+      "animations/interventions_radiative_flow.png": "f8e09570159a43f29fa7934c08526ded17480a3f4a75c56b52b263e3b30f03c9",
+      "animations/trained_convection.gif": "585037fdddbaf080b72703e7cb5b371a1ab718560506eeb8397c7b778023ed78",
+      "animations/trained_convection.png": "6e6c6a1c105b035550ac0bd623b78e2b266e13310ccbd43e2b86a6284432a7af",
+      "animations/trained_radiative_flow.gif": "0f7d3698a487d6651f62a6214a9ea3777e7ec24970ac863b572c0b62c42be16b",
+      "animations/trained_radiative_flow.png": "d8d16764910f06090be4469ddddd920e7db731ccfdeed9aa7d13061d9e0950f1",
+      "app.js": "1b6c7b52bc6a3e9c26e1fd8765c3cdac8eda43e41410e5d82b134a03167bc330",
+      "architecture.svg": "f0e7b5e27ee1714cf343271e9a8a9a549e2a2c9f646323745164c5d79b37144c",
+      "control_comparison.png": "a3c6de0c53420c27ec05cb8d15bdf0cb3f5946207d95ff38ca776227f0a86fa4",
+      "data/block_seed0_rayleigh_benard_uniform.json": "a90472331fdff8a8488b9724d612255de10866349f2baa28a0693a7448b8db4f",
+      "data/block_seed0_turbulent_radiative_layer_2D.json": "34874e246a02a90a6ba47c272436b56ca63322cc4fd7d8626220dd98f31114a9",
+      "data/full_seed0_rayleigh_benard_uniform.json": "171ffdb7b2b97164761907cb5925921ed372cc1d4da29d350107877af624f509",
+      "data/full_seed0_turbulent_radiative_layer_2D.json": "f8b961aa0a126593d8195f8efbfcd34e467710b6852dc254b186cf58d45d1957",
+      "data/standard_seed0_rayleigh_benard_uniform.json": "b65ce4b6191fab314e72e0d29605fb9353f74f3cafb7555eeb144667489e9877",
+      "data/standard_seed0_turbulent_radiative_layer_2D.json": "fbb89a202caa9949d34fd147dd5bfd28529824b872999ec237fe1aec58a865cf",
+      "data/study.json": "87615e431259ffbb9391b4f9d54a66256ef6637c9ec8f4044daf8de710044789",
+      "data/uniform_block_seed0_rayleigh_benard_uniform.json": "e5e5c0b0e67de628c31a12572d7f45a292939158ede042d1835f24286ad8061c",
+      "data/uniform_block_seed0_turbulent_radiative_layer_2D.json": "f38d7603f0c026a2c7e00223e1dc72124da286560fd65faba1b589619d303f3c",
+      "field_comparison.png": "185065609344d32901f97499a4c0c2ea2e6d16ff4500ced1a0ec745d9de04d5c",
+      "index.html": "77fdb975b5791462f9d992d0514811834d788d624633092e0c9ba425f83f5754",
+      "initialization_block.png": "381bc2752011a5c4061cd9ecd24a90e8d20e38419f9a48300272cc0833519e32",
+      "initialization_full.png": "c9515a1fd68ca5a8e46cd6f2797d809efd593858caaf90383826bf9ad8307fc0",
+      "initialization_standard.png": "5a3bacb694f98b4c4dd808a476d095183f36c53c6f2ff66a20a2f7ae35a9398a",
+      "initialization_uniform_block.png": "d1fe0fa64731b6381359fafe7944e26206fedae075e08aea911b2cfdcf3c2c28",
+      "paper.pdf": "7a46eaff3423f6b612c628f684514af8ea4e800a5ea5bfd0992021db15c3a0f8",
+      "plotly.min.js": "3b6e15d45dbb7fca5bd2094291e961ddc5472cd887009e6009a56dab668d721f",
+      "style.css": "756c71cd73e9433bb6a0ea9bea19d7932cbc957fe1e073b51c4e58675861f8aa"
+    }
+  },
+  "hugging_face": {
+    "standard": {
+      "repository": "https://huggingface.co/BurnyCoder/gphyt-attnres-standard",
+      "previous_revision": "25120d7972ce6d22ddfd72a228723b202f4a8b56",
+      "revision": "2c94b639bd5c78920e7a3d24a4ea0df31565acd0",
+      "card_sha256": "c15b7fa88c32fa239a003675719342c579a535dd5c137ce8e03605a652f18bdf",
+      "unchanged_release_files": 51,
+      "unchanged_safetensors": 12
+    },
+    "block": {
+      "repository": "https://huggingface.co/BurnyCoder/gphyt-attnres-block",
+      "previous_revision": "1463f3f0314b25354781980814861af26e2407e7",
+      "revision": "c720c6edc799f080694b432adb8c6f4e96c81080",
+      "card_sha256": "ce6ed00177939ad9c5b671cc8afbd7d0bfe75326a6e39d9b67d994608c7a5b28",
+      "unchanged_release_files": 51,
+      "unchanged_safetensors": 12
+    },
+    "full": {
+      "repository": "https://huggingface.co/BurnyCoder/gphyt-attnres-full",
+      "previous_revision": "7bd936f678515ca0f35c14568cc2fd0c8b57fbaa",
+      "revision": "7133db3d6778ae0ddb0eb21eb61cd8d0383dd03e",
+      "card_sha256": "0620f1d4c8947e8ef5cf93099170ab4d69a8f7cb2b032d74f3bee3f5d6a7950f",
+      "unchanged_release_files": 30,
+      "unchanged_safetensors": 6
+    },
+    "uniform_block": {
+      "repository": "https://huggingface.co/BurnyCoder/gphyt-attnres-uniform-block",
+      "previous_revision": "7e5e7c16c86b1e7f1387dc013b8f3183928e53ce",
+      "revision": "3262a79e0e699d7a6dc2112a3a6811c66818753d",
+      "card_sha256": "98069683be858a0113ba0fdc0d2bdb787db108aeca643c935863959f39b04e65",
+      "unchanged_release_files": 30,
+      "unchanged_safetensors": 6
+    }
+  },
+  "tests": {
+    "python_passed": 88,
+    "node_passed": 4,
+    "scope": "docs/review-tests.md",
+    "model_runs": 0,
+    "gpu_runs": 0
+  }
+}
