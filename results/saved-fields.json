@@ -1,0 +1,2403 @@
+{
+  "coverage": {
+    "nonfinite_windows": 0,
+    "evaluation_files": 49,
+    "persistence_windows": 72,
+    "all_windows": 2952,
+    "persistence_captures": 2,
+    "trained_windows": 1296,
+    "primary_windows": 864,
+    "trained_captures": 36,
+    "primary_captures": 24,
+    "initialized_windows": 1296,
+    "initialized_captures": 36,
+    "intervention_windows": 288,
+    "intervention_captures": 24,
+    "all_captures": 98,
+    "capture_scores": 294,
+    "score_only_windows": 2854,
+    "physical_csv_rows": 155,
+    "identical_initialized_pairs": 6
+  },
+  "targets": {
+    "negative_pressure": 0,
+    "negative_density": 0,
+    "rayleigh_benard_uniform_windows": 45,
+    "origin_0_velocity_field_frames": 360,
+    "origin_0_velocity_fields_below_epsilon": 338,
+    "origin_1_velocity_field_frames": 360,
+    "origin_1_velocity_fields_below_epsilon": 0,
+    "origin_2_velocity_field_frames": 360,
+    "origin_2_velocity_fields_below_epsilon": 0,
+    "turbulent_radiative_layer_2D_windows": 27,
+    "radiative_cells_per_field": 5308416
+  },
+  "convection_targets": [
+    {
+      "source_sha256": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "parameter": "Rayleigh_1e10_Prandtl_1",
+      "trajectory": 0,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 8,
+          "vertical_below_epsilon": 8
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "6723dd5cf119b90e2c929fd122024471103073459a426ba596c97dfc734b0603",
+      "parameter": "Rayleigh_1e10_Prandtl_1",
+      "trajectory": 1,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 10,
+          "vertical_below_epsilon": 9
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "a28e46ae1fb5f1ba0946903641403219d48c22268e0df6324f31dbbbb8df99d2",
+      "parameter": "Rayleigh_1e10_Prandtl_1",
+      "trajectory": 2,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 10
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "32b6517da25eb6c168ef2bc02b7366d3936077163c7c3c79656bc98a84c261ea",
+      "parameter": "Rayleigh_1e10_Prandtl_1",
+      "trajectory": 3,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 9
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "222bd1ab235bcd80a31e44dd63c7ee5011ce0d24a8079bde310907e66553b3ab",
+      "parameter": "Rayleigh_1e10_Prandtl_1",
+      "trajectory": 4,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 8
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "877aafddec108116ae89bb181a3809e181e761f05df40f1c6703e90fed0b7531",
+      "parameter": "Rayleigh_1e6_Prandtl_1",
+      "trajectory": 0,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 12
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "b2e508d372148bd522a5f21180363e0a1ce57ec02f8f2168560e3bc50cf2fa47",
+      "parameter": "Rayleigh_1e6_Prandtl_1",
+      "trajectory": 1,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 12
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "26390742763cab5b2fbbae2b607309e8bb2097db5028987c447b43c490b3923a",
+      "parameter": "Rayleigh_1e6_Prandtl_1",
+      "trajectory": 2,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 12
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "4aad75dc481c80bab519bcd9a686f7f808a4ae1ef564d3c63cfab389753bba47",
+      "parameter": "Rayleigh_1e6_Prandtl_1",
+      "trajectory": 3,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 12
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "e3951dad9fa5cc699973132bddbd02563751fa9089f4832ef1ea7ed1fb51cc51",
+      "parameter": "Rayleigh_1e6_Prandtl_1",
+      "trajectory": 4,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 12
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "1cdc7a9451a941950a93e22d42243617c492a48be31739c13f64aa835d9eea2b",
+      "parameter": "Rayleigh_1e8_Prandtl_1",
+      "trajectory": 0,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 12
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "c598384c793a5c54a4b5ea765d4ccb45db73239a0fe302529d82e04344b86009",
+      "parameter": "Rayleigh_1e8_Prandtl_1",
+      "trajectory": 1,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 12
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "7e68a6d5121da212f6808968341bf66d0e035a2deba8287b6b92d2ba5b2e3e6d",
+      "parameter": "Rayleigh_1e8_Prandtl_1",
+      "trajectory": 2,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 12
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "e894a1fd091d1e1a41f3ffe0b0b80fbb8f498871c3f159e0d16a76016a0a901e",
+      "parameter": "Rayleigh_1e8_Prandtl_1",
+      "trajectory": 3,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 12
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    },
+    {
+      "source_sha256": "b5e4e258636bb269d8c1216aa84dc096c79204fd6f31953eaf3b1e0816bcdae2",
+      "parameter": "Rayleigh_1e8_Prandtl_1",
+      "trajectory": 4,
+      "origins": [
+        {
+          "start": 0,
+          "horizontal_below_epsilon": 12,
+          "vertical_below_epsilon": 12
+        },
+        {
+          "start": 86,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        },
+        {
+          "start": 172,
+          "horizontal_below_epsilon": 0,
+          "vertical_below_epsilon": 0
+        }
+      ]
+    }
+  ],
+  "max_abs_error_divided_by_max_one_abs_reference": {
+    "1": 2.1424268349765187e-16,
+    "12": 3.2401274788292054e-16,
+    "24": 2.928923812017732e-16,
+    "finite_forecast_steps": 0.0,
+    "divergence_rms": 1.4365244138756778e-16,
+    "target_divergence_rms": 0.0,
+    "divergence_error_rms": 0.0,
+    "negative_pressure_fraction": 0.0,
+    "negative_density_fraction": 0.0
+  },
+  "tolerances": {
+    "relative": 1e-11,
+    "absolute": 1e-13
+  },
+  "cases": {
+    "persistence_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "e9b6103c1281e570a88e3685d9e9f9b2a24343ea3c659839024749c783f36246",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 0.0005260926704268672,
+        "12": 0.17500712188604536,
+        "24": 0.3401190669144936,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.00013803173870340348,
+        0.0032081105010827275,
+        0.3209489668988986,
+        0.37573337840549675
+      ],
+      "diagnostics": {
+        "divergence_rms": 0.000773944535195974,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 0.18202551902434336
+      }
+    },
+    "persistence_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "ef0c8f24e77f73a96672dec77fa98ad78fd3fb83c86a805f5ef59c3dc8388eba",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.035906101656182694,
+        "12": 0.10260802691059323,
+        "24": 0.24076007651317308,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.09902668508027095,
+        0.0295750118253407,
+        0.08370376208783391,
+        0.1981266486489274
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.0
+      }
+    },
+    "standard_seed0_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "7d6d27d40326c83db72470af7596a26ddb46a0b6b2f8f2e1610f45a033313967",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 661.4116275372558,
+        "12": 12442.275763779633,
+        "24": 6352.025133593438,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.5015772088849186,
+        0.039388692471252366,
+        15706.96453301982,
+        34061.597556197354
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.438674300203401,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.4451795661613365
+      }
+    },
+    "standard_seed0_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "5d84026d055ad73d31cdf5f5fc629c4148b1a24bc5500f092d6832041840949c",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03869758468361377,
+        "12": 0.10445153799991462,
+        "24": 0.28517966747302786,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.07605059230775439,
+        0.04355888412230255,
+        0.06979311193995125,
+        0.22840356362965022
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.3154551188151042
+      }
+    },
+    "untrained_standard_seed0_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "c5ffe31e74fff48051a3d8b714dafb04d457a7c1b067122ed193a34c35ea7b2d",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 20885.713169004986,
+        "12": 286506.32146592386,
+        "24": 147541.1571894633,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        33.776399937634494,
+        1.3613784360799668,
+        578998.543246902,
+        566991.6048384198
+      ],
+      "diagnostics": {
+        "divergence_rms": 49.248287127340234,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 49.248111570345145
+      }
+    },
+    "untrained_standard_seed0_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "329a3d5aba1fcdcac8ec838af7222d3ce8ee1255436e8a138bd8f7faecfdae2c",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.13065056492595725,
+        "12": 7.37830124285956,
+        "24": 82.48946791998708,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        7.664852570804608,
+        3.1350235180295534,
+        3.6529332287834753,
+        15.060395653820606
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.012181599934895834,
+        "negative_density_fraction": 0.3719991048177083
+      }
+    },
+    "block_seed0_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "511fbd95f823ca4657f1691a4262a581a57afca30a8098ba64d804c85552805a",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 242.04218196721143,
+        "12": 8090.9640648224695,
+        "24": 4130.259900155285,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.31158073749069504,
+        0.03462663261231657,
+        7500.16568052081,
+        24863.344371398965
+      ],
+      "diagnostics": {
+        "divergence_rms": 2.376507228738356,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 2.384248983903179
+      }
+    },
+    "block_seed0_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "3d6bd2c0f35a27094853a981b1551a302bbb4b619facb474348d61f4fa8c7117",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03628996557673649,
+        "12": 0.11417309727395897,
+        "24": 0.4054338361475671,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.12046760778050451,
+        0.03957069137172355,
+        0.06340113762066903,
+        0.23325295232293886
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.15217081705729166
+      }
+    },
+    "untrained_block_seed0_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "fe72be8af6d0f4a310fd5f99d8b1648e0a9d3870378e30628a2155a2c110ccad",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 423.55063982089916,
+        "12": 6720.687718432509,
+        "24": 3407.6547105376326,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.860320713770046,
+        0.03451466260114341,
+        14502.383685169794,
+        12379.472353183868
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.8765359597125215,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.878421128850848
+      }
+    },
+    "untrained_block_seed0_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "de90e34224d39403f4c09f252173a2420b4b0114e53c28686b8d8a50b629b537",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03779158317874584,
+        "12": 0.22922776000892828,
+        "24": 0.8512783247202652,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.23014743537932,
+        0.0853238076367621,
+        0.15204646221050402,
+        0.44939333480912697
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.21541341145833334
+      }
+    },
+    "block_seed0_shuffle_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "85c3b63ea9a3ef153482d5984ef6e008177b5019183a010c4b6d4cb6af678ea6",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 43399.63095167437,
+        "12": 72245.064010055,
+        "24": 36645.82225216412,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        67.49539888442874,
+        0.16417979441173106,
+        71501.97438695961,
+        217410.62207458157
+      ],
+      "diagnostics": {
+        "divergence_rms": 4.734353594050198,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 4.737062255674222
+      }
+    },
+    "block_seed0_shuffle_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "7336e24d27ee76c736d428ae6cb699267bf4d1734cf79d5b90f583c38ccaad0e",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.11994866867095497,
+        "12": 0.5972500079655096,
+        "24": 5.293611630177756,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.8899653594717932,
+        0.17554643146768512,
+        0.40155227492796736,
+        0.9219359659945932
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.16034444173177084
+      }
+    },
+    "block_seed0_uniform_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "313bf3c33c47fcf8a5978db852b55a06ba529e2dab24fca0066307ad5101cf94",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 1423.0138384520096,
+        "12": 47367.17701193413,
+        "24": 24063.958838310133,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        32.683684444021175,
+        0.10678043764655964,
+        62440.393446937094,
+        126995.52413591776
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.8278957740828337,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.831460431221726
+      }
+    },
+    "block_seed0_uniform_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "dc056721e7db238a47faab7c0ff0c201220d92454a42f5472711d16805c4c0ac",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.1413684374551897,
+        "12": 0.6891173233943696,
+        "24": 1.3151487150283028,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.37215012534486425,
+        0.19015833178556885,
+        0.6473977747105208,
+        1.5467630617365247
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.2669321695963542
+      }
+    },
+    "standard_seed1_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "930eb16886d9397de72be89143d7f5618061dfda8c14f9d890d8ee6a0b676a8f",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 539.4621447098358,
+        "12": 9625.04358166556,
+        "24": 4903.458711880572,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.43634850664361563,
+        0.02500604437712402,
+        16876.051699060165,
+        21623.66127305105
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.1737174250249107,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.1811123349531494
+      }
+    },
+    "standard_seed1_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "c73b279b1650d42736f597ef63a2d4f782a88cda7ed49e565e06b2900a285df3",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.0374706098679323,
+        "12": 0.11167204610459001,
+        "24": 0.4042395012082758,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.08391354270999161,
+        0.0458441841155767,
+        0.07079256386831494,
+        0.24613789372447678
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.3135579427083333
+      }
+    },
+    "untrained_standard_seed1_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "d9e08534e963e284cbb9ee09ea0f0c8db1e41579580f46c3328cc6e53b591807",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 35795.98829991918,
+        "12": 449296.474261154,
+        "24": 231426.42051648212,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        56.758743743907864,
+        1.9590893354639292,
+        923696.540338798,
+        873430.6388727388
+      ],
+      "diagnostics": {
+        "divergence_rms": 59.426678494423356,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 59.42461935693163
+      }
+    },
+    "untrained_standard_seed1_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "15e7a448c41c5a1acdd1974e426ecf59e5bfecc74ac11b19263565ac0d6e0630",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.1317681421830521,
+        "12": 5.322333297300049,
+        "24": 62.4112361655714,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        5.76926870517937,
+        1.9266001344326826,
+        2.7033924154781217,
+        10.890071934110024
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0089263916015625,
+        "negative_density_fraction": 0.428985595703125
+      }
+    },
+    "block_seed1_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "8a450a8fa5186a55d79704a336b1a6686d7b91e401525fd0ba79a88678b3077c",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 219.0403497465852,
+        "12": 6065.238339745927,
+        "24": 3105.2180259560205,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.22791664162824224,
+        0.03197626954185486,
+        7969.769466876725,
+        16290.923999195815
+      ],
+      "diagnostics": {
+        "divergence_rms": 1.9490501168507421,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 1.9572240438729527
+      }
+    },
+    "block_seed1_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "179228b3fe73a59493bc6454c1608c05946bbc2b5014f7a6c80e310001fc9d4b",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.035913630394582195,
+        "12": 0.0865008603850355,
+        "24": 0.1871256946072818,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.05744608590166513,
+        0.038925941932897494,
+        0.07138427614071562,
+        0.17824713756486377
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.2970123291015625
+      }
+    },
+    "untrained_block_seed1_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "4d950e0e2cf6a9faf2db4ba0f2a299a39ad393bbf8a5dba7bbe7de7390181a7a",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 826.7919553080358,
+        "12": 12641.313747917122,
+        "24": 6402.601293509273,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        1.660412301078983,
+        0.047548576490800416,
+        25748.120364279745,
+        24815.42666651118
+      ],
+      "diagnostics": {
+        "divergence_rms": 5.046842261142996,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 5.046922996695877
+      }
+    },
+    "untrained_block_seed1_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "74873079102abb8f2008c7d21e3df157f957d69848d823e1a031cba884e49bf2",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.037680561520451725,
+        "12": 0.21981304089786016,
+        "24": 0.7078319176277837,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.19549407941314337,
+        0.10480507200778859,
+        0.13926099952073456,
+        0.4396920126497741
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.5170491536458334
+      }
+    },
+    "block_seed1_shuffle_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "c17af01405af0958904907b3fc7e1214485c5714dc8ccb3d2ffc0ec92aebe1bb",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 7103.973600122136,
+        "12": 64673.82727891523,
+        "24": 32658.026564336233,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        23.091164711691274,
+        0.23705381153021543,
+        47063.670182700334,
+        211608.3107144374
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.4533806923814288,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.4602507023906615
+      }
+    },
+    "block_seed1_shuffle_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "6580ea1acd91ca36f2b8d9efa0d1bdae81b1220dc81add1c90b95dc7425b47df",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.16568218100584636,
+        "12": 0.3961991094947616,
+        "24": 1.0436728583839983,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.37366955609631863,
+        0.14398625941640877,
+        0.3599086330966492,
+        0.7072319893696699
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.1135406494140625
+      }
+    },
+    "block_seed1_uniform_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "2c8220d81024a5ef7270597799cb6ee0f34f69fb94f06165d8941f925fb502cb",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 15328.410099727054,
+        "12": 81702.41634652148,
+        "24": 41275.00632588117,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        17.007821129670702,
+        0.26340261959779293,
+        56792.75790068547,
+        269999.63626165123
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.6273068853510315,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.633296107230279
+      }
+    },
+    "block_seed1_uniform_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "8806a40dbf4ed4ff9dee6d1bb4ca19b1d2d8042ea4926796cb866d46a67956f4",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.12434289102899292,
+        "12": 0.4095760808937632,
+        "24": 2.251000459053696,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.2834397373742356,
+        0.1662241579258756,
+        0.49349351831812843,
+        0.6951469099568129
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.1148834228515625
+      }
+    },
+    "standard_seed2_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "2b4a0171aaabf0f9c64b02d3bde164bd640b9871cf05fd9707983214442a01eb",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 464.274631558144,
+        "12": 9628.58716236572,
+        "24": 4895.814398948332,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.4265131721938031,
+        0.02899424271594434,
+        19054.12046768878,
+        19459.77267435919
+      ],
+      "diagnostics": {
+        "divergence_rms": 2.8579851364832787,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 2.863727642698823
+      }
+    },
+    "standard_seed2_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "35428bb3075613c0043a583d1858fccf9815d14be4563ab8902de31f19840025",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03813367808296064,
+        "12": 0.1084561456846377,
+        "24": 0.2917054461403314,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.0876002291171216,
+        0.04390912863928171,
+        0.07209906067528077,
+        0.23021616430686673
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.21593729654947916
+      }
+    },
+    "untrained_standard_seed2_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "3bb4767e4d64be0606969b35bc25f27228fd78f6a812ec43deecf35de09278d6",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 29048.44949895409,
+        "12": 368596.75877702347,
+        "24": 190008.57605052623,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        50.14107342597282,
+        1.6152960456212277,
+        767420.177013907,
+        706915.1017247153
+      ],
+      "diagnostics": {
+        "divergence_rms": 56.27754174013531,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 56.277437592291555
+      }
+    },
+    "untrained_standard_seed2_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "1411d92daf416259048e8719b2fbce876433b4ee100c618397ade246c2421edb",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.13553617332889184,
+        "12": 6.474703497915395,
+        "24": 73.58778410910023,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        6.998316384115996,
+        2.5218212021757815,
+        3.447385906170054,
+        12.931290499199745
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.008351643880208334,
+        "negative_density_fraction": 0.3475341796875
+      }
+    },
+    "block_seed2_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "3fa4ef559eb398324bd1e97203174147a4a93d718106934b43ec0c241d072dcb",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 247.32006476076202,
+        "12": 3357.632592895627,
+        "24": 1738.5658656439982,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.138522469949737,
+        0.02601546799442264,
+        5220.513488603734,
+        8209.852345040832
+      ],
+      "diagnostics": {
+        "divergence_rms": 1.9990615077894907,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 2.006520049412828
+      }
+    },
+    "block_seed2_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "fa37858255efe0a8105e358995266bc6702bc1c91053438b008de8d9f6994c67",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.036158756669032205,
+        "12": 0.08896047567400944,
+        "24": 0.17845833586259816,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.06553907347372293,
+        0.03511358917838082,
+        0.06446808601439984,
+        0.19072115402953418
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.2970428466796875
+      }
+    },
+    "untrained_block_seed2_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "dc05ce7d42af81148530e66c04bc536ccf8c018cad258daadc4a06fd160d4f41",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 618.0392752001674,
+        "12": 9392.674035822107,
+        "24": 4759.6511342051845,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        1.0934971842843886,
+        0.03485103047545312,
+        19032.64555423506,
+        18536.92224083861
+      ],
+      "diagnostics": {
+        "divergence_rms": 4.955756626250509,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 4.9582228459678905
+      }
+    },
+    "untrained_block_seed2_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "767da2b2ac34eb202b36551fe0aeab3572aaf05e56628adf78728c96184d6cf6",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03838172613104593,
+        "12": 0.22947638154985558,
+        "24": 0.7709669631640678,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.19152375436231553,
+        0.11171180649470884,
+        0.14621260648078505,
+        0.46845735886161294
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.11750284830729167
+      }
+    },
+    "block_seed2_shuffle_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "72a1b2c2cfeed38df0fa4108cfbba65db355af9319200469faf9ba8e53a40733",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 29422.84738599744,
+        "12": 39050.43210566336,
+        "24": 19610.64552126559,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        15.531391574888403,
+        0.21956541105349117,
+        73573.72534991188,
+        82612.25211575562
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.455379139459591,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.4604539690520215
+      }
+    },
+    "block_seed2_shuffle_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "a1c671f1df77091408b75de2760a8e21c6d7d30709bd55acd1a1ffd0854740a7",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.21430574352495946,
+        "12": 1.0287010328080968,
+        "24": 1.9587412416841798,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.9803742620684565,
+        0.3326551711559024,
+        0.5849859405310097,
+        2.2167887574770195
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.15227762858072916
+      }
+    },
+    "block_seed2_uniform_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "3a14f86768388b28136ccc91ef2799aa253167d155265939525d7167bca69851",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 7981.629417872875,
+        "12": 46579.814680895215,
+        "24": 23437.042512596105,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        15.874202161281493,
+        0.2628881327986538,
+        100115.36213748797,
+        86187.7594957988
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.469249588167329,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.4741231060870197
+      }
+    },
+    "block_seed2_uniform_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "f9034225d90773a5d172e6e4df8b19c3b0b2e550e617c367573e02f74a146a6f",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.12661149800452873,
+        "12": 0.5848787353727498,
+        "24": 1.2742587554240572,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.40607183969341465,
+        0.25054162413430325,
+        0.6187540825549925,
+        1.0641473951082887
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.2923787434895833
+      }
+    },
+    "block_seed3_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "de372d893bb0a3f3d373ac15b6b7db4414727fb324e4302b49156ac707e8df4f",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 273.7387521025074,
+        "12": 8534.561828564212,
+        "24": 4340.543507605163,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.33216351799104316,
+        0.02292157520333013,
+        9610.588922529143,
+        24527.303306634512
+      ],
+      "diagnostics": {
+        "divergence_rms": 1.9034290731742007,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 1.91313372784958
+      }
+    },
+    "block_seed3_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "6490fea92ff987805603544ab0c52d54d7f04d06e80bec11936ab7c46786ec9e",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03497784182163244,
+        "12": 0.09318946001858497,
+        "24": 0.18653155210124242,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.08388964558871381,
+        0.03817479901690483,
+        0.059114830971428334,
+        0.19157856449729296
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.3763936360677083
+      }
+    },
+    "untrained_block_seed3_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "3ef873d4ad2a081a5f72cc92d1aada87a1c44d5c367c538c76e03a70073f9b70",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 678.74656675385,
+        "12": 11227.887886702121,
+        "24": 5691.995267968324,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        1.4449612237461507,
+        0.037205765687681656,
+        25967.26394189293,
+        18942.805437926134
+      ],
+      "diagnostics": {
+        "divergence_rms": 4.995882539202894,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 4.999070495033856
+      }
+    },
+    "untrained_block_seed3_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "7b2c8993e930f1a9672125eebaf5ad698e9725622c883f2d2d7b3da6a40b6608",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03839530949877883,
+        "12": 0.26177623434604647,
+        "24": 1.0624863037743053,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.3931828294982999,
+        0.08361469531783444,
+        0.15661863968628,
+        0.4136887728817715
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.20409647623697916
+      }
+    },
+    "block_seed3_shuffle_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "ef069fa8e705de18ef038e262f27c110c5f20b2e65889cdc353f6a043d5df2f3",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 11424.35085621338,
+        "12": 60839.92530276268,
+        "24": 30522.90476358359,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        2.844929597139983,
+        0.24700158336842093,
+        101305.07105970192,
+        142051.53822016824
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.812461520873312,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.816957170653265
+      }
+    },
+    "block_seed3_shuffle_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "8d21ef898540b9db07be49f8908dd4f4f701d834ce0b278c4823e987ff5d0648",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.15306463000616424,
+        "12": 3.8170330659029985,
+        "24": 6.786073885851891,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        9.367685226689355,
+        0.22744140620914557,
+        0.3399195735612504,
+        5.333086057152244
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.10564168294270833
+      }
+    },
+    "block_seed3_uniform_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "c8e9ea81601ac2f3394787cdd905e432127ea2b3bf3da8f63518ba715d11a52d",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 14165.65744328471,
+        "12": 60598.4659609262,
+        "24": 30388.10999971291,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        6.868000458839323,
+        0.17031563389857163,
+        97344.5719184095,
+        145042.2536092025
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.582867499568028,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.586965089585575
+      }
+    },
+    "block_seed3_uniform_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "dc8dae47df36e389d8c4db323328a13fabfe7b18435664b436bfdea75c8c86a7",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.13144946050228795,
+        "12": 4.844476404741523,
+        "24": 12.697211980038547,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        11.288165675525775,
+        0.2373169417209099,
+        0.44808085723140095,
+        7.40434214448801
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.1182403564453125
+      }
+    },
+    "standard_seed3_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "123a87bcc1e0674e8ffe6d9ee840f6135ac462cd98f12e92c3a36bc711f8bd47",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 512.2021002064662,
+        "12": 16654.21170327366,
+        "24": 8463.139449967943,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.6237642652696324,
+        0.04087508498197561,
+        26787.987796721234,
+        39828.19437702315
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.8422073825378065,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.8459165035960163
+      }
+    },
+    "standard_seed3_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "f2610c56461f9e89912221e35b42bb0965d15d9cca7bf792ad9367c2fcf6c88c",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03847905374939496,
+        "12": 0.11252405241233622,
+        "24": 0.28633150173148997,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.09007558011802431,
+        0.04728544503265387,
+        0.08501337439193851,
+        0.2277218101067282
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.2825469970703125
+      }
+    },
+    "untrained_standard_seed3_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "153ea59fa53595fcdd5a38015834fd7740bd8e8e1fe1681852b243b2bc3a83b5",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 28461.502252867256,
+        "12": 412652.06487220776,
+        "24": 212800.9335597035,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        49.834089918691426,
+        1.7855868148937228,
+        807129.0997696305,
+        843427.540042467
+      ],
+      "diagnostics": {
+        "divergence_rms": 58.88357062414949,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 58.88384259406692
+      }
+    },
+    "untrained_standard_seed3_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "d104bcde5eae1c460cc9e62e11b7c0c3defc726b52d8a7a88f79d9a9553d7220",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.12158468904774831,
+        "12": 6.7839386225606555,
+        "24": 70.29826556664422,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        7.649995523576002,
+        2.9797844994838862,
+        2.8397808768793897,
+        13.666193590303346
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.007120768229166667,
+        "negative_density_fraction": 0.3647816975911458
+      }
+    },
+    "standard_seed4_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "b8a13b9940d3116a16b7bb8f49e2a6cc98da830d83f0d7d621eb7b5ade3a6095",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 373.65236799015906,
+        "12": 7300.097315162199,
+        "24": 3765.31210911865,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.4434931477311607,
+        0.04010717393205553,
+        11646.906731079443,
+        17552.998929247693
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.2532297812951603,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.2612524639509908
+      }
+    },
+    "standard_seed4_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "02421a7ad28ef713d4a2b33959868f2ea47302c53b36d82c14642a04a214e919",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03711179160228574,
+        "12": 0.10980933033500805,
+        "24": 0.34216592506265303,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.08127612111596165,
+        0.04534673257561775,
+        0.07081830470845656,
+        0.2417961629399962
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.18364969889322916
+      }
+    },
+    "untrained_standard_seed4_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "1c33c2d6f94fafbeea6794f306090329c8d6181db4087c086a0e9f73dd34b7bb",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 24671.020179887597,
+        "12": 401818.54795140424,
+        "24": 206313.77464892855,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        53.22295118398475,
+        1.6440385237091988,
+        835803.1208375994,
+        771416.2039783102
+      ],
+      "diagnostics": {
+        "divergence_rms": 49.46262861228289,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 49.46296821984793
+      }
+    },
+    "untrained_standard_seed4_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "f1de87ecdefbf3132e365fc1c2e46908bceb697378739ae69d3947c58d08e43d",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.12717905518958722,
+        "12": 6.450632249418102,
+        "24": 58.82403070916533,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        7.100106127287717,
+        2.911499873219551,
+        3.5674310942844354,
+        12.223491902880708
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.005457560221354167,
+        "negative_density_fraction": 0.382904052734375
+      }
+    },
+    "block_seed4_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "22827079bbbae02573abd5da7f3841f5b33a90efcec05d71bcb6b9a60b474ba1",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 395.96195542434543,
+        "12": 8340.119267220469,
+        "24": 4291.1474702715705,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.3421755667454529,
+        0.02536533204659477,
+        11531.35907454633,
+        21828.750453436754
+      ],
+      "diagnostics": {
+        "divergence_rms": 2.1768517250762303,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 2.185230669344504
+      }
+    },
+    "block_seed4_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "5ce8e81d01078b7868e9d374066bb99ff251a03054dd99617eef9ef6834edc7f",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03593610852889508,
+        "12": 0.0862583032070211,
+        "24": 0.1980020259503795,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.06167411881711766,
+        0.03527489904780371,
+        0.0644790654822556,
+        0.1836051294809075
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.23224894205729166
+      }
+    },
+    "untrained_block_seed4_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "d4fc15fa72962e1881231e7964ea7bba1851757ac0ca5ac98c47a25964bc174d",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 685.7382309638593,
+        "12": 10655.683264038795,
+        "24": 5406.0430568011725,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        1.14339654589615,
+        0.04857351985126312,
+        18749.3110495021,
+        23872.230036587334
+      ],
+      "diagnostics": {
+        "divergence_rms": 4.515659372415311,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 4.520327417721467
+      }
+    },
+    "untrained_block_seed4_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "8588dd0d30692a54453a1f802ad4c0931c9610b362b9171995b1ecf2878f9f23",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.037980842362355154,
+        "12": 0.24573293712590039,
+        "24": 0.9119250262057695,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.2928844624183984,
+        0.10005529898016118,
+        0.15114865215390372,
+        0.43884333495113825
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.15900166829427084
+      }
+    },
+    "block_seed4_shuffle_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "6f13be9063e5deff9e2c551b4fc2ebdbea83c8c4c4744ce247e5324ce18f1c77",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 21061.555238317585,
+        "12": 104545.92382551606,
+        "24": 52426.44001179104,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        35.414237088799275,
+        0.36602303161135796,
+        256927.74729815035,
+        161220.1677437934
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.3192353360830653,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.323538425111421
+      }
+    },
+    "block_seed4_shuffle_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "59f845cc02d59230689f0bc1eb17e41987191eaaca0c29f8da3bb84e613a62b3",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.08979862535373678,
+        "12": 1.4365840402690455,
+        "24": 3.2025599494618806,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        2.1560973219020494,
+        0.2709670441705227,
+        0.4326721225203954,
+        2.886599672483213
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.0474700927734375
+      }
+    },
+    "block_seed4_uniform_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "f907c99cc6f043600ccbb7fa03796ea29951c560e17f0322906a9c0c183ff3ec",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 9529.35523649149,
+        "12": 151852.52599367403,
+        "24": 76203.30418116962,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        41.03620124394499,
+        0.3555436085919624,
+        299408.45624436677,
+        307960.25598547683
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.7240278736736148,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.7275708821429534
+      }
+    },
+    "block_seed4_uniform_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "f55a45ee425cc084daf41509419af630d7f83a4d8503879e520b873a1d5a7333",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.10933048827120143,
+        "12": 0.7054206137066622,
+        "24": 4.356394378114865,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.8192017682901036,
+        0.16424011868804986,
+        0.5872335683448379,
+        1.2510069995036572
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.0421142578125
+      }
+    },
+    "standard_seed5_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "6f908241ff8613aa3c0729e53adb9dd890aeddd162c38ddcf13a378d464d5614",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 887.2831442900253,
+        "12": 48617.248038776976,
+        "24": 24415.056405985615,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        2.0382804643996293,
+        0.06678496745150941,
+        72923.62349825838,
+        121543.26359141764
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.817458043287564,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.823700334717562
+      }
+    },
+    "standard_seed5_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "e810bb0ffc22c9115c3661268cd219a8192e55633330f9e7f3dc03b633a15a49",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.039099006819174095,
+        "12": 0.10850196165626136,
+        "24": 0.2740690368844679,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.0818566787205902,
+        0.04347850260487395,
+        0.06903862308611732,
+        0.23963404221346396
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.2639567057291667
+      }
+    },
+    "untrained_standard_seed5_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "0e8932ddc72dbadc55a3630f636856c7834014a5305bd9b969dac3b4f7a6dfd8",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 24428.948008743493,
+        "12": 399578.1813693541,
+        "24": 205354.31844779654,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        47.51678510636611,
+        1.79815607394694,
+        849334.0528130153,
+        748929.3577232208
+      ],
+      "diagnostics": {
+        "divergence_rms": 53.685026705616224,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 53.68587297985416
+      }
+    },
+    "untrained_standard_seed5_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "2de87fa582bfa077afa495831ac090edd71323d6dd147990bad10664e9813d80",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.1265755510628438,
+        "12": 4.84921387465299,
+        "24": 38.853082494823816,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        5.079199382639735,
+        2.0680412522794804,
+        2.9676263790804605,
+        9.281988484612281
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0012308756510416667,
+        "negative_density_fraction": 0.4405415852864583
+      }
+    },
+    "block_seed5_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "40bccd0b2c4ed39acbd8fb1a4643d4a94dab16eaafdd9fdcef40e1fee1707147",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 601.9699855408428,
+        "12": 8734.423303036601,
+        "24": 4489.132996600066,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.3245394988690292,
+        0.03204437279083791,
+        9801.186225943426,
+        25136.150402331317
+      ],
+      "diagnostics": {
+        "divergence_rms": 2.591443326838128,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 2.599659938231256
+      }
+    },
+    "block_seed5_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "b7a09e65559332b05c372493636e89face3550e01336bcff32a52b21eb6ee5bf",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03697524227910129,
+        "12": 0.08903588312694344,
+        "24": 0.2143248861309409,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.0689360722755612,
+        0.0343684853864878,
+        0.06746188974954541,
+        0.18537708509617937
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.2882537841796875
+      }
+    },
+    "untrained_block_seed5_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "7a39f302fcd8caa61a7692d744a87bd2e900c05a3569935b5092fe8fa30c6d79",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 603.7088810409984,
+        "12": 9648.919670547912,
+        "24": 4895.122077043819,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.9487582570158434,
+        0.05000715710855414,
+        23196.564984370325,
+        15398.114932407196
+      ],
+      "diagnostics": {
+        "divergence_rms": 4.479294885555167,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 4.481430046135507
+      }
+    },
+    "untrained_block_seed5_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "8734e4530943b7dd3c5eeef92fc366d165400c2ce28ab2c6507a38b31b30d56b",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03839848220653336,
+        "12": 0.2472808359833348,
+        "24": 0.8942759409879026,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.25369047838677744,
+        0.0805969321507657,
+        0.1842859431661342,
+        0.47054999022966193
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.3981730143229167
+      }
+    },
+    "block_seed5_shuffle_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "f607ea5b6348ff7aeb33a837d5664273b851d5cfb14142b864bb01936619c5c4",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 33383.4820687975,
+        "12": 103946.30578296834,
+        "24": 52085.914417519925,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        5.176126412153338,
+        0.16424393830195003,
+        100501.25054652023,
+        315278.63221500267
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.2281788344597953,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.23496915439605
+      }
+    },
+    "block_seed5_shuffle_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "dc027f9d46ee9863fb5014761105da972aa8ec6ce3b458a5e730fd2fe59514a1",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.12164183178236374,
+        "12": 2.594612857353742,
+        "24": 4.675485013888,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        2.9727490334202122,
+        0.29547023509078457,
+        0.8607629688188574,
+        6.249469192085114
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.5088551839192709
+      }
+    },
+    "block_seed5_uniform_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "4e822111e98c3f7bb3668244c80b698c30fc3c233f41b0c53bd6d7488f4a14e6",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 8023.661718173937,
+        "12": 69606.37685389687,
+        "24": 34953.044455381394,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        8.238830522860633,
+        0.1194115487806154,
+        73538.38176071872,
+        204878.7674127971
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.136987145345613,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.1443050245613464
+      }
+    },
+    "block_seed5_uniform_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "9ddb19c0388c0f768b51334e85f6d45dbe85d600e117e6bbfa4ceccea7f5c772",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.20012895089647478,
+        "12": 3.078114232016503,
+        "24": 6.728994110566809,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        4.456526518926839,
+        0.21467351884118127,
+        0.817586478230912,
+        6.823670412067078
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.3831024169921875
+      }
+    },
+    "full_seed0_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "d089adf156f4fbf7fac29ed87c6fd0da1f87b8bb07808e5f63380ae88a6430fb",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 92.50460602908893,
+        "12": 1667.8524036107767,
+        "24": 880.2013400613454,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.1178154732069397,
+        0.02395331457894086,
+        2917.3240176767254,
+        3753.943827978596
+      ],
+      "diagnostics": {
+        "divergence_rms": 1.5192559679693036,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 1.532856959136084
+      }
+    },
+    "full_seed0_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "d564377f1d04aea6de96d604ebd27b88d0497878d8ceacd1fbeeb2afd20f0414",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.036003427178810755,
+        "12": 0.09537893627833549,
+        "24": 0.208772771438576,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.07354756806154929,
+        0.04384310856108661,
+        0.06646913500834055,
+        0.19765593348236557
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.259521484375
+      }
+    },
+    "untrained_full_seed0_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "5bcfd7838b488f36cd766e40e36e4455d86a706a3c50aebcefaf6f7dadfd93bb",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 34.598909465443086,
+        "12": 559.1224691769659,
+        "24": 283.99573198238204,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.07080292890763566,
+        0.010953079043430633,
+        1236.1876207173425,
+        1000.2204999825699
+      ],
+      "diagnostics": {
+        "divergence_rms": 1.1007575435928885,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 1.1139536088712487
+      }
+    },
+    "untrained_full_seed0_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "940b6047a55810e13c341c8d4b9234221e8277126172a2a5f306853c9134813b",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.036070767790919306,
+        "12": 0.1142840649246147,
+        "24": 0.2948928730826729,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.10876490471031551,
+        0.037561026184652395,
+        0.08943408055474394,
+        0.221376248248747
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.057210286458333336
+      }
+    },
+    "uniform_block_seed0_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "38a9b25c81f1df78130f711b1aef08265c95ac8809744c956eaf2574d48df36a",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 343.83772843528845,
+        "12": 2532.9347608502976,
+        "24": 1302.1414920335658,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.3065535205138469,
+        0.009134216560209808,
+        5189.812946659599,
+        4941.610409004516
+      ],
+      "diagnostics": {
+        "divergence_rms": 2.1804587282157906,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 2.1885269173290403
+      }
+    },
+    "uniform_block_seed0_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "a91d673c8539ed4e0de2566113dad1534c7b1fd276a3b97ddef6d54a659fd9fb",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.0399679802963081,
+        "12": 0.11228505080521888,
+        "24": 0.26202721256767814,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.0863574031658433,
+        0.052948044959335826,
+        0.07070228599043331,
+        0.239132469105263
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.2689412434895833
+      }
+    },
+    "untrained_uniform_block_seed0_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "fe72be8af6d0f4a310fd5f99d8b1648e0a9d3870378e30628a2155a2c110ccad",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 423.55063982089916,
+        "12": 6720.687718432509,
+        "24": 3407.6547105376326,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.860320713770046,
+        0.03451466260114341,
+        14502.383685169794,
+        12379.472353183868
+      ],
+      "diagnostics": {
+        "divergence_rms": 3.8765359597125215,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 3.878421128850848
+      }
+    },
+    "untrained_uniform_block_seed0_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "de90e34224d39403f4c09f252173a2420b4b0114e53c28686b8d8a50b629b537",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03779158317874584,
+        "12": 0.22922776000892828,
+        "24": 0.8512783247202652,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.23014743537932,
+        0.0853238076367621,
+        0.15204646221050402,
+        0.44939333480912697
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.21541341145833334
+      }
+    },
+    "uniform_block_seed1_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "4cff28455eca339bc7e723b7981c7be6e355794884a2c09f068a007cbf692f31",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 225.383197961145,
+        "12": 4699.641666067785,
+        "24": 2408.4295407550476,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.19997883741708086,
+        0.01111979187310108,
+        8438.962719570689,
+        10359.392846071163
+      ],
+      "diagnostics": {
+        "divergence_rms": 2.071564433719782,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 2.0815723212303925
+      }
+    },
+    "uniform_block_seed1_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "9d8169c0df40e284b561aeb7cfc51cc4e739dca2c7bc5cd1b0ed88c51cd81f39",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03897191729940021,
+        "12": 0.10767764820185965,
+        "24": 0.23985132935772044,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.07416366533021675,
+        0.052349044293801605,
+        0.06988130360543555,
+        0.23431657957798477
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.3730875651041667
+      }
+    },
+    "untrained_uniform_block_seed1_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "4d950e0e2cf6a9faf2db4ba0f2a299a39ad393bbf8a5dba7bbe7de7390181a7a",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 826.7919553080358,
+        "12": 12641.313747917122,
+        "24": 6402.601293509273,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        1.660412301078983,
+        0.047548576490800416,
+        25748.120364279745,
+        24815.42666651118
+      ],
+      "diagnostics": {
+        "divergence_rms": 5.046842261142996,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 5.046922996695877
+      }
+    },
+    "untrained_uniform_block_seed1_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "74873079102abb8f2008c7d21e3df157f957d69848d823e1a031cba884e49bf2",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.037680561520451725,
+        "12": 0.21981304089786016,
+        "24": 0.7078319176277837,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.19549407941314337,
+        0.10480507200778859,
+        0.13926099952073456,
+        0.4396920126497741
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.5170491536458334
+      }
+    },
+    "full_seed1_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "9b63fc3ac46d31cc90da7bfccb85fcac4a1122bbbf42c67488b3ea8cfbc6b121",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 231.3953286725835,
+        "12": 14638.120188590352,
+        "24": 7467.264042968767,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.3982056996611077,
+        0.037892360593053336,
+        10112.338246514073,
+        48439.70640978708
+      ],
+      "diagnostics": {
+        "divergence_rms": 2.6815317722653504,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 2.6872645660319394
+      }
+    },
+    "full_seed1_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "734a59554d4fd87468cf64553314702f26de8f5cfbbc2544a071cf01ea33ddaf",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03557591360965463,
+        "12": 0.11071113271167903,
+        "24": 0.21774498686543606,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.10325498020496537,
+        0.04595071387028249,
+        0.06659829741623055,
+        0.22704053935523763
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.2615610758463542
+      }
+    },
+    "untrained_full_seed1_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "3b852f6e098dfa130b5c7f9e487b9a6c8f7e33c9a4db1a0075a3cb2b06c657e3",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 176.65364368617998,
+        "12": 2683.8352349876677,
+        "24": 1362.117874175362,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.6896137185638422,
+        0.0068053512814425675,
+        2588.9634443452546,
+        8145.681076535569
+      ],
+      "diagnostics": {
+        "divergence_rms": 1.5315083276938846,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 1.5397477795437386
+      }
+    },
+    "untrained_full_seed1_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "45cee68532776fc8c6375f61a9621950b4be1f9d6070b3dc83226f5227311c4c",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.035962436696384846,
+        "12": 0.11924704151523625,
+        "24": 0.2814859425490794,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.08562171452826978,
+        0.06702730817506339,
+        0.0931977952251094,
+        0.23114134813250245
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.6459096272786459
+      }
+    },
+    "uniform_block_seed2_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "fdf38d4fce95a27a82ebddabc2d867dacb9889668f8b8ad1ec553d8dc0d86453",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 265.3225675332386,
+        "12": 4196.833236274001,
+        "24": 2137.401152083639,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.20891353086684372,
+        0.012212608703731325,
+        9669.32599249565,
+        7117.785826460787
+      ],
+      "diagnostics": {
+        "divergence_rms": 2.1934359704611457,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 2.199016841044691
+      }
+    },
+    "uniform_block_seed2_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "8ee538b2c95dec3392e523102947892072183b0305003003e5ea5a17949fbeb9",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.040761754115629545,
+        "12": 0.10761332165474206,
+        "24": 0.3118306855471002,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.07884807218393038,
+        0.05342578808415308,
+        0.06797467128697875,
+        0.23020475506390606
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.3279825846354167
+      }
+    },
+    "untrained_uniform_block_seed2_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "dc05ce7d42af81148530e66c04bc536ccf8c018cad258daadc4a06fd160d4f41",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 618.0392752001674,
+        "12": 9392.674035822107,
+        "24": 4759.6511342051845,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        1.0934971842843886,
+        0.03485103047545312,
+        19032.64555423506,
+        18536.92224083861
+      ],
+      "diagnostics": {
+        "divergence_rms": 4.955756626250509,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 4.9582228459678905
+      }
+    },
+    "untrained_uniform_block_seed2_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "767da2b2ac34eb202b36551fe0aeab3572aaf05e56628adf78728c96184d6cf6",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03838172613104593,
+        "12": 0.22947638154985558,
+        "24": 0.7709669631640678,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.19152375436231553,
+        0.11171180649470884,
+        0.14621260648078505,
+        0.46845735886161294
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.11750284830729167
+      }
+    },
+    "full_seed2_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "bbf65cde1ec9661b10fc43ee8b072b1d62700774ec4af662a198299226cf9585",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 228.66253965675202,
+        "12": 23784.25012377516,
+        "24": 12000.250601038591,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.3622271004902269,
+        0.01788502511464758,
+        40727.076303138085,
+        54409.544079836975
+      ],
+      "diagnostics": {
+        "divergence_rms": 2.179003240273012,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 2.1894164825513664
+      }
+    },
+    "full_seed2_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "0d34fa6ea35d3b0bb337f31a5178fac317511228b788ca982e908da0fa825782",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.034688524785863165,
+        "12": 0.09719607781138732,
+        "24": 0.28341014439774237,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.08625681797714098,
+        0.03700741498380236,
+        0.06816637088085549,
+        0.19735370740375047
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.2916463216145833
+      }
+    },
+    "untrained_full_seed2_rayleigh_benard_uniform.npz": {
+      "prediction_sha256": "a4e030245f2d4a80a9ec42ba74ca0ff92a0d5282b33d3aff76ec0d99e544582b",
+      "source": "296477e791ff5570f23255e7388254faa1658ae87ea109c0d44bb4e29f1657cb",
+      "scores": {
+        "1": 72.43428841999199,
+        "12": 1198.8244839167453,
+        "24": 608.5673354267714,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.18382691534477089,
+        0.006909086143790895,
+        3117.0962613128354,
+        1678.010938352657
+      ],
+      "diagnostics": {
+        "divergence_rms": 1.493230076573709,
+        "target_divergence_rms": 0.18203767767686205,
+        "divergence_error_rms": 1.5042243672025373
+      }
+    },
+    "untrained_full_seed2_turbulent_radiative_layer_2D.npz": {
+      "prediction_sha256": "c3587b4fad483069e3dfd0f5452d09bfcfd78fecb5ea84bd63db3f3382ec15ea",
+      "source": "4a97033d3765254aef4aa823049da8c045a68b21868a506597d207e6986c69c8",
+      "scores": {
+        "1": 0.03628338995279576,
+        "12": 0.11734337804604696,
+        "24": 0.29182721957807795,
+        "finite_forecast_steps": 24
+      },
+      "nmse12_by_active_channel": [
+        0.07889007077489096,
+        0.05940263919763591,
+        0.08831803025534052,
+        0.24276277195632043
+      ],
+      "diagnostics": {
+        "negative_pressure_fraction": 0.0,
+        "negative_density_fraction": 0.002777099609375
+      }
+    }
+  },
+  "public_previews": {
+    "standard_seed0_rayleigh_benard_uniform": 393216,
+    "standard_seed0_turbulent_radiative_layer_2D": 393216,
+    "block_seed0_rayleigh_benard_uniform": 393216,
+    "block_seed0_turbulent_radiative_layer_2D": 393216,
+    "full_seed0_rayleigh_benard_uniform": 393216,
+    "full_seed0_turbulent_radiative_layer_2D": 393216,
+    "uniform_block_seed0_rayleigh_benard_uniform": 393216,
+    "uniform_block_seed0_turbulent_radiative_layer_2D": 393216
+  }
+}
