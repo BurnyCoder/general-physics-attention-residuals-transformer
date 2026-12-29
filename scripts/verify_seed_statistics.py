@@ -196,6 +196,19 @@ def power_check():
     return len(rows)
 
 
+def origin_effect(raw, datasets, indices):
+    """Post hoc only. Keep the same seed and dataset weights for each origin subset."""
+    effects = []
+    for seed in range(6):
+        for dataset in datasets:
+            means = []
+            for mode in ("standard", "block"):
+                rows = raw["", f"{mode}_seed{seed}", dataset]
+                means.append(stats.fmean(r["windows"][i]["12"] for r in rows for i in indices))
+            effects.append(math.log(means[1] / means[0]))
+    return -math.expm1(stats.fmean(effects))
+
+
 def main():
     """Keep the confirmatory estimate separate from post-hoc influence diagnostics."""
     raw, totals, changes, counts = reconstruct()
@@ -210,9 +223,15 @@ def main():
     for key, value in primary.items():
         np.testing.assert_allclose(published[key], value, atol=1e-13, rtol=1e-11)
     check(published["n_pairs"] == 6 and published["minimum_meaningful_improvement"] == .05, "protocol")
+    # Show each start and every leave-one-origin-out subset. Never pick a replacement endpoint.
+    subsets = {"first": [0], "middle": [1], "last": [2], "omit_first": [1, 2],
+               "omit_middle": [0, 2], "omit_last": [0, 1], "all": [0, 1, 2]}
+    origins = {label: {**{d: origin_effect(raw, [d], ix) for d in DATA},
+                       "combined": origin_effect(raw, DATA, ix)} for label, ix in subsets.items()}
+    close(origins["all"]["combined"], primary["improvement"])
     result = dict(verified_rows=counts, windows=sum(len(r) * 3 for r in raw.values()),
                   power_conditions=power_check(), primary=primary,
-                  descriptive_only=dict(dataset_log_ratios=effects,
+                  descriptive_only=dict(dataset_log_ratios=effects, origin_improvements=origins,
                     seed_improvements=[-math.expm1(v) for v in pooled],
                     leave_one_seed_out=[-math.expm1(stats.fmean(pooled[:i] + pooled[i+1:])) for i in range(6)]))
     folder = ROOT / "results"

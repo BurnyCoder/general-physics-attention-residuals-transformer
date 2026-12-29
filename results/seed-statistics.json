@@ -46,6 +46,43 @@
         -0.2821903808746642
       ]
     },
+    "origin_improvements": {
+      "first": {
+        "rayleigh_benard_uniform": 0.22675892876281903,
+        "turbulent_radiative_layer_2D": 0.12895262356043344,
+        "combined": 0.17931150461550485
+      },
+      "middle": {
+        "rayleigh_benard_uniform": 0.11506662674534246,
+        "turbulent_radiative_layer_2D": 0.38142036161656506,
+        "combined": 0.2601339540016049
+      },
+      "last": {
+        "rayleigh_benard_uniform": 0.15583826491600924,
+        "turbulent_radiative_layer_2D": 0.1651544861225301,
+        "combined": 0.1605092987281569
+      },
+      "omit_first": {
+        "rayleigh_benard_uniform": 0.1300144890926579,
+        "turbulent_radiative_layer_2D": 0.29567023827953953,
+        "combined": 0.21721223336231088
+      },
+      "omit_middle": {
+        "rayleigh_benard_uniform": 0.2267588103571644,
+        "turbulent_radiative_layer_2D": 0.1515342140954937,
+        "combined": 0.19001932512926953
+      },
+      "omit_last": {
+        "rayleigh_benard_uniform": 0.2267585811364379,
+        "turbulent_radiative_layer_2D": 0.30914930639515764,
+        "combined": 0.26911398252129337
+      },
+      "all": {
+        "rayleigh_benard_uniform": 0.22675846273180536,
+        "turbulent_radiative_layer_2D": 0.26320310118759777,
+        "combined": 0.2452007109885831
+      }
+    },
     "seed_improvements": [
       0.13643296401892982,
       0.24361590907399427,

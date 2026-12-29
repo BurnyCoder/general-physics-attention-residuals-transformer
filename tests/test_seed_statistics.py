@@ -3,7 +3,7 @@ from math import log
 
 import pytest
 
-from scripts.verify_seed_statistics import interval, paired, scores
+from scripts.verify_seed_statistics import interval, paired, scores, origin_effect
 
 
 def test_paired_uses_six_effects_and_reverses_limits():
@@ -31,3 +31,16 @@ def test_no_dropped_window_or_unreported_failure():
                 [window, window, {**window, "12": None}]):
         with pytest.raises(ValueError):
             scores(bad)
+
+
+def test_origin_check_preserves_dataset_weights_and_all_seeds():
+    """The two datasets have different trajectory counts and opposing effects."""
+    raw = {}
+    for seed in range(6):
+        for mode, a, b in (("standard", 1., 1.), ("block", .5, 2.)):
+            for dataset, value, n in (("a", a, 2), ("b", b, 1)):
+                raw["", f"{mode}_seed{seed}", dataset] = [
+                    {"windows": [{"12": value}, {"12": 1.}, {"12": 1.}]} for _ in range(n)]
+    assert origin_effect(raw, ["a", "b"], [0]) == pytest.approx(0.)
+    assert origin_effect(raw, ["a"], [0]) == pytest.approx(.5)
+    assert origin_effect(raw, ["a"], [1, 2]) == pytest.approx(0.)
