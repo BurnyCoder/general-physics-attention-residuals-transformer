@@ -2,6 +2,22 @@
 
 These notes supplement the README. The README's [usage section](../README.md#how-to-use-the-repository) covers installation, the pipeline commands, resuming, replication, the dashboard, and the public viewer.
 
+## Checking the archived study without model execution
+
+Use a full Git checkout with the [pre-review revision](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/commit/64c049b5d388803328596eac21ac33eef05c2d7b) in history. After `uv sync --frozen`, the first two commands below recalculate the public statistics and check the recorded method without opening a checkpoint. The third is a convenience command that repeats those checks and rebuilds the December review tables, experiment folders, marked README content, summary graphics, revised paired and learning plots, staged cards, and manuscript. It checks the viewer data and media. It leaves raw records, predictions, older illustrations and archived data-verification receipts in place.
+
+```powershell
+$env:CUDA_VISIBLE_DEVICES = '-1'
+$env:MPLBACKEND = 'Agg'
+uv run --no-sync python scripts/verify_seed_statistics.py
+uv run --no-sync python scripts/verify_method_records.py
+uv run --no-sync python scripts/render_review.py
+```
+
+The last command requires [Tectonic](https://tectonic-typesetting.github.io/) or pdfLaTeX, [Poppler](https://poppler.freedesktop.org/) tools `pdfimages` and `pdftotext`, and [FFmpeg and ffprobe](https://ffmpeg.org/documentation.html) on PATH. The manuscript may acquire different PDF metadata on a rebuild. The viewer snapshot supplies the binned loss histories. Staged model cards go to `.cache/review-cards/`. This procedure makes no uploads. Run `node --test tests/viewer.test.cjs` to exercise viewer behavior without launching a browser.
+
+With the original **trusted** study archive available under `STUDY_ROOT`, separate checks can verify [raw files and prepared cells](../reports/reviews/2026-12-29-data.md#reproduce), [saved fields](../reports/reviews/2026-12-29-fields.md#reproduce) and [training records and pinned sources](../reports/reviews/2026-12-29-methods.md). The public aggregate records cannot reconstruct all forecast arrays. The [scope and limitations](../reports/reviews/2026-12-29-review.md) apply even when these checks pass. Avoid the ordinary full test suite and the `publish`, `evaluate` and `report` phases for an archive-only review. These paths can execute models or generate new baseline predictions.
+
 ## Faster raw-data downloads
 
 The default downloader uses bounded HTTP ranges. Optionally install [official aria2](https://github.com/aria2/aria2/releases) and set `ARIA2C` in `.env` to its executable for segmented transfers; `.tools/aria2c.exe` is also detected. See [storage and download details](data-preparation.md). The raw data server can be slow; download time does not consume the GPU allowance.

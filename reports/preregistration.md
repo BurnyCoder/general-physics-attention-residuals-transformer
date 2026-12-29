@@ -1,0 +1,7 @@
+# Preregistration record
+
+This index was added retrospectively on 29 December 2026. The [original specification](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/3ab8bf139db0e188f91efa3c1041684e1e1b1fc5/docs/protocol.md) and [version at profiling](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/f129be8afb7202c6806ff5e6e61a00e4880bf8b4/docs/protocol.md) are the dated evidence.
+
+- The [primary question, estimand, assumptions and decision rule](../docs/protocol.md#primary-endpoint-and-inference) distinguish directional evidence from the prespecified minimum improvement. An interval spanning the threshold is inconclusive.
+- The [prospective power grid](power_sensitivity.json) records assumptions, simulation size and calculation precision. The [implementation revision](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/commit/ff978d8b26c9108f2a9462691c7324a1b7c59a2d) preceded the [update-count freeze](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/commit/d060cc7923da1b28156ffd2232c9efe393f8c2d1). The [ledger](gpu_budget.json) timestamps subsequent training.
+- The [current protocol](../docs/protocol.md#data-and-model) retains the precision correction. The [additional initialization design](../docs/untrained-baselines.md), emphasis on the radiative ranking and [start-time sensitivity analysis](reviews/2026-12-29-statistics.md) are retrospective relative to the original experiment. They do not amend its decision rule.

@@ -1,6 +1,6 @@
 # Sources and reuse review
 
-Original source review on 2026-10-25. The [December comparison with primary sources](../reports/reviews/methods-and-data.md) documents revisions, differences in training and evaluation, and verification limits. The two main papers are [GPhyT](https://arxiv.org/abs/2509.13805v4) and [Attention Residuals](https://arxiv.org/abs/2603.15031v1). This study transfers an existing mechanism; no novelty priority claim is made.
+Original source review on 2026-10-25. For the independent December 29 comparison see the [source-by-source analysis](../reports/reviews/2026-12-29-methods.md), [metric definitions](../reports/standardized-methods-review.md) and [external comparison limits](../reports/state-of-the-art-review.md). The [December comparison with primary sources](../reports/reviews/methods-and-data.md) documents revisions, differences in training and evaluation, and verification limits. The two main papers are [GPhyT](https://arxiv.org/abs/2509.13805v4) and [Attention Residuals](https://arxiv.org/abs/2603.15031v1). This study transfers an existing mechanism; no novelty priority claim is made.
 
 | Source | Reused contribution | Assessment |
 |---|---|---|

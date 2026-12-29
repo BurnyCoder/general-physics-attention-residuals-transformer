@@ -1,5 +1,7 @@
 # Working rules
 
+For an analysis of the December 2026 archive, distinguish stored score aggregation from direct field rescoring and from a fresh model run. The [archive-only procedure](docs/usage.md#checking-the-archived-study-without-model-execution) needs neither inference nor accelerator access. The ordinary training, evaluation and publication commands have different requirements. Retain the original protocol and raw records, label any new checks as retrospective, and keep the [experiment index](reports/experiments/experiments.md) linked to those records.
+
 Implement the approved protocol in `docs/protocol.md`. The human specification is the study's authority. Keep implementation small, modular, reusable, and documented; use upstream code rather than reinventing established components. Research changes against primary documentation and cite them.
 
 Use `uv`, the repository-local `.venv`, and `.env`; work only in this repository and its designated storage directory under `D:\AI`. Never commit credentials. Preserve vendored sources and licenses verbatim; explanatory local/global comments belong in our adapter and orchestration code.

@@ -56,4 +56,6 @@ The later user-requested [initialization-only baseline report](untrained/summary
 
 ## Sources and audit
 
+The [independent review](reviews/2026-12-29-review.md) links the [paired sensitivity analysis](reviews/2026-12-29-statistics.md) and [coverage of stored forecasts](reviews/2026-12-29-fields.md). See the [experiment index](experiments/experiments.md) for all trained and initialized runs and [lessons](experiments/learnings.md) for the controls.
+
 See [method and prespecified decisions](../docs/protocol.md), [literature/code review](../docs/sources.md), [data preparation and initial-state reuse](data-preparation.md), [development learnings](development.md), and the [manuscript](../paper/main.tex). Raw data and checkpoints are excluded from Git; the [release receipt](publication.json) lists public checkpoint repositories.
