@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T22:07:59+00:00",
+  "updated": "2026-12-29T21:13:09+00:00",
   "primary": {
     "status": "complete",
     "n_pairs": 6,
@@ -14909,5 +14909,6 @@
       },
       "poster": "animations/interventions_convection.png"
     }
-  ]
+  ],
+  "archive_note": "Post hoc, the standardized velocity target had a spatial mean square below the NMSE stabilizer in 338/360 convection cases at the first start, 0/360 at the middle start and 0/360 at the last. Each case is one velocity component at one forecast step in one test trajectory. This makes the first start especially sensitive to small absolute errors. Using just the two later starts on both datasets gives a descriptive paired error reduction of 21.72%. The primary result retains all starts. The review checked the aggregation of all 2,952 window records. Arrays allowed direct rescoring for 98 examples, including 2 reconstructed persistence examples and 24 of 864 primary windows."
 }

@@ -20,6 +20,18 @@ function viewer() {
   return {context,charts,pending,get:getElementById};
 }
 
+test("the interpretation disappears on missing, incomplete or adverse results",()=>{
+  const {context}=viewer();
+  const s=JSON.parse(fs.readFileSync(path.resolve(__dirname,"../site/data/study.json"),"utf8"));
+  assert.equal(context.canInterpret(s),true);
+  assert.equal(context.canInterpret({...s,runs:s.runs.slice(1)}),false);
+  assert.equal(context.canInterpret({...s,runs:s.runs.map(()=>s.runs[0])}),false);
+  assert.equal(context.canInterpret({...s,accuracy:s.accuracy.map(x=>({...x,n_finite:0,n_planned:0}))}),false);
+  assert.equal(context.canInterpret({...s,primary:{...s.primary,improvement:-.1}}),false);
+  assert.equal(context.canInterpret({...s,accuracy:s.accuracy.map(x=>x.mode==="block"?{...x,mean:null}:x)}),false);
+  assert.equal(context.canInterpret({...s,accuracy:s.accuracy.map(x=>x.mode==="persistence"?{...x,mean:1e9}:x)}),false);
+});
+
 test("rollout limits include predictions at every step and axes match the static figures", async()=>{
   const {context,charts,pending,get}=viewer();
   get("rollout").value="A";

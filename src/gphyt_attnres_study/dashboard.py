@@ -7,6 +7,7 @@ import json  # Local: consume append-only training records and public result fil
 import numpy as np  # Local: fixed-array field visualization and heatmap padding.
 import pandas as pd  # Local: tabular filtering keeps raw outcomes inspectable.
 import plotly.express as px  # Local: interactive axes, tooltips, and color scales.
+from gphyt_attnres_study.archive_note import archive_note
 import streamlit as st  # Local: the dashboard is a local Python application.
 from gphyt_attnres_study.runtime import PROJECT, read_json, root  # Global: use the same .env paths as the CLI.
 
@@ -20,7 +21,7 @@ st.caption("Six paired seeds · two physics datasets · fixed checkpoints · 24 
 st.sidebar.button("Refresh measurements")  # Local: Streamlit reruns on interaction and reads current artifacts.
 ledger = read_json(root() / "gpu_budget.json", {"sessions": []})  # Local: empty ledger is an unstarted study, not zero-cost training.
 hours = sum(row["seconds"] for row in ledger["sessions"]) / 3600  # Local: all recorded GPU phases contribute to the same total.
-st.sidebar.metric("Recorded GPU hours", f"{hours:.3f} / 24")  # Global: display the hard compute budget alongside results.
+st.sidebar.metric("Local GPU hours", f"{hours:.3f} / 24" if (root() / "gpu_budget.json").exists() else "No local ledger")
 st.sidebar.caption("Active sessions update at bounded work-unit checkpoints.")  # Local: explain small live-reporting delays.
 statuses = [dict(read_json(path), run=path.parent.name) for path in sorted((root() / "runs").glob("*/status.json"))]  # Local: failed experiments remain in the same table as successes.
 if statuses:
@@ -35,7 +36,9 @@ with tabs[0]:
     if summary.get("status") == "complete":
         st.metric("Preregistered two-dataset Block improvement", f"{100 * summary['improvement']:.2f}%")  # Local: distinguish primary paired inference from the descriptive radiative headline.
         st.write({"95% CI (%)": [100 * value for value in summary["improvement_ci95"]], "Exact paired p": summary["permutation_p"], "Paired seeds": summary["n_pairs"]})  # Global: uncertainty accompanies the effect.
-        st.caption("The published study found higher mean 12-step error than persistence for every trained model on convection. Radiative forecasts frequently had negative density. [Interpretation and limitations](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/main/reports/interpretation.md)")
+        if note := archive_note(summary):
+            st.write(note)
+            st.caption("The published study found higher mean 12-step error than persistence for every trained model on convection. Radiative forecasts frequently had negative density. [Interpretation and limitations](https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/main/reports/interpretation.md)")
     else:
         st.warning("Primary inference is unavailable until all six paired endpoints are finite and evaluated.")  # Global: undefined estimates are explicit.
     path = PROJECT / "reports/metrics.csv"  # Local: one normalized table is shared with the paper.
@@ -45,7 +48,10 @@ with tabs[0]:
             datasets = st.multiselect("Datasets", sorted(metrics.dataset.unique()), default=sorted(metrics.dataset.unique()))  # Local: interactive dataset comparisons.
             horizon = st.selectbox("Forecast horizon", [1, 12, 24], index=1)  # Local: default to the primary twelve-step endpoint.
             filtered = metrics[metrics.dataset.isin(datasets) & (metrics.horizon == horizon) & metrics.intervention.isna()]  # Local: main errors always use all test trajectories, excluding differently scoped diagnostic subsets.
-            st.plotly_chart(px.scatter(filtered, x="run", y="nmse", color="dataset", title="Full-test trajectory-averaged NMSE; each dot is a run/dataset"), width="stretch")  # Global: do not plot frame-level pseudo-replicate error bars.
+            if not filtered.empty:
+                chart = px.scatter(filtered, x="run", y="nmse", color="dataset", facet_row="dataset", title="Full-test NMSE by dataset and run", height=330 * len(datasets))
+                chart.update_yaxes(matches=None, rangemode="tozero")  # Avoid burying radiative errors under the convection scale.
+                st.plotly_chart(chart, width="stretch")  # Global: do not plot frame-level pseudo-replicate error bars.
             st.dataframe(filtered, hide_index=True, width="stretch")  # Local: expose exact values and missing estimates.
     initial_path = PROJECT / "reports/untrained/comparison.csv"  # Global: additional zero-update controls remain separate from the primary analysis.
     if initial_path.exists():

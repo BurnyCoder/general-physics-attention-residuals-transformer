@@ -12,6 +12,8 @@ matplotlib.use("Agg")  # Local: plotting never opens interactive native windows.
 import matplotlib.pyplot as plt  # Local: standard publication graphics with explicit axes.
 import numpy as np  # Local: heatmaps, binning, and numerical video color mapping.
 import pandas as pd  # Local: tabular output and exact conversion to LaTeX.
+from .archive_note import archive_note
+from .review import write_review
 from .analysis import analyze, power  # Global: one inferential implementation feeds all reporting surfaces.
 from .comparisons import field_comparison_figure, control_comparison_figure  # Global: identical held-out cases show trained architectures and routing controls beside baselines.
 from .untrained_reporting import untrained_report  # Global: initialization-only controls remain a separate, explicitly post-hoc result.
@@ -26,7 +28,8 @@ def save_figure(figure, name):
     """Local: save raster preview and vector paper figure; global: avoid screenshot-based scientific charts."""
     folder = PROJECT / "reports/figures"  # Local: all generated figures have one public home.
     folder.mkdir(parents=True, exist_ok=True)  # Local: create only project-owned output directories.
-    figure.tight_layout()  # Local: fit axis labels and legends inside the canvas.
+    if name != "learning_curves":  # The shared training legend has its own layout margin.
+        figure.tight_layout()
     for extension in ("png", "pdf"):
         temporary = folder / f"{name}.tmp.{extension}"  # Local: readers and the live LaTeX preview never see a partially written final figure.
         figure.savefig(temporary, dpi=180)  # Local: sharp raster previews and vector PDF use standard Matplotlib exporters.
@@ -36,7 +39,13 @@ def save_figure(figure, name):
 
 def compile_paper():
     """Local: export a real PDF using an installed compiler; global: the static viewer never silently ships stale paper text."""
-    executable = os.environ.get("LATEX_EXECUTABLE") or shutil.which("tectonic") or shutil.which("pdflatex")  # Local: support portable installations and an explicit local runtime path.
+    # A configured path may refer to a previous version of a desktop runtime.
+    # https://docs.python.org/3/library/shutil.html#shutil.which
+    requested = os.environ.get("LATEX_EXECUTABLE")
+    executable = shutil.which(requested) if requested else None
+    if requested and not executable:
+        LOG.warning("Configured TeX executable is unavailable. Checking PATH for Tectonic or pdfLaTeX.")
+    executable = executable or shutil.which("tectonic") or shutil.which("pdflatex")
     if not executable:
         raise RuntimeError("Install Tectonic or pdfLaTeX, or set LATEX_EXECUTABLE in .env, to complete paper reporting")  # Global: missing compilation is explicit rather than a claimed PDF deliverable.
     folder = PROJECT / "paper"  # Local: compiler reads the dedicated multifile project.
@@ -59,28 +68,12 @@ def power_figure():
 
 
 def learning_figures():
-    """Local: bin all training updates uniformly; global: avoid selecting favorable loss segments."""
-    figure, axis = plt.subplots(figsize=(8, 4.5))  # Local: room for all eighteen runs without overlapping the legend.
-    measured = False  # Local: do not emit an empty chart as if training occurred.
-    for path in sorted((root() / "runs").glob("*/metrics.jsonl")):
-        rows = []  # Local: tolerate only an incomplete final append, not invalid scientific values.
-        for line in path.read_text(encoding="utf-8").splitlines():
-            try:
-                rows.append(json.loads(line))  # Local: preserve each complete logged update.
-            except json.JSONDecodeError:
-                LOG.warning("Incomplete training log line: %s", path)  # Global: a concurrent/failed write remains visible.
-        if not rows:
-            continue  # Local: empty logs supply no evidence.
-        frame = pd.DataFrame(rows).drop_duplicates("step", keep="last")  # Local: interrupted unsaved intervals may be replayed; retain their latest complete measurement.
-        groups = frame.groupby((frame.step - 1) // 50).agg(step=("step", "max"), loss=("loss", "mean"))  # Local: disjoint fixed fifty-update bins include all observed steps.
-        axis.plot(groups.step, groups.loss, linewidth=1, label=path.parent.name)  # Local: no best-seed selection.
-        measured = True  # Local: a real update log exists.
-    if measured:
-        axis.set(xlabel="Optimizer updates", ylabel="Training MSE (50-update means)", yscale="log", title="All recorded training runs")  # Global: logarithmic axis and averaging are explicit.
-        axis.legend(fontsize=6, ncol=3, frameon=False)  # Local: compact legend keeps every run identifiable.
-        save_figure(figure, "learning_curves")  # Local: publish the same inclusive learning view.
-    else:
-        plt.close(figure)  # Local: missing training is represented in text, not fabricated curves.
+    """Report the same complete bins and final partial bin as the viewer."""
+    from .learning import binned_history, plot_history
+    curves = {path.parent.name: binned_history(path) for path in (root() / "runs").glob("*/metrics.jsonl")}
+    if any(curves.values()):
+        save_figure(plot_history(curves), "learning_curves")
+
 
 
 def rollout_videos():
@@ -176,7 +169,13 @@ def report():
     text += "## Interpretation and learnings\n\nSee the [completed-study interpretation](interpretation.md) for the relative gain, severe convection failure against persistence, physical diagnostics, exploratory controls, and explicitly post-hoc metric decomposition. See also the [independent review](reviews/independent-study.md) and [post-hoc comparison of all three forecast starts](window_errors.csv).\n\n"  # Local: keep detailed empirical interpretation in one maintained location.
     if initialized_results:
         text += "The later user-requested [initialization-only baseline report](untrained/summary.md) compares all four architectures before and after training on matching seeds and test trajectories. These additional measurements are post-hoc; they do not change the original paired endpoint.\n\n"  # Global: the consolidated record includes the extension without merging experimental populations.
-    text += "## Sources and audit\n\nSee [method and prespecified decisions](../docs/protocol.md), [literature/code review](../docs/sources.md), [data preparation and initial-state reuse](data-preparation.md), [development learnings](development.md), and the [manuscript](../paper/main.tex). Raw data and checkpoints are excluded from Git; the [release receipt](publication.json) lists public checkpoint repositories.\n"  # Local: centralize explanations instead of copying the protocol into every report.
+    text += "## Sources and audit\n\n"
+    if archive_note(summary):
+        text += "The [independent review](reviews/2026-12-29-review.md) links the [paired sensitivity analysis](reviews/2026-12-29-statistics.md) and [coverage of stored forecasts](reviews/2026-12-29-fields.md). See the [experiment index](experiments/experiments.md) for all trained and initialized runs and [lessons](experiments/learnings.md) for the controls.\n\n"
+        write_review()
+    else:
+        (PROJECT / "paper/audit-results.tex").write_text("% No matching December review.\n", encoding="utf-8")
+    text += "See [method and prespecified decisions](../docs/protocol.md), [literature/code review](../docs/sources.md), [data preparation and initial-state reuse](data-preparation.md), [development learnings](development.md), and the [manuscript](../paper/main.tex). Raw data and checkpoints are excluded from Git; the [release receipt](publication.json) lists public checkpoint repositories.\n"  # Local: centralize explanations instead of copying the protocol into every report.
     (PROJECT / "reports/summary.md").write_text(text, encoding="utf-8")  # Global: a single cumulative summary stays synchronized with actual artifacts.
     result_text = f"At this report revision, {complete} of 18 planned training runs are complete. "  # Local: numerical paper section is regenerated from status files.
     if highlight:
@@ -196,25 +195,30 @@ def report():
         result_text += "\\begin{figure}[ht]\\centering\\includegraphics[width=\\linewidth]{../reports/figures/field_comparison.pdf}\\caption{Ground truth and all four trained architectures on identical held-out cases: seed zero, first test trajectory and first fixed window, forecast step twelve. Each row uses one common color range spanning truth and all predictions, without clipping, in training-standardized units; magenta would mark nonfinite values. Convection shows buoyancy (not temperature); radiative flow shows density. These illustrative fields do not replace the full paired evaluation. The all-model layout was added after results at the user's request, reusing the already fixed preview cases.}\\end{figure}\n"  # Global: disclose post-result presentation while retaining fixed, matched examples.
     for name in ("block_seed0", "full_seed0"):
         if read_json(root() / "evaluation" / f"{name}.json", {}).get("routing"):
-            result_text += "\\begin{figure}[ht]\\centering\\includegraphics[width=.72\\linewidth]{../reports/figures/routing_" + name + ".pdf}\\caption{Routing in the prespecified seed-zero, first-trajectory, first-window case. White cells represent unavailable or undefined weights; a heatmap alone does not establish causal importance.}\\end{figure}\n"  # Global: selection is fixed independently of routing appearance.
+            result_text += "\\begin{figure}[ht]\\centering\\includegraphics[width=.72\\linewidth]{../reports/figures/routing_" + name + ".pdf}\\caption{Token-mean routing on the final forecast step of the first convection test window, first trajectory, seed zero. White cells represent unavailable or undefined weights; a heatmap alone does not establish causal importance.}\\end{figure}\n"  # Global: selection is fixed independently of routing appearance.
     if (root() / "runs").exists() and any((root() / "runs").glob("*/metrics.jsonl")):
-        result_text += "\\begin{figure}[ht]\\centering\\includegraphics[width=\\linewidth]{../reports/figures/learning_curves.pdf}\\caption{All recorded runs with fixed fifty-update bins. Full update records accompany the checkpoints. Supervised MSE is a training objective, not a reinforcement-learning reward.}\\end{figure}\n"  # Local: loss curves cannot substitute for held-out forecast evaluation.
+        result_text += "\\begin{figure}[ht]\\centering\\includegraphics[width=\\linewidth]{../reports/figures/learning_curves.pdf}\\caption{All recorded runs, grouped by architecture on shared logarithmic axes. Colors identify paired seeds. Each point averages a disjoint fifty-update bin, except the last bin which contains the remaining updates. Full update records accompany the checkpoints. Supervised MSE is a training objective, not a reinforcement-learning reward.}\\end{figure}\n"  # Local: loss curves cannot substitute for held-out forecast evaluation.
     result_text += "\\begin{figure}[ht]\n\\centering\\includegraphics[width=.8\\linewidth]{../reports/figures/power_sensitivity.pdf}\n\\caption{Prospective power under explicitly assumed independent Gaussian seed effects. This is a sensitivity calculation, not observed prediction accuracy.}\\end{figure}\n"  # Local: label the simulated figure unambiguously.
-    result_text += "For a 5\\% improvement, exact-test simulated power is 0.37124 at assumed log-ratio standard deviation 0.05 and 0.11563 at 0.10 (100,000 draws per condition). All sensitivity assumptions and Monte Carlo errors are published.\n"  # Global: fixed prospective results are backed by power_sensitivity.json.
+    grid = read_json(PROJECT / "reports/power_sensitivity.json")
+    estimates = {r["seed_log_sd"]: r["sign_flip_power"] for r in grid["rows"] if r["reduction"] == .05}
+    result_text += (f"For a 5\\% improvement, exact-test simulated power is {estimates[.05]:.5f} at assumed "
+                    f"log-ratio standard deviation 0.05 and {estimates[.10]:.5f} at 0.10 "
+                    f"({grid['simulations']:,} draws per condition). All sensitivity assumptions and Monte Carlo errors are published.\n")
     result_text += "\\clearpage\n" + initialized_results if initialized_results else ""  # Local: separate the added controls from original figures and inference.
     (PROJECT / "paper/results.tex").write_text(result_text, encoding="utf-8")  # Local: update only the machine-generated numerical section.
-    abstract = "We compare GPhyT with Block Attention Residuals against GPhyT without Attention Residuals, reusing the released GPhyT backbone and Flash Linear Attention reference operator. Both models train from scratch with six paired seeds, identical shared-parameter initialization and sampled training examples, the same optimizer schedule, effective batch size 16, and 3,175 updates. Standard GPhyT retains its original additive residuals and transformer self-attention. Full and Uniform Block are exploratory controls with three seeds each. The selected convection and radiative-flow datasets use official trajectory splits, training-only normalization, and $128\\times64$ resolution. The primary endpoint compares equally weighted dataset log ratios of twelve-step autoregressive NMSE. The total project limit is 24 GPU-hours. "  # Global: make the matched no-Attention-Residuals baseline and tested scope explicit.
+    abstract = "We compare GPhyT with Block Attention Residuals against GPhyT without Attention Residuals, reusing the released GPhyT backbone and Flash Linear Attention reference operator. Both models train from scratch with six paired seeds, the same backbone initialization procedure and paired sample schedules, the same optimizer schedule, effective batch size 16, and 3,175 updates. Standard GPhyT retains its original additive residuals and transformer self-attention. Full and Uniform Block are exploratory controls with three seeds each. The selected convection and radiative-flow datasets use official trajectory splits, training-only normalization, and $128\\times64$ resolution. The primary endpoint compares equally weighted dataset log ratios of twelve-step autoregressive NMSE. The total project limit is 24 GPU-hours. "  # Global: make the matched no-Attention-Residuals baseline and tested scope explicit.
     if highlight:
-        abstract = highlight["summary"].replace("%", r"\%") + " This descriptive ranking, including post-hoc initialized controls, is not a significance claim against every comparator. " + abstract  # Global: the abstract leads with the requested result and its actual inferential status.
+        abstract = highlight["summary"].replace("%", r"\%") + " This ranking was highlighted after seeing the results. It includes post-hoc initialized controls and carries no significance claim against every comparator. " + abstract  # Global: the abstract leads with the requested result and its actual inferential status.
     abstract += f"At this revision, {complete}/18 planned training runs are complete. "  # Local: do not equate completed training with completed test inference.
     if summary["status"] == "complete":
         abstract += f"Relative to GPhyT without Attention Residuals, Block reduces the primary error endpoint by {100 * summary['improvement']:.2f}\\% (95\\% CI [{100 * low:.2f}, {100 * high:.2f}]\\%; exact paired $p={summary['permutation_p']:.5f}$). " + threshold + " Claims are restricted to this model scale, selected data, resolution, and training budget.\n"  # Global: empirical claims identify the baseline, uncertainty, and explicit scope.
     else:
         abstract += "Complete finite endpoints for all six primary pairs are not established, so the primary effect is undefined. Implementation checks and prospective power do not establish an accuracy or stability improvement.\n"  # Global: partial evidence never becomes a null or positive empirical conclusion.
     (PROJECT / "paper/abstract-results.tex").write_text(abstract, encoding="utf-8")  # Local: abstract numbers are regenerated from the same verified analysis as the results.
-    compile_paper()  # Global: the exported manuscript corresponds to the just-generated measured results.
+    compile_paper()
+    shutil.copy2(PROJECT / "paper/main.pdf", PROJECT / "reports/paper.pdf")  # Global: the exported manuscript corresponds to the just-generated measured results.
     from .web_export import export_site  # Local: static Pages output shares all measured report artifacts.
     export_site()  # Global: public and local viewers cannot silently drift onto separate result calculations.
     from .readme import readme  # Local: README blocks and summary images read the reports just written.
-    readme()  # Global: one report command regenerates every README number and summary image.
+    readme()  # Global: regenerate the marked README results and summary images.
     LOG.info("Reports generated: completed=%d/18 primary=%s", complete, summary["status"])  # Global: completion and scientific availability remain distinct.

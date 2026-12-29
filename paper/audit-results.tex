@@ -1,0 +1,16 @@
+\subsection{Sensitivity to forecast start}
+Post hoc, the standardized velocity target had a spatial mean square below the NMSE stabilizer in 338/360 convection cases at the first start, 0/360 at the middle start and 0/360 at the last. Each case is one velocity component at one forecast step in one test trajectory. This makes the first start especially sensitive to small absolute errors. Using just the two later starts on both datasets gives a descriptive paired error reduction of 21.72\%. The primary result retains all starts. The review checked the aggregation of all 2,952 window records. Arrays allowed direct rescoring for 98 examples, including 2 reconstructed persistence examples and 24 of 864 primary windows.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Starts & Convection & Radiative & Combined \\
+\midrule
+All (primary) & 22.68\% & 26.32\% & 24.52\% \\
+First & 22.68\% & 12.90\% & 17.93\% \\
+Middle & 11.51\% & 38.14\% & 26.01\% \\
+Last & 15.58\% & 16.52\% & 16.05\% \\
+Omit first & 13.00\% & 29.57\% & 21.72\% \\
+Omit middle & 22.68\% & 15.15\% & 19.00\% \\
+Omit last & 22.68\% & 30.91\% & 26.91\% \\
+\bottomrule\end{tabular}
+\end{center}
+We repeated the trajectory averages and paired log-ratio analysis with the same retained starts in both datasets. Only the combined entry for all starts is confirmatory. Each column gives the relative reduction in geometric mean error from Standard to Block. The direction persists in every row, while the magnitude depends on the selection. These rows overlap and do not provide independent replications. The \href{https://github.com/BurnyCoder/general-physics-attention-residuals-transformer/blob/main/reports/reviews/2026-12-29-statistics.md}{statistical supplement} also gives every leave-one-seed-out result.
