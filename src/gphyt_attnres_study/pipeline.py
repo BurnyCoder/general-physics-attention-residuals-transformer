@@ -34,7 +34,8 @@ def main():
     parser.add_argument("phase", choices=["prepare", "audit", "power", "verify", "profile", "reproduce", "train", "evaluate", "untrained", "analyze", "report", "readme", "animate", "dashboard", "publish"])  # Global: each durable phase can resume independently.
     args = parser.parse_args()  # Local: reject misspelled phases rather than guessing.
     start_logging(args.phase)  # Global: capture complete stdout, stderr, configuration identity, and timestamps.
-    cpu_threads()  # Local: leave CPU capacity for the operating system and dashboard.
+    if args.phase not in {"readme", "dashboard", "reproduce", "power"}:
+        cpu_threads()  # Bound torch workers only in phases that import the tensor runtime.
     if args.phase == "prepare":
         from .data import prepare  # Local: official download, preprocessing, split validation, normalization.
         from .data_audit import audit  # Local: quantify initial-condition reuse after preserving the official split checks.

@@ -33,5 +33,6 @@ torch = { index = "pytorch-cu130" }
 torchvision = { index = "pytorch-cu130" }
 
 [tool.pytest.ini_options]
+pythonpath = ["."] # Both pytest entry points need to find the independent scripts/ checks.
 testpaths = ["tests"]
 addopts = "--basetemp=.cache/pytest" # Local: test artifacts stay in this project's ignored directory.

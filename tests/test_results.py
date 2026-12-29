@@ -47,6 +47,8 @@ def test_measured_analysis_to_paper_artifacts_with_isolated_fixtures(tmp_path, m
     monkeypatch.setattr(results, "PROJECT", tmp_path)  # Local: paper tables read only those test outputs.
     (tmp_path / "reports").mkdir()  # Local: create the normal public-artifact layout in isolation.
     cfg = config()  # Local: test the complete prescribed seed and dataset matrix.
+    write_json(tmp_path / "reports/data_manifest.json", {
+        "records": [dict(dataset=d, split="test", sha256=d) for d in cfg["data"]]})
     for mode in results.LABELS:
         seeds = [None] if mode == "persistence" else cfg["seeds"] if mode in {"standard", "block"} else cfg["control_seeds"]  # Local: exact planned multiplicities.
         for seed in seeds:

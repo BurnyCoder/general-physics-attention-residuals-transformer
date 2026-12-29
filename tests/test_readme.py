@@ -106,6 +106,16 @@ def test_readme_generator_never_imports_torch():
     subprocess.run([sys.executable, "-c", code], check=True, cwd=PROJECT)  # Local: a nonzero exit fails the test.
 
 
+def test_readme_cli_does_not_initialize_torch(monkeypatch):
+    """CLI setup must honor the same import boundary as the generator itself."""
+    from gphyt_attnres_study import pipeline
+    monkeypatch.setattr(pipeline, "start_logging", lambda phase: None)
+    monkeypatch.setattr(pipeline, "cpu_threads", lambda: pytest.fail("unnecessary torch import"))
+    monkeypatch.setattr(readme, "readme", lambda: None)
+    monkeypatch.setattr(sys, "argv", ["gphyt-study", "readme"])
+    pipeline.main()
+
+
 def test_summary_graphics_render(tmp_path):
     """Local: both shareable summary images are produced at their intended aspect ratios."""
     import matplotlib.image as image  # Local: read back the exported PNG dimensions.
